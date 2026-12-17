@@ -29,8 +29,8 @@
     </p>
     <div class="stats">
       <div class="stat"><b>8</b><span>hikes</span></div>
-      <div class="stat"><b>6</b><span>national parks</span></div>
-      <div class="stat"><b>3</b><span>states — CA, UT, ME</span></div>
+      <div class="stat"><b>8</b><span>parks visited</span></div>
+      <div class="stat"><b>3</b><span>hiking states — CA, UT, ME</span></div>
     </div>
     <section id="hikes" aria-labelledby="hike-title">
       <h2 id="hike-title">Explore the hikes</h2>
@@ -157,13 +157,14 @@
     </section>
     <section id="passport" aria-labelledby="passport-title">
       <h2 id="passport-title">National park passport</h2>
+      <p>I hiked in six parks and visited Everglades and Death Valley without hiking.</p>
       <div class="passport-progress">
         <progress
           max="63"
-          value="6"
+          value="8"
           aria-label="National parks visited"
         ></progress>
-        <span>6 of 63 visited</span>
+        <span>8 of 63 visited</span>
       </div>
       <div class="passport-tools" hidden>
         <div role="group" aria-label="Filter parks">
@@ -200,10 +201,10 @@
         <li data-state="SC">Congaree</li>
         <li data-state="OR">Crater Lake</li>
         <li data-state="OH">Cuyahoga Valley</li>
-        <li data-state="CA">Death Valley</li>
+        <li data-state="CA" class="visited">Death Valley</li>
         <li data-state="AK">Denali</li>
         <li data-state="FL">Dry Tortugas</li>
-        <li data-state="FL">Everglades</li>
+        <li data-state="FL" class="visited">Everglades</li>
         <li data-state="AK">Gates of the Arctic</li>
         <li data-state="MO">Gateway Arch</li>
         <li data-state="MT">Glacier</li>

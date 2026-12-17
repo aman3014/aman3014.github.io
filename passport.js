@@ -21,6 +21,24 @@ const landscapes = {
       <path fill="var(--ink)" d="M0 55 13 59 19 70 22 63 25 34 21 30 24 24 33 24 36 29 32 35 35 59 38 64 42 46 40 42 46 36 51 41 48 46 51 71 54 74 60 38 57 31 60 27 66 27 70 32 66 40 70 63 74 69 80 55 78 49 85 44 90 49 86 55 89 68 100 64V100H0Z"/>
       <path fill="var(--rock)" d="M27 35 29 35 30 59 25 72ZM45 48 46 57 42 70ZM62 40 64 41 63 64 58 74ZM82 56 85 68 79 76Z"/>`,
   },
+  "Death Valley": {
+    ink: "#85452d",
+    sky: "#fbe4ae",
+    rock: "#d58d4b",
+    sun: 66,
+    art: `<path fill="var(--rock)" d="M0 48 22 27 43 49 56 40 75 54 100 31V100H0Z"/>
+      <path fill="#ffce80" d="M0 61Q30 42 57 62T100 58V100H0Z"/>
+      <path fill="var(--ink)" d="M0 86Q30 55 78 69Q45 67 40 84L100 73V100H0Z"/>`,
+  },
+  Everglades: {
+    ink: "#17574b",
+    sky: "#e7eabf",
+    rock: "#76ada0",
+    sun: 31,
+    art: `<path fill="var(--rock)" d="M0 51H100V100H0Z"/>
+      <path fill="var(--ink)" d="M0 49Q19 40 35 51L68 50 66 32Q40 32 56 22Q68 8 84 21Q104 34 73 32L76 50H100V58H0ZM0 72Q40 79 80 65Q54 80 100 78V100H0Z"/>
+      <path stroke="#fff4cd" stroke-width="2" d="M19 62H42M25 67H36M49 83H70"/>`,
+  },
   Pinnacles: {
     ink: "#754235",
     sky: "#f8e4c4",
