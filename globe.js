@@ -92,8 +92,6 @@ const traveler = new T.Mesh(
 );
 globe.add(traveler);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const toggle = document.querySelector("#globe-toggle");
-toggle.hidden = false;
 let intro = !reduced.matches;
 let visible = false;
 let dragging = false;
@@ -147,7 +145,6 @@ function finishIntro() {
   globe.rotation.set(0.72, -0.46, 0);
   canvas.style.cursor = "grab";
   canvas.tabIndex = 0;
-  toggle.hidden = true;
   render();
 }
 
@@ -176,10 +173,6 @@ function syncPlayback() {
   if ((intro || velocity) && visible && !dragging && !document.hidden)
     frame = requestAnimationFrame(animate);
 }
-toggle.onclick = () => {
-  finishIntro();
-  syncPlayback();
-};
 reduced.onchange = () => {
   if (!reduced.matches) return;
   velocity = 0;
@@ -238,7 +231,6 @@ canvas.onkeydown = (e) => {
   render();
 };
 if (intro) {
-  toggle.textContent = "Skip to free spin";
   canvas.style.cursor = "default";
   drawJourney();
 } else finishIntro();
