@@ -33,12 +33,12 @@ globe.add(
 for (let lon = -180; lon < 180; lon += 15)
   line(
     Array.from({ length: 91 }, (_, i) => point(lon, i * 2 - 90)),
-    0x285748,
+    0x214e41,
   );
 for (let lat = -75; lat <= 75; lat += 15)
   line(
     Array.from({ length: 181 }, (_, i) => point(i * 2 - 180, lat)),
-    0x285748,
+    0x214e41,
   );
 for (const { geometry } of land.features) {
   for (const ring of geometry.coordinates)
@@ -55,9 +55,10 @@ const cities = [
 ];
 const stops = cities.map(([lon, lat]) => point(lon, lat, 1.02));
 stops.forEach((position, i) => {
+  const endpoint = i === 0 || i === stops.length - 1;
   const pin = new T.Mesh(
-    new T.SphereGeometry(0.024),
-    new T.MeshBasicMaterial({ color: 0xffb066 }),
+    new T.SphereGeometry(endpoint ? 0.021 : 0.012),
+    new T.MeshBasicMaterial({ color: endpoint ? 0xffb066 : 0xffe2a8 }),
   );
   pin.position.copy(position);
   globe.add(pin);
@@ -74,7 +75,7 @@ stops.forEach((position, i) => {
   );
 });
 globe.rotation.order = "XYZ";
-globe.rotation.set(0.54, -0.61, 0);
+globe.rotation.set(0.72, -0.46, 0);
 const render = () => renderer.render(scene, camera);
 canvas.hidden = false;
 new ResizeObserver(() => {
