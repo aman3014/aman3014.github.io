@@ -22,7 +22,7 @@
     <meta property="og:image" content="https://aman3014.github.io/dp.jpg" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="dp.jpg" />
-    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="home.css?v=grpo1" />
   </head>
   <body>
     <header>
@@ -42,9 +42,7 @@
           <p class="lead">
             I work on reinforcement learning for large language models.
           </p>
-          <p>
-            I'm a Member of Technical Staff at Microsoft AI in London.
-          </p>
+          <p>I'm a Member of Technical Staff at Microsoft AI in London.</p>
           <div class="links">
             <a class="button" href="https://linkedin.com/in/aman3014"
               >Get in touch ↗</a
@@ -69,8 +67,8 @@
               web page from a screenshot or answer a question about a chart.
             </p>
             <p>
-              Take the chart below. A model that picks the tallest bar will
-              get this question wrong. Can you see why?
+              Take the chart below. A model that picks the tallest bar will get
+              this question wrong. Can you see why?
             </p>
             <div class="quiz">
               <strong>Which quarter had the biggest increase in sales?</strong>
@@ -81,6 +79,21 @@
                 ><button style="--value: 90%" value="3">Q4 · 90</button>
               </div>
               <output>Choose a bar to check your answer.</output>
+            </div>
+            <div class="grpo">
+              <small>Group relative policy optimization</small>
+              <h4>One question, four attempts</h4>
+              <p>
+                Watch a simplified GRPO training step using the chart above.
+              </p>
+              <div id="samples" hidden>
+                <div class="sample">
+                  <span>Answer</span><span>Reward</span><span>Advantage</span>
+                </div>
+              </div>
+              <p id="explain" role="status"></p>
+              <button id="play" type="button">▶ Run GRPO example</button>
+              <button id="next" type="button" hidden>Next step →</button>
             </div>
             <p>
               I lead synthetic data generation for tasks like reading charts,
@@ -183,6 +196,6 @@
       </section>
     </main>
     <footer>© 2026 Aman Bansal<a href="#">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=2"></script>
+    <script type="module" src="home.js?v=grpo1"></script>
   </body>
 </html>

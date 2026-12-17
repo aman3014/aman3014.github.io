@@ -18,3 +18,66 @@ new IntersectionObserver(
   },
   { rootMargin: "500px" },
 ).observe(journey);
+
+// Illustrative completions for the chart above, scored by exact answer.
+const answers = ["Q4", "Q3", "Q2", "Q3"];
+const rewards = answers.map((answer) => Number(answer === "Q3"));
+const mean = rewards.reduce((sum, r) => sum + r, 0) / rewards.length;
+const deviation = Math.sqrt(
+  rewards.reduce((sum, r) => sum + (r - mean) ** 2, 0) / rewards.length,
+);
+const samples = document.querySelector("#samples");
+const play = document.querySelector("#play");
+const next = document.querySelector("#next");
+const steps = [
+  "1 / 4   Sample four answers from the same model for the same question.",
+  "2 / 4   Q3 has the largest increase (+40). Each correct answer earns 1, and each other answer earns 0.",
+  "3 / 4   Subtract the group mean (0.5) and divide by the standard deviation (0.5). The result is each answer’s advantage.",
+  "4 / 4   Positive advantages push the model toward those responses. Negative ones push it away. The bars show the learning signal, not a measured change in probability.",
+];
+const rows = answers.map((answer, i) => {
+  const advantage = (rewards[i] - mean) / (deviation || 1);
+  const row = document.createElement("div");
+  row.className = "sample";
+  row.innerHTML = `<span>${answer}</span><span class="reward">${
+    rewards[i]
+  }</span><span class="signal"><i class="${
+    advantage > 0 ? "positive" : "negative"
+  }"></i><b>${advantage > 0 ? "+" : ""}${advantage}</b></span>`;
+  samples.append(row);
+  return row;
+});
+let step = -1,
+  timer;
+function showStep(index, auto) {
+  clearTimeout(timer);
+  step = index;
+  samples.hidden = false;
+  samples.dataset.step = step;
+  document.querySelector("#explain").textContent = steps[step];
+  rows.forEach((row, i) => {
+    row.querySelector(".reward").hidden = step < 1;
+    row.querySelector(".signal").hidden = step < 2;
+    if (auto && step === 0)
+      row.animate(
+        [
+          { opacity: 0, transform: "translateY(6px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { delay: i * 280, duration: 350, fill: "backwards" },
+      );
+  });
+  const finished = step === steps.length - 1;
+  next.hidden = finished;
+  play.textContent = finished ? "↻ Replay" : auto ? "Pause" : "Continue";
+  timer =
+    auto && !finished
+      ? setTimeout(() => showStep(step + 1, true), step === 2 ? 5500 : 3600)
+      : null;
+}
+play.onclick = () => {
+  const start = step < 0 || step === steps.length - 1;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  showStep(start ? 0 : reduced ? step + 1 : step, !timer && !reduced);
+};
+next.onclick = () => showStep(step + 1, false);
