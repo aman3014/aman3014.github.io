@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://aman3014.github.io/hobbies.html" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <script defer src="vendor/leaflet/leaflet.js"></script>
-    <link rel="stylesheet" href="cycling.css?v=route2" />
+    <link rel="stylesheet" href="cycling.css?v=ride4" />
   </head>
   <body>
     <nav>
@@ -60,30 +60,39 @@
       <h2>Ride map</h2>
       <div id="places" role="group" aria-label="Choose a ride"></div>
       <!-- Isolate Strava's orange trace, then widen it with a white casing. -->
-      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
         <filter id="ride-highlight" color-interpolation-filters="sRGB">
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -3" />
-          <feMorphology operator="dilate" radius="1.4" result="line"/>
-          <feMorphology operator="dilate" radius="1.5" result="outline"/>
-          <feFlood flood-color="white" flood-opacity=".9"/>
-          <feComposite in2="outline" operator="in" result="casing"/>
-          <feFlood flood-color="#e2460a"/>
-          <feComposite in2="line" operator="in" result="trace"/>
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -3"
+          />
+          <feMorphology operator="dilate" radius="1.4" result="line" />
+          <feMorphology operator="dilate" radius="1.5" result="outline" />
+          <feFlood flood-color="white" flood-opacity=".9" />
+          <feComposite in2="outline" operator="in" result="casing" />
+          <feFlood flood-color="#e2460a" />
+          <feComposite in2="line" operator="in" result="trace" />
           <feMerge>
-            <feMergeNode in="SourceGraphic"/>
-            <feMergeNode in="casing"/>
-            <feMergeNode in="trace"/>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="casing" />
+            <feMergeNode in="trace" />
           </feMerge>
         </filter>
       </svg>
       <a id="route" hidden>
+        <div class="ride-summary" aria-live="polite">
+          <div><strong></strong><time></time></div>
+          <div>Distance<b class="distance"></b></div>
+          <div>Elevation gain<b class="ascent"></b></div>
+          <div class="strava-link">View on Strava ↗</div>
+        </div>
         <img width="1200" height="630" alt="" />
         <span hidden>Open the route on Strava ↗</span>
       </a>
       <div id="map" aria-label="Cycling map">
         <p>
-          Windsor, Cape Cod, Liechtenstein, Lucerne, Zürichsee and Beaconsfield / Marlow. Next up
-          is Inverness.
+          Windsor, Cape Cod, Liechtenstein, Lucerne, Zürichsee and Beaconsfield
+          / Marlow. Next up is Inverness.
         </p>
       </div>
       <p id="ride-info" aria-live="polite">
@@ -94,7 +103,7 @@
     <footer>
       <a href="/">← Home</a><a href="/national-parks.html">National parks →</a>
     </footer>
-    <script defer src="strava.js"></script>
-    <script defer src="cycling.js?v=route3"></script>
+    <script defer src="strava.js?v=ride4"></script>
+    <script defer src="cycling.js?v=ride4"></script>
   </body>
 </html>

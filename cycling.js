@@ -4,7 +4,9 @@ if (window.L) {
     {
       location: [51.48, -0.61],
       name: "Windsor",
-      detail: "London Windsor · 54.17 km · 203 m ascent · 1 Aug 2026",
+      distance: "54.17 km",
+      ascent: "203 m",
+      date: "1 Aug 2026",
       activityId: "19555776198",
       route:
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/QY53DN5DVON2LFENCZHV3W6QRLPNHKTZDT4W4GZL23ACBCTCCKBD6JD3C6WINNYC7IKZKUEFSNWS3VN7MY7BUKQ=",
@@ -12,7 +14,9 @@ if (window.L) {
     {
       location: [41.58, -70.63],
       name: "Cape Cod",
-      detail: "Shining Sea Bikeway · 42.71 km · 110 m ascent · 20 Jun 2026",
+      distance: "42.71 km",
+      ascent: "110 m",
+      date: "20 Jun 2026",
       activityId: "19000926751",
       route:
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/4M26HRTNZRAEGCHNELCTXZPF343YCEKMELWIHGCUVZDYPREWI3AJQ5KA7HOZNNKXSZ3PQHER7AKWNMDAL4RP5GA=",
@@ -29,8 +33,7 @@ if (window.L) {
     {
       location: [47.05, 8.31],
       name: "Lucerne",
-      detail:
-        "100.58 km · 964 m ascent · 23 Aug 2025",
+      detail: "100.58 km · 964 m ascent · 23 Aug 2025",
       activityId: "15561991548",
       route:
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/LAP2LCINEXDESX6FN6XTQZVUJ3ESCCY3M5S47PMVZICMDZLQWVUCBK3TU7ELVTPPP2CIKGXDQNDI52YXMNX7G===",
@@ -78,18 +81,24 @@ if (window.L) {
   function select(stop, button) {
     for (const item of controls.children)
       item.setAttribute("aria-pressed", item === button);
-    document.getElementById("ride-info").textContent = stop
-      ? stop.name + " · " + stop.detail
-      : "Select a ride to see its distance, elevation and Strava activity.";
-    window.showStravaActivity(
+    const info = document.getElementById("ride-info");
+    const embedded = window.showStravaActivity(
       document.getElementById("activity"),
       stop?.activityId,
+      route,
     );
+    info.hidden = Boolean(embedded || stop?.route);
+    info.textContent =
+      stop?.detail ?? "Choose a ride to see its route and stats.";
     map.stop();
     container.hidden = Boolean(stop?.route);
-    route.hidden = !stop?.route;
+    route.hidden = embedded || !stop?.route;
+    if (embedded) return;
     if (stop?.route) {
-      route.href = "https://www.strava.com/activities/" + stop.activityId;
+      route.querySelector("strong").textContent = stop.name;
+      route.querySelector("time").textContent = stop.date;
+      route.querySelector(".distance").textContent = stop.distance;
+      route.querySelector(".ascent").textContent = stop.ascent;
       preview.hidden = false;
       route.querySelector("span").hidden = true;
       preview.alt = stop.name + " cycling route as shared on Strava";
@@ -125,5 +134,7 @@ if (window.L) {
     marker.bindTooltip(label).on("click", () => select(stop, button));
   }
   map.fitBounds(bounds, padding);
-  controls.children[1].click();
+  controls.children[
+    stops.findIndex((stop) => stop.name === "Beaconsfield / Marlow") + 1
+  ].click();
 }

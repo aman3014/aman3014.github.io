@@ -12,7 +12,7 @@ window.showStravaActivity = function (container, activityId, existingLink) {
   if (!/^[1-9]\d*$/.test(String(activityId))) return;
   const link = existingLink ?? document.createElement("a");
   link.href = `https://www.strava.com/activities/${activityId}`;
-  link.textContent = "View activity on Strava ↗";
+  if (!existingLink) link.textContent = "View activity on Strava ↗";
   if (!existingLink) container.append(link);
   if (linkOnlyActivities.has(activityId)) return;
   const frame = document.createElement("iframe");
@@ -22,4 +22,5 @@ window.showStravaActivity = function (container, activityId, existingLink) {
   frame.style.cssText =
     "display:block;width:100%;max-width:554px;height:650px;border:0;margin:24px auto";
   container.append(frame);
+  return true;
 };

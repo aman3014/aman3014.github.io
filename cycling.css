@@ -183,3 +183,42 @@ aside small {
   height: auto;
   border-radius: 5px;
 }
+#route:hover {
+  text-decoration: none;
+}
+.ride-summary {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 22px;
+  background: #163f34;
+  color: #e1eee5;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.ride-summary strong,
+.ride-summary b {
+  display: block;
+  color: white;
+  font-size: 24px;
+}
+.ride-summary strong {
+  font: 24px Georgia;
+}
+.ride-summary div:first-child {
+  margin-right: auto;
+}
+.strava-link {
+  color: white;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 650px) {
+  .ride-summary {
+    gap: 12px 24px;
+  }
+  .ride-summary div:first-child {
+    width: 100%;
+  }
+}
