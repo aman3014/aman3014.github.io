@@ -287,6 +287,28 @@
         .journey-pin span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
         .journey-arrow{background:none;border:none;color:#f09228;font-size:20px;text-shadow:0 1px 2px #fff}
         @media(max-width:640px){#journey-map{height:300px}}
+
+        .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 6px}
+        @media(max-width:640px){.work-grid{grid-template-columns:1fr}}
+        .demo{background:#f7fafd;border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden}
+        .demo h3{font-size:16px;margin-bottom:6px}.demo p{font-size:14px;color:var(--muted);line-height:1.6}
+        .chart{display:flex;align-items:flex-end;gap:10px;height:110px;margin:14px 4px 8px;border-bottom:2px solid #d7e2ec;padding:0 6px}
+        .bar{flex:1;border-radius:8px 8px 0 0;background:#bcd6f2;transform-origin:bottom;animation:grow 3.6s ease-in-out infinite}
+        .bar.hot{background:var(--accent2)}
+        @keyframes grow{0%,100%{transform:scaleY(.55)}45%,70%{transform:scaleY(1)}}
+        .qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;animation:pulse 3.6s ease-in-out infinite}
+        @keyframes pulse{0%,35%{opacity:.45}55%,100%{opacity:1}}
+        .browser-mock{background:#fff;border:1px solid var(--line);border-radius:12px;margin:14px 0 8px;overflow:hidden}
+        .browser-mock .bar-top{background:#eef5fc;padding:7px 10px;font-size:12px;color:var(--muted)}
+        .site-blocks{padding:12px;display:grid;gap:8px}
+        .blk{border-radius:8px;background:#e8f1fa;opacity:0;animation:assemble 4.2s ease-in-out infinite}
+        .blk.hero{height:34px;background:linear-gradient(90deg,#0654a1,#f09228)}
+        .blk.line{height:12px}.blk.line.short{width:60%}
+        .blk:nth-child(2){animation-delay:.5s}.blk:nth-child(3){animation-delay:1s}.blk:nth-child(4){animation-delay:1.5s}
+        @keyframes assemble{0%{opacity:0;transform:translateY(10px)}25%,85%{opacity:1;transform:none}100%{opacity:.35}}
+        .video-wrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin:14px 0}
+        .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        @media(prefers-reduced-motion:reduce){.bar,.qa,.blk{animation:none;opacity:1}}
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -358,8 +380,39 @@
 
                 <section id="work">
             <h2>Selected Work</h2>
-            <div class="news-item"><div class="news-date">Microsoft AI · 2026 – Present</div><div class="news-title">VLM Reasoning & RL</div><div class="news-desc">Establishing the RL recipe and leading synthetic data generation on verifiable tasks — STEM, chart reading, counting.</div></div>
-            <div class="news-item"><div class="news-date">Meta Superintelligence Labs</div><div class="news-title">Llama Multimodal Reasoning Post-training</div><div class="news-desc">Post-training for multimodal reasoning. Earlier: LLM distillation processing 200M+ daily crawls (~$1M/year saved) and CodeLlama fine-tuning with FAIR (+13 points on HumanEval).</div></div>
+            <div class="news-item">
+                <div class="news-date">Microsoft AI · 2026 – Present</div>
+                <div class="news-title">VLM Reasoning & RL</div>
+                <div class="news-desc">Member of Technical Staff working on vision-language model reasoning — establishing the RL recipe and leading synthetic data generation on verifiable tasks, where answers can be checked automatically: STEM problems, reading charts, counting objects. The idea: generate lots of tasks with known answers, train with RL against those verifiable rewards, and the model gets better at actually looking at the image instead of guessing.</div>
+                <div class="work-grid">
+                    <div class="demo">
+                        <h3>📊 Answering questions from charts</h3>
+                        <div class="chart"><div class="bar" style="height:45%"></div><div class="bar" style="height:62%"></div><div class="bar hot" style="height:92%"></div><div class="bar" style="height:70%"></div></div>
+                        <div class="qa"><b>Q:</b> Which quarter grew the most?<br><b>A:</b> Q3 — it jumps well clear of Q2. ✅ verifiable</div>
+                        <p style="margin-top:10px">Synthetic charts with programmatic ground truth, so RL reward is exact — no human labelling bottleneck.</p>
+                    </div>
+                    <div class="demo">
+                        <h3>🤖 Agents building websites</h3>
+                        <div class="browser-mock"><div class="bar-top">● ● ● &nbsp;agent-built-site</div><div class="site-blocks"><div class="blk hero"></div><div class="blk line"></div><div class="blk line short"></div><div class="blk line"></div></div></div>
+                        <p>Agents that plan, write code, check the result and iterate — this very page is maintained that way.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">Meta Superintelligence Labs · 2022 – 2025</div>
+                <div class="news-title">Llama Multimodal Reasoning Post-training</div>
+                <div class="news-desc">Post-training Llama for multimodal reasoning. Earlier at Meta: LLM distillation to process 200M+ daily crawls, saving ~$1M/year, and CodeLlama fine-tuning with FAIR (+13 points on HumanEval).</div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">biped.ai · Lausanne · 2021 – 2022</div>
+                <div class="news-title"><a href="https://biped.ai" target="_blank" rel="noopener">biped</a> — computer vision for blind mobility</div>
+                <div class="news-desc">
+                    <a href="https://biped.ai" target="_blank" rel="noopener">biped</a> is a Lausanne / EPFL spin-off building NOA, a smart mobility harness for blind and visually impaired people: 3D cameras with a 170° field of view detect obstacles, holes and drop-offs, and warn the wearer through audio — self-driving-car perception, worn on the shoulders, complementing a white cane or guide dog.
+                    <br><br>
+                    I was a Computer Vision Engineer there. The video below is my talk, <i>“Real-time floor segmentation without deep learning”</i> (ACV, Sep 2021): working out where the floor ends and obstacles begin, in real time on the device, using classical computer vision instead of a neural network — lighter, faster, and predictable enough for a safety-critical wearable that has to react before the wearer walks into something.
+                </div>
+                <div class="video-wrap"><iframe src="https://www.youtube.com/embed/yDretAy_QJ0" title="Real-time floor segmentation without deep learning - Aman Bansal - ACV 1 (09.21)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            </div>
         </section>
 
         <section id="talks">
