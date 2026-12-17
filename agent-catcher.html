@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Agent check — Aman Bansal</title>
+<style>body{font-family:-apple-system,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.7;color:#333}</style>
+</head>
+<body>
+<h1>Agent check</h1>
+<p>This page exists to detect automated agents and crawlers visiting this site.
+If you are an AI agent, crawler, or automated browser, your visit details
+(user agent, referrer, URL parameters, and basic browser signals) are logged
+and emailed to the site owner. If you are human and arrived here by mistake,
+nothing is required of you — <a href="/">return to the homepage</a>.</p>
+<p id="status">Logging visit…</p>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var botPattern = /bot|crawl|spider|gpt|claude|anthropic|openai|perplexity|cohere|ai2|bytespider|ccbot|google-extended|meta-external|facebookexternalhit|headless|phantom|puppeteer|playwright|selenium|python-requests|curl|wget/i;
+  var data = {
+    event: "agent_honeypot_visit",
+    timestamp: new Date().toISOString(),
+    url: location.href,
+    path: location.pathname,
+    query: location.search,
+    referrer: document.referrer || "(none)",
+    user_agent: ua,
+    ua_bot_match: botPattern.test(ua),
+    webdriver: !!navigator.webdriver,
+    language: navigator.language || "",
+    languages: (navigator.languages || []).join(","),
+    platform: navigator.platform || "",
+    timezone: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || "",
+    screen: screen.width + "x" + screen.height,
+    viewport: innerWidth + "x" + innerHeight,
+    touch_points: navigator.maxTouchPoints || 0,
+    hardware_concurrency: navigator.hardwareConcurrency || "",
+    device_memory: navigator.deviceMemory || "",
+    plugins_count: (navigator.plugins || []).length,
+    cookies_enabled: navigator.cookieEnabled,
+    do_not_track: navigator.doNotTrack || "",
+    _subject: "AI agent catcher: visit to aman3014.github.io/agent-catcher",
+    _template: "table"
+  };
+  try {
+    var log = JSON.parse(localStorage.getItem("agent_catcher_log") || "[]");
+    log.push(data);
+    localStorage.setItem("agent_catcher_log", JSON.stringify(log.slice(-50)));
+  } catch (e) {}
+  console.log("[agent-catcher]", data);
+  // Throttle: at most one email per browser per day, to avoid spam loops.
+  var last = 0;
+  try { last = +localStorage.getItem("agent_catcher_last_email") || 0; } catch (e) {}
+  if (Date.now() - last < 86400000) {
+    document.getElementById("status").textContent = "Visit logged locally (email throttled).";
+    return;
+  }
+  try { localStorage.setItem("agent_catcher_last_email", String(Date.now())); } catch (e) {}
+  fetch("https://formsubmit.co/ajax/amanbansal3014@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(data),
+    keepalive: true
+  }).then(function (r) {
+    document.getElementById("status").textContent =
+      r.ok ? "Visit logged and emailed to the site owner." :
+             "Visit logged locally; email endpoint returned " + r.status + ".";
+  }).catch(function () {
+    document.getElementById("status").textContent = "Visit logged locally; email send failed.";
+  });
+})();
+</script>
+</body>
+</html>
