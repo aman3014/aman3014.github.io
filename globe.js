@@ -54,6 +54,7 @@ const cities = [
   [-0.13, 51.51],
 ];
 const stops = cities.map(([lon, lat]) => point(lon, lat, 1.02));
+const legs = [];
 stops.forEach((position, i) => {
   const endpoint = i === 0 || i === stops.length - 1;
   const pin = new T.Mesh(
@@ -69,10 +70,9 @@ stops.forEach((position, i) => {
     .add(position)
     .normalize()
     .multiplyScalar(1.04 + start.distanceTo(position) * 0.38);
-  line(
-    new T.QuadraticBezierCurve3(start, control, position).getPoints(80),
-    0xffbe70,
-  );
+  const curve = new T.QuadraticBezierCurve3(start, control, position);
+  legs.push(curve);
+  line(curve.getPoints(80), 0xffbe70);
 });
 globe.rotation.order = "XYZ";
 globe.rotation.set(0.72, -0.46, 0);
@@ -83,9 +83,81 @@ new ResizeObserver(() => {
   renderer.setSize(size, size, false);
   render();
 }).observe(canvas);
-canvas.onpointerdown = (e) => canvas.setPointerCapture(e.pointerId);
+
+const traveler = new T.Mesh(
+  new T.SphereGeometry(0.018, 20, 16),
+  new T.MeshBasicMaterial({ color: 0xfff7d6 }),
+);
+globe.add(traveler);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const toggle = document.querySelector("#globe-toggle");
+toggle.hidden = false;
+let playing = !reduced.matches;
+let visible = false;
+let dragging = false;
+let elapsed = 0;
+let previous = 0;
+let offset = 0;
+let frame;
+
+// Give the long flight more time, then linger in London before looping.
+const times = [0, 4.8, 6.5, 8.4];
+function drawJourney() {
+  const t = elapsed % 12;
+  const phase = (t * Math.PI) / 6;
+  globe.rotation.y = -0.68 - 0.28 * Math.cos(phase) + offset;
+  globe.rotation.x = 0.64 - 0.12 * Math.cos(phase);
+  const leg = times.findIndex((end) => end > t) - 1;
+  traveler.visible = leg >= 0;
+  if (traveler.visible) {
+    const fraction = (t - times[leg]) / (times[leg + 1] - times[leg]);
+    legs[leg].getPointAt(
+      T.MathUtils.smootherstep(fraction, 0, 1),
+      traveler.position,
+    );
+    traveler.scale.setScalar(Math.min(1, t * 3, (8.4 - t) * 3));
+  }
+  render();
+}
+function animate(now) {
+  if (previous) elapsed += Math.min(now - previous, 100) / 1000;
+  previous = now;
+  drawJourney();
+  frame = requestAnimationFrame(animate);
+}
+function syncPlayback() {
+  cancelAnimationFrame(frame);
+  previous = 0;
+  toggle.textContent = playing ? "Pause globe" : "Play globe";
+  if (playing && visible && !dragging && !document.hidden)
+    frame = requestAnimationFrame(animate);
+}
+toggle.onclick = () => {
+  playing = !playing;
+  syncPlayback();
+};
+reduced.onchange = () => {
+  playing = !reduced.matches;
+  syncPlayback();
+};
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncPlayback();
+}).observe(canvas);
+document.addEventListener("visibilitychange", syncPlayback);
+canvas.onpointerdown = (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  dragging = true;
+  syncPlayback();
+};
+canvas.onlostpointercapture = () => {
+  dragging = false;
+  syncPlayback();
+};
 canvas.onpointermove = (e) => {
   if (!canvas.hasPointerCapture(e.pointerId)) return;
-  globe.rotation.y += e.movementX * 0.01;
-  render();
+  offset += e.movementX * 0.01;
+  drawJourney();
 };
+drawJourney();
+syncPlayback();

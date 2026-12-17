@@ -331,3 +331,8 @@ output {
     }
   }
 }
+#globe-toggle {
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+}
