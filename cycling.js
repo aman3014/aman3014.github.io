@@ -27,10 +27,10 @@ if (window.L) {
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/TYLDYCVDKSRDJ7FFXQUSYSDE75DBRADDMUVZVWY2S256L54247TIVOSEUIQVW3QLARHLZVRDNT6XJLPA5RPUG===",
     },
     {
-      location: [46.82, 8.23],
-      name: "Switzerland",
+      location: [47.05, 8.31],
+      name: "Lucerne",
       detail:
-        "Grass is greener in Switzerland · 100.58 km · 964 m ascent · 23 Aug 2025",
+        "100.58 km · 964 m ascent · 23 Aug 2025",
       activityId: "15561991548",
       route:
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/LAP2LCINEXDESX6FN6XTQZVUJ3ESCCY3M5S47PMVZICMDZLQWVUCBK3TU7ELVTPPP2CIKGXDQNDI52YXMNX7G===",
@@ -42,6 +42,14 @@ if (window.L) {
       activityId: "15548559549",
       route:
         "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/JT272JYQITJTAWHI7TYRG7POOTJT2PJCBR723SIRPQVX4WQ6GOTUQVUVYYIOMCMY6YKNBSOZZBGQ5MZVF6Y76===",
+    },
+    {
+      location: [51.59, -0.71],
+      name: "Beaconsfield / Marlow",
+      detail: "54.2 km · 409 m ascent · 8 Mar 2025",
+      activityId: "13824714059",
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/Q7D25LITP4CWVBDFNKEGDT5ZIZRXDPZLGY67VIZI75HU6H5UMYEBLG3PDFRLRKM54GYJKJVBQ43CO2GT5FC3Q===",
     },
     {
       location: [57.4778, -4.2247],
