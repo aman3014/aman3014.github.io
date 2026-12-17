@@ -94,30 +94,31 @@ globe.add(traveler);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const toggle = document.querySelector("#globe-toggle");
 toggle.hidden = false;
-let playing = !reduced.matches;
+let intro = !reduced.matches;
 let visible = false;
 let dragging = false;
 let elapsed = 0;
 let previous = 0;
-let offset = 0;
+
 let frame;
 let velocity = 0;
 let lastX = 0;
 let lastMove = 0;
-let zoomOut = 0;
 
-// Give the long flight more time, then linger in London before looping.
+// Give the long flight more time, then linger in London before handing over control.
 const times = [0, 4.8, 6.5, 8.4];
 function drawJourney() {
-  const t = elapsed % 12;
+  const t = elapsed;
   const phase = (t * Math.PI) / 6;
   const focus =
-    (1 - zoomOut) *
     T.MathUtils.smootherstep(t, 3.1, 5.4) *
     (1 - T.MathUtils.smootherstep(t, 9, 12));
   // Centre the European stops before magnifying their short legs.
-  globe.rotation.y =
-    T.MathUtils.lerp(-0.68 - 0.28 * Math.cos(phase), -0.075, focus) + offset;
+  globe.rotation.y = T.MathUtils.lerp(
+    -0.68 - 0.28 * Math.cos(phase),
+    -0.075,
+    focus,
+  );
   globe.rotation.x = T.MathUtils.lerp(
     0.64 - 0.12 * Math.cos(phase),
     0.83,
@@ -139,45 +140,50 @@ function drawJourney() {
   }
   render();
 }
+function finishIntro() {
+  intro = false;
+  elapsed = 12;
+  drawJourney();
+  globe.rotation.set(0.72, -0.46, 0);
+  canvas.style.cursor = "grab";
+  canvas.tabIndex = 0;
+  toggle.hidden = true;
+  render();
+}
+
 function animate(now) {
   const dt = previous ? Math.min(now - previous, 80) / 1000 : 0;
-  if (Math.abs(velocity) > 0.2) {
-    // Integrate exponential friction independently of display refresh rate.
-    const decay = Math.exp(-1.35 * dt);
-    offset += (velocity * (1 - decay)) / 1.35;
-    velocity *= decay;
-    zoomOut = T.MathUtils.damp(zoomOut, 1, 6, dt);
-  } else {
-    velocity = 0;
-    // Return by the shortest arc, even after several full turns.
-    offset = T.MathUtils.damp(
-      Math.atan2(Math.sin(offset), Math.cos(offset)),
-      0,
-      2.8,
-      dt,
-    );
-    zoomOut = T.MathUtils.damp(zoomOut, 0, 2.8, dt);
-    elapsed += dt;
-  }
   previous = now;
-  drawJourney();
+  if (intro) {
+    elapsed += dt;
+    if (elapsed >= 12) return finishIntro();
+    drawJourney();
+  } else {
+    const decay = Math.exp(-1.35 * dt);
+    globe.rotation.y += (velocity * (1 - decay)) / 1.35;
+    velocity *= decay;
+    render();
+    if (Math.abs(velocity) < 0.025) {
+      velocity = 0;
+      return;
+    }
+  }
   frame = requestAnimationFrame(animate);
 }
 function syncPlayback() {
   cancelAnimationFrame(frame);
   previous = 0;
-  toggle.textContent = playing ? "Pause globe" : "Play globe";
-  if (playing && visible && !dragging && !document.hidden)
+  if ((intro || velocity) && visible && !dragging && !document.hidden)
     frame = requestAnimationFrame(animate);
 }
 toggle.onclick = () => {
-  velocity = 0;
-  playing = !playing;
+  finishIntro();
   syncPlayback();
 };
 reduced.onchange = () => {
+  if (!reduced.matches) return;
   velocity = 0;
-  playing = !reduced.matches;
+  if (intro) finishIntro();
   syncPlayback();
 };
 new IntersectionObserver(([entry]) => {
@@ -186,7 +192,9 @@ new IntersectionObserver(([entry]) => {
 }).observe(canvas);
 document.addEventListener("visibilitychange", syncPlayback);
 canvas.onpointerdown = (e) => {
+  if (intro || dragging) return;
   canvas.setPointerCapture(e.pointerId);
+  canvas.style.cursor = "grabbing";
   velocity = 0;
   lastX = e.clientX;
   lastMove = e.timeStamp;
@@ -194,12 +202,8 @@ canvas.onpointerdown = (e) => {
   syncPlayback();
 };
 canvas.onpointerup = (e) => {
-  if (
-    e.timeStamp - lastMove > 85 ||
-    !playing ||
-    reduced.matches ||
-    Math.abs(velocity) < 3
-  )
+  if (!dragging || !canvas.hasPointerCapture(e.pointerId)) return;
+  if (e.timeStamp - lastMove > 85 || reduced.matches || Math.abs(velocity) < 3)
     velocity = 0;
   else velocity = T.MathUtils.clamp(velocity * 2.4, -32, 32);
 };
@@ -208,10 +212,11 @@ canvas.onpointercancel = () => {
 };
 canvas.onlostpointercapture = () => {
   dragging = false;
+  canvas.style.cursor = "grab";
   syncPlayback();
 };
 canvas.onpointermove = (e) => {
-  if (!canvas.hasPointerCapture(e.pointerId)) return;
+  if (!dragging || !canvas.hasPointerCapture(e.pointerId)) return;
   const delta =
     ((e.clientX - lastX) * Math.PI) / Math.max(canvas.clientWidth * 0.7, 1);
   const ms = Math.max(5, e.timeStamp - lastMove);
@@ -220,10 +225,20 @@ canvas.onpointermove = (e) => {
     (delta * 1000) / ms,
     0.65,
   );
-  offset += delta / camera.zoom;
+  globe.rotation.y += delta;
   lastX = e.clientX;
   lastMove = e.timeStamp;
-  drawJourney();
+  render();
 };
-drawJourney();
-syncPlayback();
+canvas.onkeydown = (e) => {
+  if (intro || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  velocity = 0;
+  globe.rotation.y += e.key === "ArrowLeft" ? -0.15 : 0.15;
+  render();
+};
+if (intro) {
+  toggle.textContent = "Skip to free spin";
+  canvas.style.cursor = "default";
+  drawJourney();
+} else finishIntro();
