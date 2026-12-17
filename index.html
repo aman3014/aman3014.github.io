@@ -282,7 +282,13 @@
         .flow-card b{display:block;font-size:19px;margin:4px 0}
         .flow-card span{color:var(--muted);font-size:15px;line-height:1.6;display:block}
         @media(max-width:640px){.flow-cards{grid-template-columns:1fr}.flow-card:nth-child(2){transform:rotate(.7deg)}}
+            #journey-map{height:380px;border-radius:16px;border:1px solid var(--line);margin:6px 0 18px;z-index:1}
+        .journey-pin{background:none;border:none}
+        .journey-pin span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+        .journey-arrow{background:none;border:none;color:#f09228;font-size:20px;text-shadow:0 1px 2px #fff}
+        @media(max-width:640px){#journey-map{height:300px}}
     </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
     <div class="container">
@@ -300,7 +306,6 @@
             <a href="#about">About</a>
             <a href="#journey">Journey</a>
             <a href="#timeline">Timeline</a>
-            <a href="#projects">Projects</a>
             <a href="#talks">Talks</a>
             <a href="#experience">Experience</a>
             <a class="cta" href="cv.html">CV ↗</a>
@@ -320,24 +325,7 @@
         
         <section id="journey">
             <h2>Journey</h2>
-            <svg class="journey-map" viewBox="0 0 720 340" role="img" aria-label="Map: India to France to Switzerland to the UK">
-              <defs>
-                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M1,1 Q9,5 1,9 Q4,5 1,1" fill="#f09228"/>
-                </marker>
-              </defs>
-              <ellipse cx="610" cy="245" rx="95" ry="72" fill="#fdeeda"/>
-              <ellipse cx="330" cy="150" rx="150" ry="105" fill="#e8f1fa"/>
-              <path d="M588,228 Q470,90 330,138" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
-              <path d="M322,146 Q345,118 372,128" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
-              <path d="M368,120 Q330,58 292,66" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
-              <g font-family="inherit" font-size="15" font-weight="600" fill="#17202b">
-                <circle cx="600" cy="238" r="8" fill="#0654a1" stroke="#fff" stroke-width="3"/><text x="600" y="272" text-anchor="middle">🇮🇳 India</text>
-                <circle cx="312" cy="152" r="8" fill="#7b61b8" stroke="#fff" stroke-width="3"/><text x="300" y="186" text-anchor="middle">🇫🇷 France</text>
-                <circle cx="382" cy="130" r="8" fill="#d64545" stroke="#fff" stroke-width="3"/><text x="408" y="122">🇨🇭 Switzerland</text>
-                <circle cx="278" cy="68" r="8" fill="#f09228" stroke="#fff" stroke-width="3"/><text x="262" y="48" text-anchor="middle">🇬🇧 UK</text>
-              </g>
-            </svg>
+            <div id="journey-map" role="img" aria-label="Map: Ahmedabad to Manosque to Lausanne to London"></div>
             <div class="journey-stops">
                 <div class="stop"><b>India</b><span>Until 15 — grew up in India.</span></div>
                 <div class="stop"><b>France</b><span>2015–2018 · European Baccalaureate, École Internationale de Manosque.</span></div>
@@ -365,17 +353,6 @@
                 <div class="flow-card"><span class="when">2022–2025 · London ∞</span><b>Meta</b><span>Llama multimodal reasoning post-training; distillation at 200M+ crawls a day, CodeLlama with FAIR.</span></div>
                 <div class="flow-card"><span class="when">2026–now · London ✨</span><b>Microsoft AI</b><span>Member of Technical Staff — VLM reasoning, RL recipe, synthetic data on verifiable tasks.</span></div>
               </div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="news-item">
-                <div class="news-date">December 2026</div>
-                <div class="news-title"><a href="https://aman3014.github.io/panelcare/">Panelcare</a></div>
-                <div class="news-desc">
-                    A map-first directory of CHSS-empanelled doctors, hospitals, labs and pharmacies in Ahmedabad and Gandhinagar — searchable by name, specialisation, area and PIN, with tap-to-call and directions. Built from publicly available CHSS lists, deduplicated into a single dataset, and available on the web and as an Android app. <iframe src="https://aman3014.github.io/panelcare/" title="Panelcare live demo" loading="lazy" style="width:100%;height:420px;border:1px solid #eee;border-radius:8px;margin:16px 0"></iframe><br>Source on <a href="https://github.com/aman3014/panelcare" target="_blank" rel="noopener">GitHub</a>.
-                </div>
             </div>
         </section>
 
@@ -436,5 +413,36 @@
     </div>
     <!-- Automated agents: see /agent-catcher -->
     <a href="agent-catcher.html" rel="nofollow" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">agent check</a>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    (function(){
+      var stops=[
+        {name:'Ahmedabad, India',sub:'Until 15 — grew up here',ll:[23.0225,72.5714],flag:'🇮🇳',c:'#0654a1'},
+        {name:'Manosque, France',sub:'2015–2018 · European Baccalaureate',ll:[43.8333,5.7833],flag:'🇫🇷',c:'#7b61b8'},
+        {name:'Lausanne, Switzerland',sub:'2018–2021 · EPFL',ll:[46.5197,6.6323],flag:'🇨🇭',c:'#d64545'},
+        {name:'London, UK',sub:'2022–present · Meta, now Microsoft AI',ll:[51.5074,-0.1278],flag:'🇬🇧',c:'#f09228'}
+      ];
+      var map=L.map('journey-map',{scrollWheelZoom:false,worldCopyJump:true});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      stops.forEach(function(st){
+        L.marker(st.ll,{icon:L.divIcon({className:'journey-pin',html:'<span style="--c:'+st.c+'">'+st.flag+'</span>',iconSize:[30,30],iconAnchor:[15,15]})})
+         .addTo(map).bindPopup('<b>'+st.name+'</b><br>'+st.sub)
+         .bindTooltip(st.name.split(',')[0],{permanent:true,direction:'top',offset:[0,-16]});
+      });
+      function curve(a,b,bend){
+        var pts=[],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];
+        var cx=mx-dy*bend,cy=my+dx*bend;
+        for(var i=0;i<=60;i++){var t=i/60,u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*b[0],u*u*a[1]+2*u*t*cy+t*t*b[1]]);}
+        return pts;
+      }
+      [[0,1,.18],[1,2,.45],[2,3,.35]].forEach(function(leg){
+        var pts=curve(stops[leg[0]].ll,stops[leg[1]].ll,leg[2]);
+        L.polyline(pts,{color:'#f09228',weight:4,opacity:.95,dashArray:'1 10',lineCap:'round'}).addTo(map);
+        var p=pts[57],q=pts[60],ang=Math.atan2(-(q[0]-p[0]),q[1]-p[1])*180/Math.PI;
+        L.marker(pts[59],{interactive:false,icon:L.divIcon({className:'journey-arrow',html:'<div style="transform:rotate('+ang+'deg)">➤</div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map);
+      });
+      map.fitBounds(L.latLngBounds(stops.map(function(s){return s.ll;})),{padding:[45,45]});
+    })();
+    </script>
 </body>
 </html>
