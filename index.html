@@ -309,7 +309,33 @@
         .video-wrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin:14px 0}
         .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
         @media(prefers-reduced-motion:reduce){.bar,.qa,.blk{animation:none;opacity:1}}
-    </style>
+    
+/* Desktop layout */
+@media(min-width:900px){
+ .container{max-width:1180px;padding:64px 48px 48px}
+ h1{font-size:64px}.tagline{font-size:21px}
+ nav{max-width:900px}
+ section{padding:42px 48px;margin-bottom:32px}
+ section h2{font-size:30px}
+ .bio{max-width:860px;font-size:19px}
+ #journey-map{height:480px}
+ .journey-stops{gap:24px}.stop span{font-size:15px}
+ .flow-cards{gap:24px}.flow-card{padding:24px}
+ .work-grid{gap:24px}.demo{padding:22px}
+ #talks .news-item,#experience .news-item,#education .news-item{max-width:920px}
+ #work .news-desc{max-width:980px}
+ .video-wrap{max-width:860px}
+}
+@media(min-width:900px) and (max-width:1100px){.container{padding-left:32px;padding-right:32px}}
+
+@media(min-width:1024px){
+ #talks{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+ #talks h2,#talks img{grid-column:1/-1}
+ #experience{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+ #experience h2{grid-column:1/-1}
+ #experience .news-item{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fbfdff}
+}
+</style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
