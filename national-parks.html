@@ -1,13 +1,258 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US National Parks — Aman Bansal</title><meta name="description" content="Aman Bansal hiking US national parks: Sequoia, Pinnacles, Acadia, Zion, Bryce Canyon and Yosemite."><link rel="canonical" href="https://aman3014.github.io/national-parks.html"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><style>*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:1100px;margin:0 auto;padding:48px 24px 72px;line-height:1.7;color:#222;background:#fafafa}h1{font-size:44px;margin:.2em 0}h2{margin-top:44px}a{color:#0654a1}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}.stat{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:22px}.stat b{font-size:36px;display:block;line-height:1.1}.stat span{color:#666}#map{height:460px;border-radius:16px;border:1px solid #ddd;z-index:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.card{background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:20px}.card h3{margin:.1em 0}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}figure{margin:0}img{width:100%;border-radius:14px}figcaption{color:#666;font-size:15px;margin-top:8px}nav{display:flex;gap:18px;flex-wrap:wrap}</style></head><body>
-<nav><a href="/">← Aman Bansal</a><a href="/hobbies.html">Cycling</a><a href="/cv.html">CV</a></nav>
-<h1>US National Parks 🥾</h1>
-<p>Eight hikes tracked on Strava, from Maine's rocky coast to Utah's red canyons and California's granite and giant trees.</p>
-<div class="stats"><div class="stat"><b>8</b><span>hikes</span></div><div class="stat"><b>6</b><span>national parks</span></div><div class="stat"><b>3</b><span>states — CA, UT, ME</span></div></div>
-<div id="map"></div>
-<h2>The hikes</h2><div class="grid"><div class="card"><h3>Sequoia National Park</h3><p>California — giant sequoias</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Pinnacles National Park</h3><p>California — volcanic spires and condors</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Acadia National Park</h3><p>Maine — rocky Atlantic coast</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Zion — Angels Landing</h3><p>Utah — the famous chained ridge</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Zion — The Narrows</h3><p>Utah — hiking up the Virgin River</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Bryce Canyon National Park</h3><p>Utah — hoodoos</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Yosemite National Park</h3><p>California — valley hike 1</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div><div class="card"><h3>Yosemite National Park</h3><p>California — valley hike 2</p><p><a href="https://www.strava.com" target="_blank" rel="noopener">View on Strava ↗</a></p></div></div>
-<h2>National parks completion tracker</h2>
-<p><strong>6 of 63</strong> US national parks visited (9.5%).</p>
-<div style="background:#e5e5e5;border-radius:999px;height:22px;overflow:hidden;margin:12px 0 24px"><div style="background:#2e7d32;height:100%;width:9.5%;border-radius:999px"></div></div>
-<style>.chip{display:inline-block;padding:6px 12px;margin:4px;border-radius:999px;background:#eee;color:#888;font-size:14px}.chip.done{background:#e0f2e3;color:#1b5e20;font-weight:600;border:1px solid #2e7d32}</style>
-<div><span class="chip done">✓ Acadia</span><span class="chip ">American Samoa</span><span class="chip ">Arches</span><span class="chip ">Badlands</span><span class="chip ">Big Bend</span><span class="chip ">Biscayne</span><span class="chip ">Black Canyon of the Gunnison</span><span class="chip done">✓ Bryce Canyon</span><span class="chip ">Canyonlands</span><span class="chip ">Capitol Reef</span><span class="chip ">Carlsbad Caverns</span><span class="chip ">Channel Islands</span><span class="chip ">Congaree</span><span class="chip ">Crater Lake</span><span class="chip ">Cuyahoga Valley</span><span class="chip ">Death Valley</span><span class="chip ">Denali</span><span class="chip ">Dry Tortugas</span><span class="chip ">Everglades</span><span class="chip ">Gates of the Arctic</span><span class="chip ">Gateway Arch</span><span class="chip ">Glacier</span><span class="chip ">Glacier Bay</span><span class="chip ">Grand Canyon</span><span class="chip ">Grand Teton</span><span class="chip ">Great Basin</span><span class="chip ">Great Sand Dunes</span><span class="chip ">Great Smoky Mountains</span><span class="chip ">Guadalupe Mountains</span><span class="chip ">Haleakalā</span><span class="chip ">Hawaiʻi Volcanoes</span><span class="chip ">Hot Springs</span><span class="chip ">Indiana Dunes</span><span class="chip ">Isle Royale</span><span class="chip ">Joshua Tree</span><span class="chip ">Katmai</span><span class="chip ">Kenai Fjords</span><span class="chip ">Kings Canyon</span><span class="chip ">Kobuk Valley</span><span class="chip ">Lake Clark</span><span class="chip ">Lassen Volcanic</span><span class="chip ">Mammoth Cave</span><span class="chip ">Mesa Verde</span><span class="chip ">Mount Rainier</span><span class="chip ">New River Gorge</span><span class="chip ">North Cascades</span><span class="chip ">Olympic</span><span class="chip ">Petrified Forest</span><span class="chip done">✓ Pinnacles</span><span class="chip ">Redwood</span><span class="chip ">Rocky Mountain</span><span class="chip ">Saguaro</span><span class="chip done">✓ Sequoia</span><span class="chip ">Shenandoah</span><span class="chip ">Theodore Roosevelt</span><span class="chip ">Virgin Islands</span><span class="chip ">Voyageurs</span><span class="chip ">White Sands</span><span class="chip ">Wind Cave</span><span class="chip ">Wrangell–St. Elias</span><span class="chip ">Yellowstone</span><span class="chip done">✓ Yosemite</span><span class="chip done">✓ Zion</span></div>
-<script>var map=L.map('map',{scrollWheelZoom:false}).setView([39.5, -104],4);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);L.marker([36.4864,-118.5658]).addTo(map).bindPopup('Sequoia National Park');L.marker([36.4906,-121.1825]).addTo(map).bindPopup('Pinnacles National Park');L.marker([44.3386,-68.2733]).addTo(map).bindPopup('Acadia National Park');L.marker([37.2692,-112.9469]).addTo(map).bindPopup('Zion — Angels Landing');L.marker([37.3119,-112.9479]).addTo(map).bindPopup('Zion — The Narrows');L.marker([37.593,-112.187]).addTo(map).bindPopup('Bryce Canyon National Park');L.marker([37.7456,-119.5936]).addTo(map).bindPopup('Yosemite National Park');L.marker([37.7459,-119.5332]).addTo(map).bindPopup('Yosemite National Park');</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>US National Parks — Aman Bansal</title>
+    <meta
+      name="description"
+      content="Aman Bansal hiking US national parks: Sequoia, Pinnacles, Acadia, Zion, Bryce Canyon and Yosemite."
+    />
+    <link
+      rel="canonical"
+      href="https://aman3014.github.io/national-parks.html"
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+
+    <link rel="stylesheet" href="parks.css" />
+    <link rel="stylesheet" href="passport.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">← Aman Bansal</a><a href="/hobbies.html">Cycling</a
+      ><a href="/cv.html">CV</a>
+    </nav>
+    <h1>US National Parks</h1>
+    <p>
+      Eight hikes tracked on Strava, from Maine's rocky coast to Utah's red
+      canyons and California's granite and giant trees.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>hikes</span></div>
+      <div class="stat"><b>6</b><span>national parks</span></div>
+      <div class="stat"><b>3</b><span>states — CA, UT, ME</span></div>
+    </div>
+    <section id="hikes" aria-labelledby="hike-title">
+      <h2 id="hike-title">Explore the hikes</h2>
+      <p>Select a hike to zoom in and see the recorded route on Strava.</p>
+      <div class="explorer">
+        <div class="atlas">
+          <div id="map" aria-label="Hike locations" role="region"></div>
+          <div class="map-caption">
+            <span role="status" id="location">All hike locations</span
+            ><a href="#recording" id="track" hidden>Recording ↓</a>
+            <button id="overview" type="button" hidden>Reset map ↺</button>
+          </div>
+        </div>
+        <div class="hike-list">
+          <a
+            class="hike"
+            data-lat="36.58"
+            data-lng="-118.75"
+            href="https://www.strava.com/activities/20796427984"
+            ><span>01</span>
+            <div>
+              <strong>Sequoia · Congress Trail</strong
+              ><small>6.88 km · 148 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="36.4906"
+            data-lng="-121.1825"
+            href="https://www.strava.com/activities/20718633039"
+            ><span>02</span>
+            <div>
+              <strong>Pinnacles</strong><small>22.09 km · 682 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="44.33"
+            data-lng="-68.19"
+            href="https://www.strava.com/activities/19757519997"
+            ><span>03</span>
+            <div>
+              <strong>Acadia · Beehive Trail</strong
+              ><small>4.58 km · 173 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="37.2692"
+            data-lng="-112.9469"
+            data-note="My watch died on the way back, so the recording ends early."
+            href="https://www.strava.com/activities/15910628864"
+            ><span>04</span>
+            <div>
+              <strong>Zion · Angels Landing</strong
+              ><small>6.94 km · 489 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="37.3119"
+            data-lng="-112.9479"
+            data-note="GPS reception was unreliable in the canyon. The recorded route and distance are approximate."
+            href="https://www.strava.com/activities/15894349490"
+            ><span>05</span>
+            <div>
+              <strong>Zion · The Narrows</strong
+              ><small>15.09 km · 154 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="37.593"
+            data-lng="-112.187"
+            href="https://www.strava.com/activities/15882023567"
+            ><span>06</span>
+            <div>
+              <strong
+                >Bryce Canyon · Queens Trail, Navajo Loop and Wall
+                Street</strong
+              ><small>6.23 km · 278 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="37.76"
+            data-lng="-119.81"
+            href="https://www.strava.com/activities/14236914374"
+            ><span>07</span>
+            <div>
+              <strong>Yosemite · Dead Giant Tunnel Tree</strong
+              ><small>3.40 km · 216 m ascent</small>
+            </div></a
+          >
+
+          <a
+            class="hike"
+            data-lat="37.73"
+            data-lng="-119.56"
+            data-note="My watch died during this hike, so the recording is incomplete."
+            href="https://www.strava.com/activities/14228978678"
+            ><span>08</span>
+            <div>
+              <strong>Yosemite · Mist and Panorama Trails</strong
+              ><small>30 km · 2,171 m ascent</small>
+            </div></a
+          >
+        </div>
+      </div>
+      <section id="recording" hidden>
+        <div>
+          <h3 id="recording-title"></h3>
+          <p id="recording-note"></p>
+          <a id="strava-link">Open on Strava ↗</a>
+        </div>
+        <div id="hike-activity"></div>
+      </section>
+    </section>
+    <section id="passport" aria-labelledby="passport-title">
+      <h2 id="passport-title">National park passport</h2>
+      <div class="passport-progress">
+        <progress
+          max="63"
+          value="6"
+          aria-label="National parks visited"
+        ></progress>
+        <span>6 of 63 visited</span>
+      </div>
+      <div class="passport-tools" hidden>
+        <div role="group" aria-label="Filter parks">
+          <button type="button" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" data-filter="visited" aria-pressed="false">
+            Visited
+          </button>
+          <button type="button" data-filter="remaining" aria-pressed="false">
+            To go
+          </button>
+        </div>
+        <input
+          type="search"
+          placeholder="Find a park"
+          aria-label="Find a park"
+        />
+      </div>
+      <p class="passport-results" role="status"></p>
+      <ul class="passport-list">
+        <li data-state="ME" class="visited">Acadia</li>
+        <li data-state="AS">American Samoa</li>
+        <li data-state="UT">Arches</li>
+        <li data-state="SD">Badlands</li>
+        <li data-state="TX">Big Bend</li>
+        <li data-state="FL">Biscayne</li>
+        <li data-state="CO">Black Canyon of the Gunnison</li>
+        <li data-state="UT" class="visited">Bryce Canyon</li>
+        <li data-state="UT">Canyonlands</li>
+        <li data-state="UT">Capitol Reef</li>
+        <li data-state="NM">Carlsbad Caverns</li>
+        <li data-state="CA">Channel Islands</li>
+        <li data-state="SC">Congaree</li>
+        <li data-state="OR">Crater Lake</li>
+        <li data-state="OH">Cuyahoga Valley</li>
+        <li data-state="CA">Death Valley</li>
+        <li data-state="AK">Denali</li>
+        <li data-state="FL">Dry Tortugas</li>
+        <li data-state="FL">Everglades</li>
+        <li data-state="AK">Gates of the Arctic</li>
+        <li data-state="MO">Gateway Arch</li>
+        <li data-state="MT">Glacier</li>
+        <li data-state="AK">Glacier Bay</li>
+        <li data-state="AZ">Grand Canyon</li>
+        <li data-state="WY">Grand Teton</li>
+        <li data-state="NV">Great Basin</li>
+        <li data-state="CO">Great Sand Dunes</li>
+        <li data-state="TN · NC">Great Smoky Mountains</li>
+        <li data-state="TX">Guadalupe Mountains</li>
+        <li data-state="HI">Haleakalā</li>
+        <li data-state="HI">Hawaiʻi Volcanoes</li>
+        <li data-state="AR">Hot Springs</li>
+        <li data-state="IN">Indiana Dunes</li>
+        <li data-state="MI">Isle Royale</li>
+        <li data-state="CA">Joshua Tree</li>
+        <li data-state="AK">Katmai</li>
+        <li data-state="AK">Kenai Fjords</li>
+        <li data-state="CA">Kings Canyon</li>
+        <li data-state="AK">Kobuk Valley</li>
+        <li data-state="AK">Lake Clark</li>
+        <li data-state="CA">Lassen Volcanic</li>
+        <li data-state="KY">Mammoth Cave</li>
+        <li data-state="CO">Mesa Verde</li>
+        <li data-state="WA">Mount Rainier</li>
+        <li data-state="WV">New River Gorge</li>
+        <li data-state="WA">North Cascades</li>
+        <li data-state="WA">Olympic</li>
+        <li data-state="AZ">Petrified Forest</li>
+        <li data-state="CA" class="visited">Pinnacles</li>
+        <li data-state="CA">Redwood</li>
+        <li data-state="CO">Rocky Mountain</li>
+        <li data-state="AZ">Saguaro</li>
+        <li data-state="CA" class="visited">Sequoia</li>
+        <li data-state="VA">Shenandoah</li>
+        <li data-state="ND">Theodore Roosevelt</li>
+        <li data-state="VI">Virgin Islands</li>
+        <li data-state="MN">Voyageurs</li>
+        <li data-state="NM">White Sands</li>
+        <li data-state="SD">Wind Cave</li>
+        <li data-state="AK">Wrangell–St. Elias</li>
+        <li data-state="WY · MT · ID">Yellowstone</li>
+        <li data-state="CA" class="visited">Yosemite</li>
+        <li data-state="UT" class="visited">Zion</li>
+      </ul>
+    </section>
+    <script src="passport.js"></script>
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="strava.js"></script>
+    <script src="parks.js"></script>
+  </body>
+</html>

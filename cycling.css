@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1080px;
+  padding: 0 5vw;
+  color: #192e26;
+  background: #faf8f2;
+  font:
+    16px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+nav,
+footer {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #c9d0c5;
+}
+nav a:first-child {
+  margin-right: auto;
+  font:
+    22px Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+a {
+  color: #205a43;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+h1,
+h2,
+b {
+  font:
+    normal 1em/1.06 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(68px, 10vw, 112px);
+  margin: 56px 0 34px;
+}
+h2 {
+  font-size: clamp(32px, 5vw, 50px);
+  margin: 64px 0 22px;
+}
+.photos,
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+figure {
+  margin: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+figcaption,
+.stats span {
+  font-size: 14px;
+  color: #53635b;
+  display: block;
+  margin-top: 8px;
+}
+.stats {
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid #c9d0c5;
+  margin: 36px 0;
+  padding: 26px 0;
+}
+b {
+  font-size: clamp(32px, 5vw, 54px);
+  color: #205a43;
+}
+aside {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  align-items: baseline;
+}
+aside strong {
+  font:
+    normal 28px Georgia,
+    serif;
+}
+p {
+  margin: 0;
+}
+#map {
+  height: clamp(340px, 48vw, 510px);
+  border-radius: 5px;
+  background: #e4eadf;
+  z-index: 0;
+}
+footer {
+  margin-top: 52px;
+  border-top: 1px solid #c9d0c5;
+  border-bottom: 0;
+}
+@media (max-width: 640px) {
+  .photos,
+  aside {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  nav a:first-child {
+    font-size: 19px;
+  }
+  .stats {
+    gap: 8px;
+  }
+  .stats span {
+    font-size: 12px;
+  }
+  b {
+    font-size: clamp(23px, 6.5vw, 32px);
+  }
+}
+aside small {
+  display: block;
+  color: #99431d;
+  font: 600 12px/2 system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+#places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#places button {
+  font: 500 14px system-ui;
+  color: #205a43;
+  background: transparent;
+  border: 1px solid #9cb1a5;
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+#places button:hover {
+  background: #e2ebdd;
+}
+#places button[aria-pressed="true"] {
+  color: white;
+  background: #205a43;
+  border-color: #205a43;
+}
+#places button:last-child {
+  color: #99431d;
+  border-color: #b95524;
+}
+#places button:last-child[aria-pressed="true"] {
+  color: white;
+  background: #99431d;
+}
+#ride-info {
+  margin-top: 14px;
+  color: #205a43;
+}
