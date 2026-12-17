@@ -101,6 +101,10 @@ let elapsed = 0;
 let previous = 0;
 let offset = 0;
 let frame;
+let velocity = 0;
+let lastX = 0;
+let lastMove = 0;
+let zoomOut = 0;
 
 // Give the long flight more time, then linger in London before looping.
 const times = [0, 4.8, 6.5, 8.4];
@@ -108,6 +112,7 @@ function drawJourney() {
   const t = elapsed % 12;
   const phase = (t * Math.PI) / 6;
   const focus =
+    (1 - zoomOut) *
     T.MathUtils.smootherstep(t, 3.1, 5.4) *
     (1 - T.MathUtils.smootherstep(t, 9, 12));
   // Centre the European stops before magnifying their short legs.
@@ -135,7 +140,25 @@ function drawJourney() {
   render();
 }
 function animate(now) {
-  if (previous) elapsed += Math.min(now - previous, 100) / 1000;
+  const dt = previous ? Math.min(now - previous, 80) / 1000 : 0;
+  if (Math.abs(velocity) > 0.2) {
+    // Integrate exponential friction independently of display refresh rate.
+    const decay = Math.exp(-1.35 * dt);
+    offset += (velocity * (1 - decay)) / 1.35;
+    velocity *= decay;
+    zoomOut = T.MathUtils.damp(zoomOut, 1, 6, dt);
+  } else {
+    velocity = 0;
+    // Return by the shortest arc, even after several full turns.
+    offset = T.MathUtils.damp(
+      Math.atan2(Math.sin(offset), Math.cos(offset)),
+      0,
+      2.8,
+      dt,
+    );
+    zoomOut = T.MathUtils.damp(zoomOut, 0, 2.8, dt);
+    elapsed += dt;
+  }
   previous = now;
   drawJourney();
   frame = requestAnimationFrame(animate);
@@ -148,10 +171,12 @@ function syncPlayback() {
     frame = requestAnimationFrame(animate);
 }
 toggle.onclick = () => {
+  velocity = 0;
   playing = !playing;
   syncPlayback();
 };
 reduced.onchange = () => {
+  velocity = 0;
   playing = !reduced.matches;
   syncPlayback();
 };
@@ -162,8 +187,24 @@ new IntersectionObserver(([entry]) => {
 document.addEventListener("visibilitychange", syncPlayback);
 canvas.onpointerdown = (e) => {
   canvas.setPointerCapture(e.pointerId);
+  velocity = 0;
+  lastX = e.clientX;
+  lastMove = e.timeStamp;
   dragging = true;
   syncPlayback();
+};
+canvas.onpointerup = (e) => {
+  if (
+    e.timeStamp - lastMove > 85 ||
+    !playing ||
+    reduced.matches ||
+    Math.abs(velocity) < 3
+  )
+    velocity = 0;
+  else velocity = T.MathUtils.clamp(velocity * 2.4, -32, 32);
+};
+canvas.onpointercancel = () => {
+  velocity = 0;
 };
 canvas.onlostpointercapture = () => {
   dragging = false;
@@ -171,7 +212,17 @@ canvas.onlostpointercapture = () => {
 };
 canvas.onpointermove = (e) => {
   if (!canvas.hasPointerCapture(e.pointerId)) return;
-  offset += e.movementX * 0.01;
+  const delta =
+    ((e.clientX - lastX) * Math.PI) / Math.max(canvas.clientWidth * 0.7, 1);
+  const ms = Math.max(5, e.timeStamp - lastMove);
+  velocity = T.MathUtils.lerp(
+    ms > 85 ? 0 : velocity,
+    (delta * 1000) / ms,
+    0.65,
+  );
+  offset += delta / camera.zoom;
+  lastX = e.clientX;
+  lastMove = e.timeStamp;
   drawJourney();
 };
 drawJourney();

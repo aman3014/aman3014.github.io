@@ -12,7 +12,7 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    import("./globe.js?v=4").catch(
+    import("./globe.js?v=5").catch(
       () => (document.querySelector("canvas").hidden = true),
     );
   },
