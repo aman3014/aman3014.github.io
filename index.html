@@ -200,43 +200,6 @@
         .news-desc a:hover {
             border-bottom-color: #0654a1;
         }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            margin-bottom: 40px;
-        }
-
-        .skill-category h3 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #333;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .skill-tag {
-            background: #f0f0f0;
-            color: #555;
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .skill-tag:hover {
-            background: #0654a1;
-            color: white;
-        }
-
         /* Footer */
         footer {
             text-align: center;
@@ -275,11 +238,6 @@
                 padding: 16px 0;
             }
 
-            .skills-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
             .header-links {
                 gap: 16px;
             }
@@ -288,6 +246,31 @@
                 font-size: 16px;
             }
         }
+
+        /* 2026 refresh */
+        :root{--ink:#17202b;--muted:#5b6b7c;--accent:#0654a1;--accent2:#f09228;--card:#fff;--line:#e6ecf2}
+        body{background:linear-gradient(180deg,#eef5fc 0,#fafafa 420px);color:var(--ink);font-size:17px}
+        .container{max-width:760px;padding:56px 22px 40px}
+        header{margin-bottom:8px} h1{font-size:52px;letter-spacing:-2px}
+        .tagline{font-size:19px;color:var(--muted)}
+        nav{position:sticky;top:14px;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin:28px auto 44px;gap:6px;flex-wrap:wrap;box-shadow:0 8px 30px rgba(20,50,90,.08)}
+        nav a{padding:7px 13px;border-radius:999px;font-size:15px}
+        nav a:hover{background:#eef5fc}
+        nav a.cta{background:var(--accent);color:#fff}
+        nav a.cta:hover{background:#0a6ac4}
+        nav a.cta2{background:#fff3e4;color:#9a5a08}
+        section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 36px;margin-bottom:26px;box-shadow:0 4px 24px rgba(20,50,90,.05);text-align:left}
+        section h2{text-align:left;font-size:26px;margin-bottom:22px;letter-spacing:-.5px}
+        .profile-section{text-align:center}
+        .bio{text-align:left;max-width:620px;margin-left:auto;margin-right:auto}
+        .current-role{border-radius:20px;margin-bottom:26px}
+        .news-item{border-bottom-color:var(--line)}
+        .journey-map{width:100%;height:auto;display:block;margin:6px 0 18px}
+        .journey-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+        .stop{border-top:3px solid var(--accent);padding-top:10px}
+        .stop:nth-child(2){border-color:#7b61b8}.stop:nth-child(3){border-color:#d64545}.stop:nth-child(4){border-color:var(--accent2)}
+        .stop b{display:block;font-size:16px}.stop span{color:var(--muted);font-size:14px;line-height:1.55;display:block}
+        @media(max-width:640px){section{padding:26px 20px}.journey-stops{grid-template-columns:1fr 1fr}h1{font-size:38px}nav{gap:2px}nav a{padding:6px 9px;font-size:14px}}
     </style>
 </head>
 <body>
@@ -304,12 +287,12 @@
 
         <nav>
             <a href="#about">About</a>
+            <a href="#journey">Journey</a>
             <a href="#projects">Projects</a>
             <a href="#talks">Talks</a>
-            <a href="cv.html">CV</a>
-            <a href="hobbies.html">Cycling</a>
             <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
+            <a class="cta" href="cv.html">CV ↗</a>
+            <a class="cta2" href="hobbies.html">Hobbies 🚲</a>
         </nav>
 
         <section class="profile-section" id="about">
@@ -320,6 +303,35 @@
             <p class="bio">
                 Previously a Research Engineer at <strong>Meta</strong> (2022–2025), I worked on Llama multimodal reasoning post-training at Meta Superintelligence Labs. I studied Computer Science at <strong>EPFL</strong> (GPA 5.7/6.0, top of class, Excellence Fellowship).
             </p>
+        </section>
+
+        
+        <section id="journey">
+            <h2>Journey</h2>
+            <svg class="journey-map" viewBox="0 0 720 340" role="img" aria-label="Map: India to France to Switzerland to the UK">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M1,1 Q9,5 1,9 Q4,5 1,1" fill="#f09228"/>
+                </marker>
+              </defs>
+              <ellipse cx="610" cy="245" rx="95" ry="72" fill="#fdeeda"/>
+              <ellipse cx="330" cy="150" rx="150" ry="105" fill="#e8f1fa"/>
+              <path d="M588,228 Q470,90 330,138" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
+              <path d="M322,146 Q345,118 372,128" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
+              <path d="M368,120 Q330,58 292,66" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" marker-end="url(#arr)"/>
+              <g font-family="inherit" font-size="15" font-weight="600" fill="#17202b">
+                <circle cx="600" cy="238" r="8" fill="#0654a1" stroke="#fff" stroke-width="3"/><text x="600" y="272" text-anchor="middle">🇮🇳 India</text>
+                <circle cx="312" cy="152" r="8" fill="#7b61b8" stroke="#fff" stroke-width="3"/><text x="300" y="186" text-anchor="middle">🇫🇷 France</text>
+                <circle cx="382" cy="130" r="8" fill="#d64545" stroke="#fff" stroke-width="3"/><text x="408" y="122">🇨🇭 Switzerland</text>
+                <circle cx="278" cy="68" r="8" fill="#f09228" stroke="#fff" stroke-width="3"/><text x="262" y="48" text-anchor="middle">🇬🇧 UK</text>
+              </g>
+            </svg>
+            <div class="journey-stops">
+                <div class="stop"><b>India</b><span>Until 15 — grew up in India.</span></div>
+                <div class="stop"><b>France</b><span>2015–2018 · European Baccalaureate, École Internationale de Manosque.</span></div>
+                <div class="stop"><b>Switzerland</b><span>2018–2021 · BSc Computer Science at EPFL, Lausanne.</span></div>
+                <div class="stop"><b>UK</b><span>2022–present · London — Meta, now Microsoft AI.</span></div>
+            </div>
         </section>
 
         <div class="current-role">
@@ -388,56 +400,8 @@
             </div>
         </section>
 
-        <section id="skills">
-            <h2>Skills</h2>
-
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programming</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C/C++</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Q#</span>
-                        <span class="skill-tag">SQL</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>AI/ML</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Machine Learning</span>
-                        <span class="skill-tag">Deep Learning</span>
-                        <span class="skill-tag">LLM Post-training</span>
-                        <span class="skill-tag">Reinforcement Learning</span>
-                        <span class="skill-tag">PyTorch</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Tools & Platforms</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Kubernetes</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Azure</span>
-                        <span class="skill-tag">Git</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">English</span>
-                        <span class="skill-tag">Hindi</span>
-                        <span class="skill-tag">French</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <footer>
-            <p>© 2026 Aman Bansal · LLM/VLM post-training and reinforcement learning.</p>
+            <p>© 2026 Aman Bansal · <a href="cv.html">CV</a> · <a href="hobbies.html">Hobbies</a> · <a href="https://linkedin.com/in/aman3014">LinkedIn</a></p>
         </footer>
     </div>
 </body>
