@@ -195,30 +195,28 @@ h2 {
   color: #fff;
   white-space: nowrap;
 }
-#recording:not([hidden]) {
+#trail:not([hidden]) {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 554px);
-  gap: 24px;
-  align-items: start;
-  padding: 24px 0;
-  border-top: 1px solid #cbcfc4;
-  margin-top: 24px;
+  align-items: center;
+  flex: 1;
+  background: #e6ece4;
+  min-width: 0;
 }
-#recording-title {
-  margin: 24px 0 8px;
-  font-size: 2rem;
-}
-#recording:not([hidden]):has(#hike-activity:empty) {
+#trail img {
+  filter: url(#ride-highlight);
+  width: 100%;
+  height: auto;
   display: block;
+}
+#recording-note {
+  color: white;
+  margin: 14px 18px 0;
+  font-size: 14px;
 }
 .hike strong {
   display: block;
 }
 @media (max-width: 800px) {
-  #recording:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
   .hike {
     max-width: 85%;
   }
@@ -226,3 +224,4 @@ h2 {
     flex-wrap: wrap;
   }
 }
+.atlas:has(#trail:not([hidden])) {align-self: start; min-width: 0;}

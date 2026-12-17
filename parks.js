@@ -3,7 +3,9 @@ if (window.L) {
   const map = L.map("map", { scrollWheelZoom: false });
   const caption = document.querySelector("#location");
   const reset = document.querySelector("#overview");
-  const activity = document.querySelector("#hike-activity");
+  const trail = document.querySelector("#trail");
+  const track = document.querySelector("#track");
+  const note = document.querySelector("#recording-note");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
@@ -45,20 +47,13 @@ if (window.L) {
     caption.textContent = current?.name ?? "All hike locations";
     reset.hidden = !current;
 
-    document.querySelector("#recording").hidden = !current;
-    document.querySelector("#track").hidden = !current;
-    if (current) {
-      document.querySelector("#recording-title").textContent = current.name;
-      document.querySelector("#recording-note").textContent =
-        current.link.dataset.note ?? "";
-    }
-    window.showStravaActivity?.(
-      activity,
-      current?.link.pathname.split("/").pop(),
-      document.querySelector("#strava-link"),
-    );
+    map.getContainer().hidden = Boolean(current);
+    trail.hidden = track.hidden = !current;
+    note.textContent = current?.link.dataset.note ?? "";
+    note.hidden = !note.textContent;
     map.stop();
     if (!current) {
+      map.invalidateSize();
       map.fitBounds(
         hikes.map((hike) => hike.point),
         { padding: [24, 24], animate: false },
@@ -71,13 +66,16 @@ if (window.L) {
         current.link.getBoundingClientRect().left -
         list.getBoundingClientRect().left;
     }
-    map.flyTo(current.point, 13, {
-      duration: 1.35,
-      animate: !reducedMotion.matches,
-    });
+    trail.href = track.href = current.link.href;
+    const image = new Image();
+    image.alt = current.name + " — recorded route on Strava";
+    image.src = current.link.dataset.route;
+    trail.replaceChildren(image);
+    if (!reducedMotion.matches)
+      image.animate([{ opacity: 0 }, { opacity: 1 }], 350);
   }
   reset.addEventListener("click", () => selectHike(null));
-  selectHike(null);
+  selectHike(0);
 } else {
   document.querySelector(".atlas").hidden = true;
 }

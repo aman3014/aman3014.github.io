@@ -55,6 +55,7 @@ const cities = [
 ];
 const stops = cities.map(([lon, lat]) => point(lon, lat, 1.02));
 const legs = [];
+const pins = [];
 stops.forEach((position, i) => {
   const endpoint = i === 0 || i === stops.length - 1;
   const pin = new T.Mesh(
@@ -63,6 +64,7 @@ stops.forEach((position, i) => {
   );
   pin.position.copy(position);
   globe.add(pin);
+  pins.push(pin);
   if (!i) return;
   const start = stops[i - 1];
   const control = start
@@ -105,8 +107,21 @@ const times = [0, 4.8, 6.5, 8.4];
 function drawJourney() {
   const t = elapsed % 12;
   const phase = (t * Math.PI) / 6;
-  globe.rotation.y = -0.68 - 0.28 * Math.cos(phase) + offset;
-  globe.rotation.x = 0.64 - 0.12 * Math.cos(phase);
+  const focus =
+    T.MathUtils.smootherstep(t, 3.1, 5.4) *
+    (1 - T.MathUtils.smootherstep(t, 9, 12));
+  // Centre the European stops before magnifying their short legs.
+  globe.rotation.y =
+    T.MathUtils.lerp(-0.68 - 0.28 * Math.cos(phase), -0.075, focus) + offset;
+  globe.rotation.x = T.MathUtils.lerp(
+    0.64 - 0.12 * Math.cos(phase),
+    0.83,
+    focus,
+  );
+  camera.zoom = 1 + 3.5 * focus;
+  camera.updateProjectionMatrix();
+  const markerScale = 1 / Math.sqrt(camera.zoom);
+  pins.forEach((pin) => pin.scale.setScalar(markerScale));
   const leg = times.findIndex((end) => end > t) - 1;
   traveler.visible = leg >= 0;
   if (traveler.visible) {
@@ -115,7 +130,7 @@ function drawJourney() {
       T.MathUtils.smootherstep(fraction, 0, 1),
       traveler.position,
     );
-    traveler.scale.setScalar(Math.min(1, t * 3, (8.4 - t) * 3));
+    traveler.scale.setScalar(markerScale * Math.min(1, t * 3, (8.4 - t) * 3));
   }
   render();
 }

@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 
-    <link rel="stylesheet" href="parks.css" />
+    <link rel="stylesheet" href="parks.css?v=routes1" />
     <link rel="stylesheet" href="passport.css" />
   </head>
   <body>
@@ -34,13 +34,34 @@
     </div>
     <section id="hikes" aria-labelledby="hike-title">
       <h2 id="hike-title">Explore the hikes</h2>
-      <p>Select a hike to zoom in and see the recorded route on Strava.</p>
+      <p>Select a hike to see its recorded route.</p>
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <filter id="ride-highlight" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -3"
+          />
+          <feMorphology operator="dilate" radius="1.4" result="line" />
+          <feMorphology operator="dilate" radius="1.5" result="outline" />
+          <feFlood flood-color="white" flood-opacity=".9" />
+          <feComposite in2="outline" operator="in" result="casing" />
+          <feFlood flood-color="#e2460a" />
+          <feComposite in2="line" operator="in" result="trace" />
+          <feMerge>
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="casing" />
+            <feMergeNode in="trace" />
+          </feMerge>
+        </filter>
+      </svg>
       <div class="explorer">
         <div class="atlas">
           <div id="map" aria-label="Hike locations" role="region"></div>
+          <a id="trail" hidden><img width="1200" height="630" alt="" /></a>
+          <p id="recording-note" hidden></p>
           <div class="map-caption">
             <span role="status" id="location">All hike locations</span
-            ><a href="#recording" id="track" hidden>Recording ↓</a>
+            ><a id="track" hidden>Strava ↗</a>
             <button id="overview" type="button" hidden>Reset map ↺</button>
           </div>
         </div>
@@ -49,6 +70,7 @@
             class="hike"
             data-lat="36.58"
             data-lng="-118.75"
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/ZKCPKNYUR6HN72Q3TXQIXV2CMSESLV5N3XEJ2DXODHLEMF6WN7Z33Q6JJ4NJGD52XHWLVTD57V52I7OHKGCGZOQ="
             href="https://www.strava.com/activities/20796427984"
             ><span>01</span>
             <div>
@@ -61,6 +83,7 @@
             class="hike"
             data-lat="36.4906"
             data-lng="-121.1825"
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/DVBI2FUITHIRCSO6C47CBCQI4M7KWGLRWMEFFKZIIW7BESY4QRFWU6IJHWOJRT4U3CAGVCP5HCYFCGRQPEH3IUH4"
             href="https://www.strava.com/activities/20718633039"
             ><span>02</span>
             <div>
@@ -72,6 +95,7 @@
             class="hike"
             data-lat="44.33"
             data-lng="-68.19"
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/DDTPEFEBXATJPBDKKOLFUXVP4XAB3L6D5TRJI4XRJIBQHSMHDP3WEOQTCHX5I3KWG5OU3J7DPTU36TVX3X3B3CA="
             href="https://www.strava.com/activities/19757519997"
             ><span>03</span>
             <div>
@@ -85,6 +109,7 @@
             data-lat="37.2692"
             data-lng="-112.9469"
             data-note="My watch died on the way back, so the recording ends early."
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/RXQ632JF2LZLKQFVZNWBLTPPRHVJVWAIKLLHWWUXHBW4W7R2TOQD6PTFKAGM7Z6EYMWZG2V4MERB2RK46JFTA==="
             href="https://www.strava.com/activities/15910628864"
             ><span>04</span>
             <div>
@@ -98,6 +123,7 @@
             data-lat="37.3119"
             data-lng="-112.9479"
             data-note="GPS reception was unreliable in the canyon. The recorded route and distance are approximate."
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/KXJSUG5A7DXCU55RZ5PPYOJTHUNG77X6OSED3P65XYPBA2JG4J2PFHASGUC6Y3SO3NZ75ZGY43LVGP6CP2WBI==="
             href="https://www.strava.com/activities/15894349490"
             ><span>05</span>
             <div>
@@ -110,6 +136,7 @@
             class="hike"
             data-lat="37.593"
             data-lng="-112.187"
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/INXBCP4NTK4AOJQQA5Z5PJR3IPM4UHTE7N5FLCA6DTW4Z5YITIPVEAWKGMDYMDXS63UHLBRJ2AYRGMGD4S3F2==="
             href="https://www.strava.com/activities/15882023567"
             ><span>06</span>
             <div>
@@ -124,6 +151,7 @@
             class="hike"
             data-lat="37.76"
             data-lng="-119.81"
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/YC4FWADJIVW5OPAKOTINGZGFVM5JO6SRCTKC4YKOAOIBLR4YWAS35DTXROAOFZ7EVEQKHHBBRPVHTTSVQQRX6==="
             href="https://www.strava.com/activities/14236914374"
             ><span>07</span>
             <div>
@@ -137,6 +165,7 @@
             data-lat="37.73"
             data-lng="-119.56"
             data-note="My watch died during this hike, so the recording is incomplete."
+            data-route="https://d3o5xota0a1fcr.cloudfront.net/v6/maps/N7YN2JY5TVGSSG3ARTEBCVIIQWOODOFDMHLWSLIPJ42UASSWLI6DYZHC6D7SBLHTSYGALWXKU6SF6EUFC6NUC==="
             href="https://www.strava.com/activities/14228978678"
             ><span>08</span>
             <div>
@@ -146,18 +175,13 @@
           >
         </div>
       </div>
-      <section id="recording" hidden>
-        <div>
-          <h3 id="recording-title"></h3>
-          <p id="recording-note"></p>
-          <a id="strava-link">Open on Strava ↗</a>
-        </div>
-        <div id="hike-activity"></div>
-      </section>
     </section>
     <section id="passport" aria-labelledby="passport-title">
       <h2 id="passport-title">National park passport</h2>
-      <p>I hiked in six parks and visited Everglades and Death Valley without hiking.</p>
+      <p>
+        I hiked in six parks and visited Everglades and Death Valley without
+        hiking.
+      </p>
       <div class="passport-progress">
         <progress
           max="63"
@@ -253,7 +277,7 @@
     </section>
     <script src="passport.js"></script>
     <script src="vendor/leaflet/leaflet.js"></script>
-    <script src="strava.js"></script>
-    <script src="parks.js"></script>
+
+    <script src="parks.js?v=routes1"></script>
   </body>
 </html>
