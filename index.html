@@ -271,6 +271,17 @@
         .stop:nth-child(2){border-color:#7b61b8}.stop:nth-child(3){border-color:#d64545}.stop:nth-child(4){border-color:var(--accent2)}
         .stop b{display:block;font-size:16px}.stop span{color:var(--muted);font-size:14px;line-height:1.55;display:block}
         @media(max-width:640px){section{padding:26px 20px}.journey-stops{grid-template-columns:1fr 1fr}h1{font-size:38px}nav{gap:2px}nav a{padding:6px 9px;font-size:14px}}
+
+        .flow{position:relative;margin-top:8px}
+        .flow svg{width:100%;height:auto;display:block}
+        .flow-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-6px}
+        .flow-card{background:#f7fafd;border:1px solid var(--line);border-radius:16px;padding:18px;transform:rotate(-.6deg)}
+        .flow-card:nth-child(2){transform:rotate(.7deg) translateY(10px);background:#fdf6ec}
+        .flow-card:nth-child(3){transform:rotate(-.4deg);background:#eef5fc}
+        .flow-card .when{font-family:'Comic Sans MS','Segoe Print',cursive;color:var(--accent2);font-weight:700;font-size:14px}
+        .flow-card b{display:block;font-size:19px;margin:4px 0}
+        .flow-card span{color:var(--muted);font-size:15px;line-height:1.6;display:block}
+        @media(max-width:640px){.flow-cards{grid-template-columns:1fr}.flow-card:nth-child(2){transform:rotate(.7deg)}}
     </style>
 </head>
 <body>
@@ -288,6 +299,7 @@
         <nav>
             <a href="#about">About</a>
             <a href="#journey">Journey</a>
+            <a href="#timeline">Timeline</a>
             <a href="#projects">Projects</a>
             <a href="#talks">Talks</a>
             <a href="#experience">Experience</a>
@@ -337,6 +349,24 @@
         <div class="current-role">
             <p>Currently at <strong>Microsoft AI</strong> in London, focused on LLM/VLM post-training and reinforcement learning. Best reached via <a href="https://linkedin.com/in/aman3014" target="_blank" rel="noopener">LinkedIn</a>.</p>
         </div>
+
+        
+        <section id="timeline">
+            <h2>How I got here →</h2>
+            <div class="flow">
+              <svg viewBox="0 0 720 90" aria-hidden="true">
+                <path d="M60,55 C180,10 260,85 370,45 C470,10 560,80 665,40" fill="none" stroke="#f09228" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 10"/>
+                <circle cx="60" cy="55" r="9" fill="#d64545" stroke="#fff" stroke-width="3"/>
+                <circle cx="370" cy="45" r="9" fill="#0654a1" stroke="#fff" stroke-width="3"/>
+                <circle cx="665" cy="40" r="9" fill="#f09228" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <div class="flow-cards">
+                <div class="flow-card"><span class="when">2018–2021 · Lausanne 🎓</span><b>EPFL</b><span>BSc Computer Science, 5.7/6.0, top of class. Excellence Fellowship.</span></div>
+                <div class="flow-card"><span class="when">2022–2025 · London ∞</span><b>Meta</b><span>Llama multimodal reasoning post-training; distillation at 200M+ crawls a day, CodeLlama with FAIR.</span></div>
+                <div class="flow-card"><span class="when">2026–now · London ✨</span><b>Microsoft AI</b><span>Member of Technical Staff — VLM reasoning, RL recipe, synthetic data on verifiable tasks.</span></div>
+              </div>
+            </div>
+        </section>
 
         <section id="projects">
             <h2>Projects</h2>
