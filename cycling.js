@@ -1,17 +1,21 @@
 if (window.L) {
-  // Add activityId to a completed ride to display its public Strava embed.
+  // Strava’s public map previews preserve the visible portion of each ride.
   const stops = [
     {
       location: [51.48, -0.61],
       name: "Windsor",
       detail: "London Windsor · 54.17 km · 203 m ascent · 1 Aug 2026",
       activityId: "19555776198",
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/QY53DN5DVON2LFENCZHV3W6QRLPNHKTZDT4W4GZL23ACBCTCCKBD6JD3C6WINNYC7IKZKUEFSNWS3VN7MY7BUKQ=",
     },
     {
       location: [41.58, -70.63],
       name: "Cape Cod",
       detail: "Shining Sea Bikeway · 42.71 km · 110 m ascent · 20 Jun 2026",
       activityId: "19000926751",
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/4M26HRTNZRAEGCHNELCTXZPF343YCEKMELWIHGCUVZDYPREWI3AJQ5KA7HOZNNKXSZ3PQHER7AKWNMDAL4RP5GA=",
     },
     {
       location: [47.24, 9.55],
@@ -19,6 +23,8 @@ if (window.L) {
       detail:
         "Liechtenstein und Rheindamm · 65.92 km · 555 m ascent · 24 Aug 2025",
       activityId: "15570911140",
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/TYLDYCVDKSRDJ7FFXQUSYSDE75DBRADDMUVZVWY2S256L54247TIVOSEUIQVW3QLARHLZVRDNT6XJLPA5RPUG===",
     },
     {
       location: [46.82, 8.23],
@@ -26,13 +32,16 @@ if (window.L) {
       detail:
         "Grass is greener in Switzerland · 100.58 km · 964 m ascent · 23 Aug 2025",
       activityId: "15561991548",
-      zoom: 7,
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/LAP2LCINEXDESX6FN6XTQZVUJ3ESCCY3M5S47PMVZICMDZLQWVUCBK3TU7ELVTPPP2CIKGXDQNDI52YXMNX7G===",
     },
     {
       location: [47.24, 8.68],
       name: "Zürichsee",
       detail: "Zürichsee · 67.01 km · 225 m ascent · 22 Aug 2025",
       activityId: "15548559549",
+      route:
+        "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/JT272JYQITJTAWHI7TYRG7POOTJT2PJCBR723SIRPQVX4WQ6GOTUQVUVYYIOMCMY6YKNBSOZZBGQ5MZVF6Y76===",
     },
     {
       location: [57.4778, -4.2247],
@@ -52,6 +61,12 @@ if (window.L) {
   const bounds = stops.map((stop) => stop.location);
   const padding = { padding: [30, 45] };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const route = document.querySelector("#route");
+  const preview = route.querySelector("img");
+  preview.onerror = () => {
+    preview.hidden = true;
+    route.querySelector("span").hidden = false;
+  };
   function select(stop, button) {
     for (const item of controls.children)
       item.setAttribute("aria-pressed", item === button);
@@ -63,8 +78,21 @@ if (window.L) {
       stop?.activityId,
     );
     map.stop();
+    container.hidden = Boolean(stop?.route);
+    route.hidden = !stop?.route;
+    if (stop?.route) {
+      route.href = "https://www.strava.com/activities/" + stop.activityId;
+      preview.hidden = false;
+      route.querySelector("span").hidden = true;
+      preview.alt = stop.name + " cycling route as shared on Strava";
+      preview.src = stop.route;
+      if (!reduced.matches)
+        preview.animate([{ opacity: 0.4 }, { opacity: 1 }], 350);
+      return;
+    }
+    map.invalidateSize();
     const motion = { animate: !reduced.matches, duration: 1.1 };
-    if (stop) map.flyTo(stop.location, stop.zoom ?? 10, motion);
+    if (stop) map.flyTo(stop.location, 10, motion);
     else map.flyToBounds(bounds, { ...padding, ...motion });
   }
   function addButton(label, stop) {
@@ -89,4 +117,5 @@ if (window.L) {
     marker.bindTooltip(label).on("click", () => select(stop, button));
   }
   map.fitBounds(bounds, padding);
+  controls.children[1].click();
 }

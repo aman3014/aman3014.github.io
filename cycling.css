@@ -177,3 +177,8 @@ aside small {
   margin-top: 14px;
   color: #205a43;
 }
+#route img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
