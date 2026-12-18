@@ -36,6 +36,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="home.css?v=mai2" />
+    <link rel="stylesheet" href="books/shelf.css" />
+    <script type="module" src="books/shelf.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -113,7 +115,7 @@
               href="mai-discussion.webp"
               data-dialog="team-discussion"
               aria-haspopup="dialog"
-              aria-label="Enlarge the Microsoft AI team discussion photo"
+              aria-label="Enlarge the photo of the team discussion with Satya"
             >
               <img
                 src="mai-discussion.webp"
@@ -122,7 +124,7 @@
                 loading="lazy"
                 alt="Microsoft AI colleagues gathered around a table by a whiteboard"
               />
-              <span>Team discussion ↗</span>
+              <span>Team discussion with Satya ↗</span>
             </a>
             <a
               class="media"
@@ -208,8 +210,9 @@
         <h2 class="eyebrow" id="timeline">About me</h2>
         <div class="split">
           <canvas
-            hidden
             id="globe"
+            width="480"
+            height="480"
             aria-label="Globe showing the journey from India to London"
           ></canvas>
           <div>
@@ -238,9 +241,36 @@
           </div>
         </div>
       </section>
+      <section id="bookshelf" aria-labelledby="shelf-title">
+        <div class="shelf-heading">
+          <h2 class="eyebrow" id="shelf-title">Favorite books</h2>
+          <a href="https://www.goodreads.com/user/show/68117908-aman-bansal"
+            >My Goodreads ↗</a
+          >
+        </div>
+        <div class="shelf-row">
+          <div class="volumes" role="group" aria-label="Choose a book"></div>
+          <img
+            src="books/plant.svg"
+            alt=""
+            loading="lazy"
+            width="155"
+            height="230"
+          />
+        </div>
+        <div class="shelf-edge"></div>
+        <div class="shelf-caption">
+          <button type="button" aria-label="Previous book">←</button>
+          <div role="status" aria-atomic="true">
+            <a class="book-title"></a>
+            <span class="book-author"></span>
+          </div>
+          <button type="button" aria-label="Next book">→</button>
+        </div>
+      </section>
       <dialog closedby="any" id="team-discussion" aria-labelledby="team-title">
         <header>
-          <h2 id="team-title">Microsoft AI team discussion</h2>
+          <h2 id="team-title">Team discussion with Satya</h2>
           <form method="dialog"><button aria-label="Close">×</button></form>
         </header>
         <img

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 155 230" width="155" height="230">
+  <defs>
+    <linearGradient id="clay">
+      <stop stop-color="#a94d30"/>
+      <stop offset=".08" stop-color="#cf714c"/>
+      <stop offset=".26" stop-color="#e69a6e"/>
+      <stop offset=".56" stop-color="#d67c52"/>
+      <stop offset=".88" stop-color="#b45838"/>
+      <stop offset="1" stop-color="#934125"/>
+    </linearGradient>
+    <linearGradient id="lip">
+      <stop stop-color="#ab5436"/>
+      <stop offset=".17" stop-color="#eb9e73"/>
+      <stop offset=".35" stop-color="#eba174"/>
+      <stop offset=".7" stop-color="#d67b53"/>
+      <stop offset="1" stop-color="#a74b2b"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#74371f" stop-opacity=".57"/>
+      <stop offset=".22" stop-color="#803622" stop-opacity=".13"/>
+      <stop offset=".65" stop-color="#f4a777" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#6b2817" stop-opacity=".23"/>
+    </linearGradient>
+    <pattern id="fired" width="22" height="17" patternUnits="userSpaceOnUse">
+      <path d="M3 3h.1M11 1h.1M19 8h.1M14 13h.1M5 12h.1M7 6h.1" stroke="#71351f" stroke-width=".72" stroke-linecap="round" opacity=".22"/>
+      <path d="M1 7h.5M8 15h.6M16 4h.2M10 9h.3M20 15h.2" stroke="#ffe1ae" stroke-width=".64" stroke-linecap="round" opacity=".42"/>
+    </pattern>
+    <linearGradient id="pine" x1="0" y1=".2" x2=".9" y2=".9">
+      <stop stop-color="#537645"/><stop offset=".55" stop-color="#234b35"/><stop offset="1" stop-color="#12392e"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1=".2" x2=".9" y2=".9">
+      <stop stop-color="#769349"/><stop offset=".47" stop-color="#447340"/><stop offset="1" stop-color="#1f513c"/>
+    </linearGradient>
+    <linearGradient id="lime" x2=".8" y2="1">
+      <stop stop-color="#b8c266"/><stop offset=".5" stop-color="#829e4c"/><stop offset="1" stop-color="#3f713d"/>
+    </linearGradient>
+    <g id="mottling" fill="#e1db83">
+      <path d="M-12 4Q-8-1-1 2L-5 2Q-8 2-9 6L-9 4ZM-9 8Q-4 7 1 13L-5 10L-3 13L-7 10L-12 10ZM-4 17L1 21L-2 20Z" opacity=".48"/>
+      <path d="M8 12l2-2-1 5-2 1ZM-9 14l2 1-1 1ZM4 23l3-3-1 3Z" opacity=".67"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C-5-8-16-5-16 7c0 13 12 21 15 33C2 30 16 21 15 7 14-4 6-8 0 0Z"/>
+      <path d="M0 0c6-8 14-4 15 7C16 21 2 30-1 40 4 23 4 10 0 0" fill="#092f2e" opacity=".25"/>
+      <g fill="none" stroke="#d9e198" stroke-linecap="round">
+        <path d="M0 0Q5 13-1 38" stroke-width=".8" opacity=".78"/>
+        <path d="M1 4Q-3-1-10 2M2 10Q-4 4-13 7M2 16Q-4 10-12 13M2 22Q-3 17-9 19M1 28Q-2 24-5 24M2 7Q5 1 11 1M2 13Q7 7 13 7M2 20Q6 14 12 13M2 26Q5 21 9 20" stroke-width=".48" opacity=".44"/>
+      </g>
+      <path d="M-13 6Q-10-4-2 0q-7-1-11 6" fill="#ebef9a" opacity=".35"/>
+    </g>
+    <g id="flecked">
+      <use xlink:href="#leaf"/>
+      <use xlink:href="#mottling"/>
+    </g>
+    <g id="curl">
+      <path d="M0 0C-8-6-16 2-12 15c4 12 16 14 21 26 0-11 9-19 5-34C12-3 4-9 0 0Z"/>
+      <path d="M0 0C-8-6-16 2-12 15c4 12 16 14 21 26C6 28-3 11 0 0" fill="#142f29" opacity=".26"/>
+      <path d="M0 0C-4 12 7 28 9 39M0 5Q3-1 8 1M0 10Q6 4 12 6M1 15Q8 10 13 12M3 21Q9 16 13 18M6 28Q9 24 12 23M0 6Q-5 1-10 5M0 12Q-6 7-11 10M2 20Q-3 14-10 15M5 26Q1 21-7 21" fill="none" stroke="#d8e592" stroke-width=".6" stroke-linecap="round" opacity=".52"/>
+      <path d="M4 3Q5 9 9 9L7 8l4 6-3-2 3 7Q7 15 4 3" fill="#ecdc86" opacity=".42"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-16 6 0 23 6 34 4 25 17 1 0 0" />
+      <path d="M0 0Q-4 8 6 34C4 25 17 1 0 0" fill="#183f2a" opacity=".29"/>
+      <path d="M0 1Q-4 8 6 33M1 11Q3 6 6 5M2 18Q4 13 7 12" fill="none" stroke="#dbe494" stroke-width=".75" opacity=".8"/>
+    </g>
+    <path id="pot" d="M44 166Q49 198 56 224C58 232 111 232 114 224L126 166Z"/>
+  </defs>
+
+  <!-- Wheel-thrown planter -->
+  <use xlink:href="#pot" fill="url(#clay)"/>
+  <use xlink:href="#pot" fill="url(#shade)"/>
+  <use xlink:href="#pot" fill="url(#fired)"/>
+  <path d="M46 176Q83 188 124 176L126 166H44Z" fill="#77351f" opacity=".32"/>
+  <path d="M55 219C66 225 103 225 115 219M52 207Q79 215 103 211M60 192Q74 195 97 194" fill="none" stroke="#ffe1aa" stroke-width=".8" opacity=".36"/>
+  <path d="M40 156L41 171C42 181 126 181 129 171L130 156Z" fill="url(#lip)"/>
+  <path d="M40 156L41 171C42 181 126 181 129 171L130 156Z" fill="url(#fired)"/>
+  <ellipse cx="85" cy="156" rx="45" ry="9.5" fill="#e5986b"/>
+  <ellipse cx="85" cy="156" rx="41" ry="7" fill="#8f412a"/>
+  <path d="M46 158C56 150 110 149 124 158 114 165 56 165 46 158Z" fill="#432c21"/>
+  <path d="M53 158l3-1m4 3 2-1m6-3h2m14 5 3-1m8-4h1m8 4 2-1m7-2 3 1" stroke="#8f6546" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M41 157C45 167 111 168 126 160M44 172Q58 178 91 177" fill="none" stroke="#ffd29d" stroke-width="1.2" opacity=".75"/>
+
+  <!-- Stems and shade leaves -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 159C83 118 84 109 73 81S62 43 91 21M90 157Q100 127 116 107T132 66M72 158Q54 103 26 87" stroke="#475c33" stroke-width="3.1"/>
+    <path d="M82 155C83 118 84 109 73 81S62 43 91 21M90 155Q100 127 116 107T132 66M72 156Q54 103 26 87" stroke="#9ca653" stroke-width=".9"/>
+    <path d="M75 36Q61 23 48 28M67 54Q53 44 44 49M67 57Q82 42 94 45M73 80Q68 66 48 70M77 90Q86 68 98 69M125 94Q129 87 137 91M105 122Q116 112 128 119M51 114Q42 105 30 111M79 119Q67 94 55 94M81 126Q90 104 103 99M78 142Q75 128 64 121M86 152Q82 129 100 127" stroke="#57713a" stroke-width="2.2"/>
+  </g>
+  <g fill="url(#pine)">
+    <use xlink:href="#leaf" transform="translate(94 45) rotate(-66) scale(.81)"/>
+    <use xlink:href="#curl" transform="translate(48 70) rotate(71) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(103 99) rotate(-22) scale(.97)"/>
+    <use xlink:href="#leaf" transform="translate(30 111) rotate(25) scale(.79)"/>
+    <use xlink:href="#curl" transform="translate(64 121) rotate(38) scale(.95)"/>
+  </g>
+
+  <!-- New growth -->
+  <path d="M67 50Q63 34 68 27" stroke="#729244" stroke-width="1.45" fill="none"/>
+  <use xlink:href="#bud" transform="translate(68 27) rotate(148) scale(.53 .72)" fill="url(#lime)"/>
+  <g fill="url(#lime)">
+    <use xlink:href="#curl" transform="translate(91 21) rotate(-102) scale(.9)"/>
+    <use xlink:href="#bud" transform="translate(132 66) rotate(-151) scale(.93)"/>
+    <use xlink:href="#leaf" transform="translate(26 87) rotate(51) scale(.67)"/>
+    <use xlink:href="#curl" transform="translate(128 119) rotate(-18) scale(.85)"/>
+  </g>
+  <g fill="url(#jade)">
+    <use xlink:href="#flecked" transform="translate(48 28) rotate(103) scale(.85)"/>
+    <use xlink:href="#curl" transform="translate(44 49) rotate(86) scale(.87)"/>
+    <use xlink:href="#leaf" transform="translate(98 69) rotate(-43) scale(.96)"/>
+    <use xlink:href="#curl" transform="translate(137 91) rotate(-3) scale(.82)"/>
+    <use xlink:href="#flecked" transform="translate(55 94) rotate(34) scale(1.04)"/>
+  </g>
+  <path d="M82 157C78 129 62 127 72 99Q83 77 66 51M95 157Q100 142 113 139" fill="none" stroke="#5d7636" stroke-width="2.5"/>
+  <use xlink:href="#leaf" transform="translate(66 51) rotate(13) scale(.88)" fill="url(#jade)"/>
+  <use xlink:href="#curl" transform="translate(72 98) rotate(-10) scale(1.08)" fill="url(#pine)"/>
+  <use xlink:href="#flecked" transform="translate(113 139) rotate(-29) scale(.95)" fill="url(#pine)"/>
+
+  <!-- Trailing vine -->
+  <path d="M84 158Q46 123 30 157C21 176 32 187 19 201M31 155Q24 146 15 148M26 177Q39 174 42 180M58 143Q67 145 67 153" fill="none" stroke="#586b35" stroke-width="2.4" stroke-linecap="round"/>
+  <use xlink:href="#curl" transform="translate(15 148) rotate(22) scale(.74)" fill="url(#jade)"/>
+  <use xlink:href="#leaf" transform="translate(42 180) rotate(-15) scale(.69)" fill="url(#pine)"/>
+  <use xlink:href="#bud" transform="translate(19 201) rotate(34) scale(.78)" fill="url(#lime)"/>
+  <use xlink:href="#flecked" transform="translate(67 153) rotate(12) scale(.88)" fill="url(#jade)"/>
+  <use xlink:href="#curl" transform="translate(100 127) rotate(24) scale(1.04)" fill="url(#jade)"/>
+</svg>
