@@ -6,40 +6,102 @@
     <title>CV — Aman Bansal</title>
     <meta
       name="description"
-      content="View Aman Bansal’s CV in Google Docs or download the PDF. Google sign-in required."
+      content="Read or print Aman Bansal’s public CV, covering Microsoft AI, Meta, biped.ai and EPFL."
     />
     <link rel="canonical" href="https://aman3014.github.io/cv.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=compact1" />
     <script type="module" src="/site.js?v=compact1"></script>
     <style>
-      .cv-intro {
-        padding: clamp(40px, 7vw, 90px) 0 44px;
+      main {
+        max-width: 900px;
+        margin: auto;
       }
-      .cv-intro p {
-        max-width: 52ch;
-        margin: 22px 0 28px;
-      }
-      .actions {
+      .cv-intro,
+      .actions,
+      article {
         display: flex;
-        align-items: center;
-        gap: 24px;
         flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 24px;
+      }
+      .cv-intro {
+        justify-content: space-between;
+        padding: clamp(32px, 5vw, 64px) 0 32px;
+      }
+      .button {
+        border: none;
+      }
+      section,
+      aside {
+        border-top: 1px solid var(--line);
+        padding: 24px 0;
+      }
+      article {
+        align-items: baseline;
+        gap: 6px 24px;
+      }
+      article + article {
+        margin-top: 28px;
+      }
+      article header {
+        flex: 1 1 210px;
+      }
+      article div {
+        flex: 2.5 1 400px;
+      }
+      article header p,
+      aside {
         font-size: 15px;
       }
-      summary {
-        padding: 20px 0;
-        cursor: pointer;
-        color: var(--green);
-        border-top: 1px solid var(--line);
+      article header p,
+      article div p {
+        margin: 4px 0 0;
       }
-      iframe {
-        display: block;
-        width: 100%;
-        height: 80svh;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: white;
+      .skills p {
+        margin: 6px 0;
+      }
+      @page {
+        margin: 15mm;
+      }
+      @media print {
+        .mark,
+        .skip,
+        .site-footer,
+        .button,
+        aside {
+          display: none;
+        }
+        body {
+          padding: 0;
+          background: white;
+          font-size: 10.5pt;
+          line-height: 1.4;
+        }
+        .cv-intro {
+          padding: 0 0 12pt;
+        }
+        h1 {
+          font-size: 31pt;
+        }
+        h3 {
+          font-size: 16pt;
+        }
+        .eyebrow,
+        article header p {
+          font-size: 9pt;
+        }
+        section {
+          padding: 12pt 0;
+        }
+        article {
+          break-inside: avoid;
+          display: grid;
+          grid-template-columns: 30% 1fr;
+        }
+        article + article {
+          margin-top: 12pt;
+        }
       }
     </style>
   </head>
@@ -47,11 +109,93 @@
     <a class="mark" href="/" aria-label="Aman Bansal home">ab<span>.</span></a>
     <main id="main" tabindex="-1">
       <div class="cv-intro">
-        <span class="eyebrow">Curriculum vitae</span>
-        <h1>Aman <em>Bansal</em></h1>
+        <div>
+          <span class="eyebrow">Curriculum vitae</span>
+          <h1>Aman <em>Bansal</em></h1>
+        </div>
+        <button class="button" type="button" onclick="window.print()">
+          Print or save as PDF
+        </button>
+      </div>
+      <section>
+        <h2 class="eyebrow">Experience</h2>
+        <article>
+          <header>
+            <h3>Microsoft AI</h3>
+            <p>Jan 2026 – Present<br />London, UK</p>
+          </header>
+          <div>
+            <strong>Member of Technical Staff</strong>
+            <p>
+              I lead synthetic data generation for reinforcement learning using
+              tasks with automatically verifiable answers. I train models to
+              interpret charts, count objects, solve visual STEM problems and
+              write code to recreate webpages from screenshots.
+            </p>
+          </div>
+        </article>
+        <article>
+          <header>
+            <h3>Meta</h3>
+            <p>Jan 2022 – Dec 2025<br />London, UK</p>
+          </header>
+          <div>
+            <strong>Research Engineer</strong>
+            <p>
+              At Meta Superintelligence Labs, I worked on post-training Llama to
+              reason across images and text. Earlier, as a Senior ML Engineer, I
+              distilled language models into smaller transformers that processed
+              200M+ web crawls per day. I also worked with FAIR to fine-tune
+              Code Llama, improving its HumanEval score by 13 points.
+            </p>
+          </div>
+        </article>
+        <article>
+          <header>
+            <h3>biped.ai</h3>
+            <p>Jul 2021 – Jan 2022<br />Lausanne, Switzerland</p>
+          </header>
+          <div>
+            <strong>Computer Vision Engineer</strong>
+            <p>
+              I built real-time floor segmentation for a wearable navigation aid
+              for blind and visually impaired people. The device used classical
+              computer vision to detect where the ground ended and obstacles
+              began.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section>
+        <h2 class="eyebrow">Education</h2>
+        <article>
+          <header>
+            <h3>EPFL</h3>
+            <p>2018 – 2021<br />Lausanne, Switzerland</p>
+          </header>
+          <div>
+            <strong>BSc in Computer Science</strong>
+            <p>
+              GPA 5.7/6.0. EPFL Excellence Fellowship. Teaching assistant for
+              core computer science courses.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="skills">
+        <h2 class="eyebrow">Skills and languages</h2>
         <p>
-          Sign in to Google to view or download my CV. You can also read about
-          <a href="/#work">my work</a> without signing in.
+          <strong>Skills</strong> · Reinforcement learning, synthetic data
+          generation, multimodal post-training, model distillation and computer
+          vision.
+        </p>
+        <p><strong>Languages</strong> · English, Hindi and French.</p>
+      </section>
+      <aside>
+        <h2 class="eyebrow">Full CV</h2>
+        <p>
+          Google sign-in is required to open the full CV in Google Docs or
+          download the PDF.
         </p>
         <div class="actions">
           <a
@@ -64,15 +208,7 @@
             >Download PDF ↓</a
           >
         </div>
-      </div>
-      <details>
-        <summary>Preview CV here</summary>
-        <iframe
-          loading="lazy"
-          src="https://docs.google.com/document/d/1V1eAtFvKs1S5p4B4xeed-lNcFyhVzasUFjuM-xjzwZg/preview"
-          title="Aman Bansal CV"
-        ></iframe>
-      </details>
+      </aside>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
   </body>

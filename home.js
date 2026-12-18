@@ -25,9 +25,9 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    import("./globe.js?v=unified1").catch(
-      () => (document.querySelector("canvas").hidden = true),
-    );
+    import("./globe.js?v=mobile1").catch((error) => {
+      console.warn("Using the static journey map", error);
+    });
   },
   { rootMargin: "500px" },
 ).observe(journey);

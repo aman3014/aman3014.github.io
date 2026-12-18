@@ -12,8 +12,8 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=compact1" />
     <script type="module" src="/site.js?v=compact1"></script>
-    <link rel="stylesheet" href="atlas.css?v=clean1" />
-    <script type="module" src="atlas.js?v=clean1"></script>
+    <link rel="stylesheet" href="atlas.css?v=arrival2" />
+    <script type="module" src="atlas.js?v=arrival2"></script>
   </head>
   <body>
     <a class="mark" href="/" aria-label="Aman Bansal home">ab<span>.</span></a>
@@ -31,11 +31,16 @@
           <p id="count"></p>
         </div>
         <div class="planet">
+          <div class="atlas-preview">
+            <img src="atlas/aurora.webp" alt="" fetchpriority="high" />
+            <span role="status">Loading globe…</span>
+            <button hidden>Browse photos →</button>
+          </div>
           <canvas
             aria-label="Interactive globe of places I've visited"
           ></canvas>
         </div>
-        <div class="controls">
+        <div class="controls" hidden>
           <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
           <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
           <button id="reset" aria-label="Center globe" title="Center globe">
@@ -46,7 +51,9 @@
             </svg>
           </button>
         </div>
-        <div class="legend"><span>Visited</span><span>Lived in</span></div>
+        <div class="legend" hidden>
+          <span>Visited</span><span>Lived in</span>
+        </div>
         <div class="film">
           <button id="memory" aria-label="View selected place"></button>
           <button

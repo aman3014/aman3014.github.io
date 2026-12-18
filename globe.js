@@ -73,8 +73,38 @@ stops.forEach((position, i) => {
 });
 globe.rotation.order = "XYZ";
 globe.rotation.set(0.72, -0.46, 0);
-const render = () => renderer.render(scene, camera);
-canvas.hidden = false;
+const endpoints = [
+  [stops[0], document.querySelector(".city.start")],
+  [stops.at(-1), document.querySelector(".city.end")],
+];
+const projected = new T.Vector3();
+function render() {
+  if (renderer.getContext().isContextLost()) return;
+  renderer.render(scene, camera);
+  for (const [stop, label] of endpoints) {
+    projected.copy(stop).applyMatrix4(globe.matrixWorld);
+    const behind = projected.z <= 0;
+    projected.project(camera);
+    label.hidden =
+      behind || Math.abs(projected.x) > 0.8 || Math.abs(projected.y) > 0.76;
+    if (label.hidden) continue;
+    label.style.left = (projected.x + 1) * 50 + "%";
+    label.style.top = (1 - projected.y) * 50 + "%";
+    label.style.translate = projected.x < -0.28 ? "50% 0" : "none";
+  }
+}
+const container = canvas.parentElement;
+canvas.addEventListener("webglcontextlost", () => {
+  container.classList.remove("ready");
+  for (const [, label] of endpoints) {
+    label.hidden = false;
+    label.removeAttribute("style");
+  }
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  render();
+  container.classList.add("ready");
+});
 new ResizeObserver(() => {
   const size = canvas.clientWidth * Math.min(devicePixelRatio, 2);
   renderer.setSize(size, size, false);
@@ -229,3 +259,5 @@ if (intro) {
   canvas.style.cursor = "default";
   drawJourney();
 } else finishIntro();
+
+container.classList.add("ready");

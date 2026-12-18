@@ -2,7 +2,7 @@ import * as T from "./vendor/three.module.min.js";
 
 // Public-domain Natural Earth 1:50m admin-0 polygons and shaded relief.
 // The equirectangular paths use an 8192 × 4096 grid, shared by rendering and picking.
-async function geography(countries) {
+async function geography(countries, width) {
   const relief = new Image();
   relief.src = new URL("./atlas-relief.jpg", import.meta.url);
   const [paths] = await Promise.all([
@@ -10,10 +10,10 @@ async function geography(countries) {
     relief.decode(),
   ]);
   const surface = document.createElement("canvas");
-  surface.width = 4096;
-  surface.height = 2048;
+  surface.width = width;
+  surface.height = width / 2;
   const ctx = surface.getContext("2d");
-  ctx.scale(0.5, 0.5);
+  ctx.scale(width / 8192, width / 8192);
   ctx.fillStyle = "#082838";
   ctx.fillRect(0, 0, 8192, 4096);
   const shapes = new Map(
@@ -55,8 +55,8 @@ async function geography(countries) {
         shapes.has(c.code) &&
         ctx.isPointInPath(
           shapes.get(c.code),
-          uv.x * 4096,
-          (1 - uv.y) * 2048,
+          uv.x * surface.width,
+          (1 - uv.y) * surface.height,
           "evenodd",
         ),
     )?.code;
@@ -360,12 +360,16 @@ export async function createGlobe(
   photos = [],
   onPhoto = (photo) => onSelect(photo.code),
 ) {
-  const { texture, pick } = await geography(countries);
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
     antialias: true,
   });
+  const width = canvas.clientWidth <= 620 ? 2048 : 4096;
+  const { texture, pick } = await geography(
+    countries,
+    Math.min(width, renderer.capabilities.maxTextureSize),
+  );
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
   camera.position.z = 4;

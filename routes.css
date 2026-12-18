@@ -170,8 +170,16 @@
   margin: auto;
 }
 #recording a {
-  display: block;
+  display: grid;
+  place-items: center;
   text-align: center;
+}
+#recording a > * {
+  grid-area: 1 / 1;
+}
+#recording a span {
+  padding: 24px 16px;
+  font-size: 15px;
 }
 .route-caption {
   display: flex;
@@ -313,13 +321,6 @@
   }
 }
 
-.route-panel:has(iframe) .route-caption > div {
-  display: none;
-}
-.route-panel:has(iframe) .route-caption {
-  justify-content: center;
-  padding: 6px 0;
-}
 .route-options button {
   display: block;
   width: 100%;
@@ -338,9 +339,6 @@
   z-index: 1;
 }
 
-.route-panel:has(iframe) {
-  background: transparent;
-}
 @media (max-width: 680px) {
   #hikes {
     grid-template-columns: minmax(0, 1fr) auto;

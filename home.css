@@ -81,6 +81,9 @@ article header {
   color: var(--muted);
   font-size: 14px;
 }
+article header span {
+  display: block;
+}
 article h3 {
   color: var(--ink);
   font-size: clamp(29px, 2.9vw, 38px);
@@ -120,6 +123,7 @@ article h3 {
   gap: 10px;
   font-size: 13px;
   line-height: 1.5;
+  text-wrap: balance;
   text-decoration: none;
 }
 .media img {
@@ -158,17 +162,52 @@ article h3 {
 .links {
   margin-top: 24px;
 }
+.soundtrack {
+  display: inline-block;
+  margin: 20px 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
 #journey iframe {
   display: block;
   width: min(100%, 440px);
-  margin-top: 24px;
   border: 0;
   border-radius: 12px;
 }
 #education {
   font-size: clamp(39px, 5vw, 62px);
 }
+.journey-globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("journey.webp") center / contain no-repeat;
+}
+.journey-globe.ready {
+  background: none;
+}
+.city {
+  position: absolute;
+  background: #0b302af2;
+  color: #fff0cd;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.start {
+  left: 80.25%;
+  top: 55.75%;
+  transform: translate(-90%, 9px);
+}
+.end {
+  left: 37.4%;
+  top: 40%;
+  transform: translate(-50%, calc(-100% - 9px));
+}
 #globe {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
@@ -178,8 +217,8 @@ article h3 {
 #globe:active {
   cursor: grabbing;
 }
-.split:has(canvas[hidden]) {
-  display: block;
+.journey-globe:not(.ready) canvas {
+  visibility: hidden;
 }
 
 html:has(dialog[open]) {
@@ -232,7 +271,7 @@ dialog iframe {
   width: 100%;
   border: 0;
   border-radius: 10px;
-  margin-bottom: 12px;
+  margin-top: 12px;
 }
 dialog > a,
 dialog > p {
@@ -256,7 +295,7 @@ dialog > p {
 #biped-video iframe {
   aspect-ratio: 16/9;
   min-height: 200px;
-  background: var(--ink);
+  background: var(--ink) url("biped-talk.webp") center / cover;
 }
 #ideas {
   margin-bottom: clamp(40px, 5vw, 68px);
@@ -268,27 +307,34 @@ dialog > p {
   margin-top: clamp(24px, 3vw, 40px);
 }
 .guides a {
-  display: block;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: clamp(14px, 1.8vw, 24px);
+  align-items: center;
   text-decoration: none;
   color: var(--ink);
 }
 .guides svg {
   display: block;
   width: 100%;
-  border-radius: 14px;
+  border-radius: 8px;
+}
+.guides time {
+  color: var(--muted);
+  font-size: 13px;
 }
 .guides h3 {
-  margin-top: 22px;
-  font-size: clamp(30px, 3.4vw, 44px);
+  margin-top: 4px;
+  font-size: clamp(24px, 2.35vw, 32px);
 }
 .guides a:hover h3 {
   color: var(--accent);
 }
 .guides p {
-  font-size: 16px;
+  font-size: 15px;
   max-width: 48ch;
   text-wrap: pretty;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .guides:is(.seen, :focus-within) .draw {
@@ -332,10 +378,19 @@ dialog > p {
   }
   article header {
     grid-column: 1 / -1;
-    display: flex;
-    align-items: baseline;
-    gap: 8px 16px;
-    flex-wrap: wrap;
+  }
+  article header span {
+    display: inline;
+  }
+  article header span + span::before {
+    content: "· ";
+  }
+  .guides {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .guides a {
+    grid-template-columns: min(30%, 175px) 1fr;
   }
 }
 @media (max-width: 740px) {
@@ -345,8 +400,18 @@ dialog > p {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
-  .guides {
-    grid-template-columns: minmax(0, 1fr);
+  .tasks {
+    display: block;
+  }
+  .tasks h5 {
+    margin: 14px 0 2px;
+    color: var(--green);
+  }
+  .guides a {
+    align-items: start;
+  }
+  .guides svg {
+    margin-top: 6px;
   }
   #about {
     padding-block: 44px;
@@ -378,7 +443,7 @@ dialog > p {
   .split {
     margin-top: 24px;
   }
-  #globe {
+  .journey-globe {
     max-width: 320px;
     margin: auto;
   }

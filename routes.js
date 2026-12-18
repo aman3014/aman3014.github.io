@@ -92,6 +92,7 @@ if (nextRide)
   locations.push({ lat: 57.4778, lng: -4.2247, name: "Next ride · Inverness" });
 const bounds = locations.map(({ lat, lng }) => [lat, lng]);
 let map;
+let overviewHint = "Choose a marker to see the route.";
 
 // At world scale, nearby trails would cover each other. Split them as the
 // visitor zooms in, and let a tap on a group open any route in it.
@@ -146,11 +147,18 @@ function showOverview() {
   if (!map) {
     map = L.map(mapBox, { scrollWheelZoom: false });
     map.zoomControl.setPosition("bottomright");
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
       maxZoom: 19,
-    }).addTo(map);
+    });
+    tiles.on("load", () => {
+      overviewHint = mapBox.querySelector(".leaflet-tile-loaded")
+        ? "Choose a marker to see the route."
+        : "Map tiles unavailable. Choose a numbered marker to see a route.";
+      if (!mapBox.hidden) caption.querySelector("span").textContent = overviewHint;
+    });
+    tiles.addTo(map);
     const layer = L.layerGroup().addTo(map);
     map.on("zoomend", () => drawMarkers(layer));
   }
@@ -175,17 +183,17 @@ function showRecording(stop, embed = false) {
   }
   const link = document.createElement("a");
   link.href = stop.link.href;
+  const status = document.createElement("span");
+  status.textContent = "Loading route preview…";
   const image = new Image(1200, 630);
+  image.onload = () => status.remove();
   image.alt = stop.name + " route on Strava";
   image.onerror = () => {
     if (!link.isConnected) return;
-    if (stop.interactive) {
-      showRecording(stop, true);
-      interactive.hidden = true;
-    } else
-      link.textContent = "Preview unavailable. Open the route on Strava ↗";
+    image.remove();
+    status.textContent = "Preview unavailable. Open the route on Strava ↗";
   };
-  link.append(image);
+  link.append(status, image);
   recording.replaceChildren(link);
   image.src = "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/" + stop.preview;
   if (!reduced.matches) image.animate([{ opacity: 0.4 }, { opacity: 1 }], 300);
@@ -207,7 +215,7 @@ function select(id, update = true) {
     current?.name ?? "All locations";
   caption.querySelector("span").textContent = current
     ? [current.date, current.stats].filter(Boolean).join(" · ")
-    : "Choose a marker to see the route.";
+    : overviewHint;
   if (current) {
     picker.value = id;
     atlasLink.href = "atlas.html#" + id;

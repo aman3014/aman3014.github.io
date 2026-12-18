@@ -185,3 +185,21 @@ img {
       background-color 0.18s;
   }
 }
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+}
+.article-meta time {
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.article-meta a {
+  text-decoration: none;
+}
+.article-meta a:hover {
+  text-decoration: underline;
+}

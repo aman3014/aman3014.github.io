@@ -35,9 +35,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=compact1" />
-    <link rel="stylesheet" href="books/shelf.css?v=2" />
-    <script type="module" src="books/shelf.js?v=3"></script>
+    <link rel="stylesheet" href="home.css?v=mobile1" />
+    <link rel="stylesheet" href="books/shelf.css?v=4" />
+    <script type="module" src="books/shelf.js?v=4"></script>
   </head>
   <body>
     <main id="main" tabindex="-1">
@@ -65,7 +65,7 @@
         <article id="mai">
           <header>
             <h3>Microsoft AI</h3>
-            <span>2026 — Present</span>
+            <span>Jan 2026 – Present</span> <span>London</span>
           </header>
           <div class="work-copy">
             <h4>Large-scale reinforcement learning</h4>
@@ -77,14 +77,11 @@
             <div class="tasks">
               <h5>Vision</h5>
               <p>
-                I train models to read charts, count objects and solve STEM
-                problems involving images.
+                I train models to read charts, count objects and solve visual
+                STEM problems.
               </p>
               <h5>Coding</h5>
-              <p>
-                I teach models to write code that recreates a webpage from a
-                screenshot.
-              </p>
+              <p>I teach models to turn screenshots into working webpages.</p>
             </div>
           </div>
           <div class="team-photos">
@@ -102,7 +99,7 @@
                 loading="lazy"
                 alt="Microsoft AI colleagues gathered around a table by a whiteboard"
               />
-              <span>Team discussion with Satya ↗</span>
+              <span>Team discussion with Satya&nbsp;↗</span>
             </a>
             <a
               class="media"
@@ -115,14 +112,14 @@
                 loading="lazy"
                 alt="The Microsoft AI team around a table"
               />
-              <span>Team photo · Mustafa Suleyman ↗</span>
+              <span>Team photo · Mustafa Suleyman&nbsp;↗</span>
             </a>
           </div>
         </article>
         <article id="meta">
           <header>
             <h3>Meta</h3>
-            <span>2022 — 2025</span>
+            <span>Jan 2022 – Dec 2025</span> <span>London</span>
           </header>
           <div class="work-copy">
             <h4>Multimodal reasoning in Llama</h4>
@@ -135,8 +132,7 @@
             <p>
               I started at Meta building machine learning models to make sense
               of messy webpages. Later, I distilled frontier LLMs into smaller,
-              custom transformers that could process hundreds of millions of
-              crawls a day.
+              custom transformers that processed over 200 million crawls a day.
             </p>
           </div>
           <a
@@ -151,13 +147,13 @@
               alt="Presenting Machine Learning @ Meta in a lecture hall"
               loading="lazy"
             />
-            <span>Talk at EPFL and ETH Zürich ↗</span>
+            <span>Talk at EPFL and ETH Zürich&nbsp;↗</span>
           </a>
         </article>
         <article id="biped">
           <header>
             <h3>biped.ai</h3>
-            <span>2021 — 2022</span>
+            <span>Jul 2021 – Jan 2022</span> <span>Lausanne</span>
           </header>
           <div class="work-copy">
             <h4>Finding the edge of the pavement</h4>
@@ -175,11 +171,7 @@
             aria-haspopup="dialog"
             href="https://www.youtube.com/watch?v=yDretAy_QJ0"
           >
-            <img
-              src="https://i.ytimg.com/vi/yDretAy_QJ0/hqdefault.jpg"
-              alt=""
-              loading="lazy"
-            />
+            <img src="biped-talk.webp" alt="" loading="lazy" />
             <span>▶ Watch the floor segmentation talk</span>
           </a>
         </article>
@@ -215,11 +207,14 @@
                 </g>
               </g>
             </svg>
-            <h3>How models <em>learn</em> →</h3>
-            <p>
-              Try reinforcement learning in the mountains. Change the rewards
-              and watch a hiker learn which trail to take.
-            </p>
+            <div>
+              <time datetime="2026-12-18">18 Dec 2026</time>
+              <h3>Learning from <em>rewards</em>&nbsp;→</h3>
+              <p>
+                Try reinforcement learning by guiding a hiker through the
+                mountains.
+              </p>
+            </div>
           </a>
           <a href="amdahl.html">
             <svg viewBox="0 0 640 292" aria-hidden="true">
@@ -280,29 +275,36 @@
                 The limit
               </text>
             </svg>
-            <h3>Amdahl’s <em>law</em> →</h3>
-            <p>
-              How much can one improvement really change? I use a rule from
-              computing to decide where to spend my time and money.
-            </p>
+            <div>
+              <time datetime="2026-12-18">18 Dec 2026</time>
+              <h3>Amdahl’s <em>law</em>&nbsp;→</h3>
+              <p>
+                How I use a rule from computing to decide where to spend my time
+                and money.
+              </p>
+            </div>
           </a>
         </div>
       </section>
       <section id="journey">
         <h2 class="eyebrow" id="timeline">About me</h2>
         <div class="split">
-          <canvas
-            id="globe"
-            width="480"
-            height="480"
-            aria-label="Globe showing the journey from India to London"
-          ></canvas>
+          <div class="journey-globe">
+            <canvas
+              id="globe"
+              width="480"
+              height="480"
+              aria-label="Globe showing the journey from India to London"
+            ></canvas>
+            <span class="city start" aria-hidden="true">Ahmedabad</span>
+            <span class="city end" aria-hidden="true">London</span>
+          </div>
           <div>
             <h3 id="education">Ahmedabad to <em>London</em></h3>
             <p>
               I grew up in Ahmedabad and moved to Manosque, France, when I was
-              15. From there I went to Lausanne to study computer science at
-              EPFL. I moved to London in 2022. I speak English, Hindi and
+              15. I earned my BSc in Computer Science at EPFL in Lausanne,
+              Switzerland. I moved to London in 2022. I speak English, Hindi and
               French.
             </p>
             <p>
@@ -313,6 +315,11 @@
             <div class="links">
               <a class="button" href="atlas.html">Explore the atlas →</a>
             </div>
+            <a
+              class="soundtrack"
+              href="https://open.spotify.com/track/1pKYYY0dkg23sQQXi0Q5zN"
+              >Atlas soundtrack · Daft Punk on Spotify&nbsp;↗</a
+            >
             <iframe
               src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
               title="Around the World by Daft Punk on Spotify"
@@ -350,6 +357,7 @@
           <div role="status" aria-atomic="true">
             <a class="book-title"></a>
             <span class="book-author"></span>
+            <span class="book-note"></span>
           </div>
           <button type="button" aria-label="Next book">→</button>
         </div>
@@ -373,6 +381,10 @@
           <form method="dialog"><button aria-label="Close">×</button></form>
         </header>
         <p>EPFL and ETH Zürich · November 2023</p>
+        <a
+          href="https://www.linkedin.com/feed/update/urn:li:activity:7133413958316625921"
+          >View on LinkedIn ↗</a
+        >
         <iframe
           data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7133413957381304320?collapsed=1"
           width="504"
@@ -381,10 +393,6 @@
           allowfullscreen
           title="Aman Bansal’s photos from his talks at EPFL and ETH Zürich"
         ></iframe>
-        <a
-          href="https://www.linkedin.com/feed/update/urn:li:activity:7133413958316625921"
-          >View on LinkedIn ↗</a
-        >
       </dialog>
       <dialog
         closedby="any"
@@ -395,6 +403,9 @@
           <h2 id="biped-video-title">Floor segmentation at biped.ai</h2>
           <form method="dialog"><button aria-label="Close">×</button></form>
         </header>
+        <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
+          >Watch on YouTube ↗</a
+        >
         <iframe
           loading="lazy"
           data-src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
@@ -403,12 +414,9 @@
           allow="encrypted-media; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
-        <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
-          >Watch on YouTube ↗</a
-        >
       </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=ideas1"></script>
+    <script type="module" src="home.js?v=mobile1"></script>
   </body>
 </html>

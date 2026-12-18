@@ -150,7 +150,7 @@ function selectFrame(frame, reveal = true) {
   show(frame.code, frame, byId.get(frame.placeId));
   if (reveal) revealStory();
 }
-function show(code, frame, pin) {
+function show(code, frame, pin, updateHash = true) {
   const countryView = !frame && !pin;
   const album = albumFor(code);
   if (!frame) frame = pin ? photoFor(pin) : album[0];
@@ -227,7 +227,7 @@ function show(code, frame, pin) {
     : pin && (!frame || frame === photoFor(pin))
       ? pin.id
       : frame?.id ?? code;
-  history.replaceState(null, "", "#" + key);
+  if (updateHash) history.replaceState(null, "", "#" + key);
   region = pin ?? (frame && { lat: frame.lat, lng: frame.lng });
   $("#memory").textContent = pin?.name ?? country.name;
   globe?.focus(code, region);
@@ -330,9 +330,17 @@ show(
   initialPin?.code ?? initial?.code ?? (buttons.has(hash) ? hash : "NO"),
   initial,
   initialPin,
+  false,
 );
+const preview = $(".atlas-preview");
+const browse = preview.querySelector("button");
+browse.hidden = false;
+browse.onclick = () => {
+  showAlbums(true);
+  revealStory();
+};
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=clean1");
+  const { createGlobe } = await import("./atlas-globe.js?v=arrival2");
   globe = await createGlobe(
     $("canvas"),
     countries,
@@ -346,8 +354,12 @@ try {
   );
   globe.focus(active.code, region);
   if (!albums.hidden) globe.showPhotos(true);
+  preview.hidden = true;
+  $(".controls").hidden = $(".legend").hidden = false;
 } catch (error) {
-  console.error(error);
-  $(".planet").textContent = "Explore destinations using the country list.";
-  $(".controls").hidden = true;
+  console.warn("Interactive globe unavailable", error);
+  preview.querySelector("span").textContent = "Northern lights · Norway";
+  $("#return").textContent = "↑ Back to atlas";
+  $(".stage").classList.add("offline");
+  $(".planet").replaceChildren(preview);
 }
