@@ -1,4 +1,4 @@
-import { countries } from "./atlas-data.js";
+import { countries } from "./atlas-data.js?v=33cfc6a";
 const $ = (selector) => document.querySelector(selector);
 const frames = [
   ["NO", "aurora", "Northern lights, Norway", "March 2025"],
@@ -214,7 +214,7 @@ show(
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js");
+  const { createGlobe } = await import("./atlas-globe.js?v=33cfc6a");
   globe = await createGlobe(
     $("canvas"),
     countries,
