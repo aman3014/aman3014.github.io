@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#ad4729">
+  <defs>
+    <path id="north" d="M 13,60 A 47,47 0 0,1 107,60"/>
+    <path id="south" d="M 8,60 A 52,52 0 0,0 112,60"/>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#faf8f2" stroke="none"/>
+  <circle cx="60" cy="60" r="55" stroke-width="1.6"/>
+  <circle cx="60" cy="60" r="39" stroke-width="1"/>
+  <g font-family="system-ui,sans-serif" fill="#ad4729" stroke="none" font-weight="600" text-anchor="middle">
+    <text font-size="11" letter-spacing="3.5" dy="4"><textPath href="#north" startOffset="50%">LONDON</textPath></text>
+    <text font-size="9" letter-spacing="1.6" dy="-1"><textPath href="#south" startOffset="50%">51°30′ N · 0°08′ W</textPath></text>
+    <circle cx="13" cy="60" r="2"/><circle cx="107" cy="60" r="2"/>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+    <path id="tower" d="M37 74V47h10v27m-10-27 5-10 5 10m-5-10v-4m-6 18h12m-12 13h12m-8 10v-6q2-3 4 0v6m-2-19v5"/>
+    <use href="#tower" x="36"/>
+    <path d="M25 74h70M47 49h26M47 53h26M26 65q8-3 11-14m46 0q3 11 11 14M47 54q13 25 26 0M52 62v12m16-12v12M60 67v7"/>
+    <path d="M30 79h18m5 0h23m5 0h9m-50 5h17m6 0h18M51 89h16" stroke-width="1.2"/>
+  </g>
+</svg>

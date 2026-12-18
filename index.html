@@ -27,7 +27,14 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <script type="module" src="/site.js?v=work2"></script>
-    <link rel="stylesheet" href="home.css?v=work2" />
+    <link
+      rel="preload"
+      href="/vendor/newsreader/normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="home.css?v=editorial1" />
   </head>
   <body>
     <header class="site-header">
@@ -38,164 +45,148 @@
     <main id="main" tabindex="-1">
       <section id="about">
         <div>
-          <span class="eyebrow">AI research &nbsp; / &nbsp; London</span>
           <h1>Aman <em>Bansal</em></h1>
           <p class="lead">
-            I work on reinforcement learning for large language models as a
-            Member of Technical Staff at Microsoft AI.
+            I’m a Member of Technical Staff at Microsoft AI in London, working
+            on reinforcement learning for large language models.
           </p>
-
-          <div class="links">
-            <a class="button" href="https://linkedin.com/in/aman3014"
-              >Get in touch ↗</a
-            >
-          </div>
+          <a class="button" href="https://linkedin.com/in/aman3014"
+            >Get in touch ↗</a
+          >
         </div>
-        <figure><img src="portrait.jpg" alt="Aman Bansal" /></figure>
+        <figure>
+          <img src="portrait.jpg" alt="Aman Bansal" />
+          <img class="stamp" src="london.svg" alt="" width="120" height="120" />
+        </figure>
       </section>
       <section id="work">
-        <h2 class="eyebrow" id="experience">01 / Selected work</h2>
+        <h2 class="eyebrow" id="experience">Selected work</h2>
         <article id="mai">
-          <div>
+          <header>
             <h3>Microsoft AI</h3>
-            2026 — Present
-            <a
-              class="team-photo"
-              href="https://www.linkedin.com/posts/mustafa-suleyman_great-to-have-our-superintelligence-team-share-7475240916564242432-mucy/"
-              ><img
-                src="mai-team.webp"
-                width="1280"
-                height="960"
-                loading="lazy"
-                alt="The Microsoft AI team working together around a table"
-              />
-              Mustafa Suleyman’s post on LinkedIn ↗</a
-            >
-          </div>
-          <div>
+            <span>2026 — Present</span>
+          </header>
+          <div class="work-copy">
             <h4>Large-scale reinforcement learning</h4>
             <p>
               I lead synthetic data generation for reinforcement learning. We
-              give language models tasks ranging from solving STEM problems to
-              recreating webpages, score their answers automatically and use
-              those scores as training rewards.
+              design tasks with answers we can check automatically, then use the
+              scores as rewards to train language models.
             </p>
             <div class="tasks">
-              <div>
-                <h5>Vision</h5>
-                <p>
-                  I train models to reason about images. A task might ask them
-                  to count objects in a photo or find the biggest jump in sales
-                  on a chart.
-                </p>
-              </div>
-              <div>
-                <h5>Coding</h5>
-                <p>
-                  I teach models to recreate a webpage from a screenshot by
-                  writing code that matches its layout, typography and spacing.
-                </p>
-              </div>
-            </div>
-            <div class="quiz">
-              <strong>Which quarter had the largest increase in sales?</strong>
-              <div class="bars">
-                <button style="--value: 25%" value="0">Q1 · 25</button
-                ><button style="--value: 35%" value="1">Q2 · 35</button
-                ><button style="--value: 75%" value="2">Q3 · 75</button
-                ><button style="--value: 90%" value="3">Q4 · 90</button>
-              </div>
-              <output>Choose a bar to check your answer.</output>
-            </div>
-            <div class="grpo">
-              <span class="eyebrow">Group relative policy optimization</span>
-              <h5>One question, four attempts</h5>
+              <h5>Vision</h5>
               <p>
-                See how GRPO uses four answers to the same chart question to
-                guide the next training step.
+                I train models to read charts, count objects and solve STEM
+                problems involving images.
               </p>
-              <div id="samples" hidden>
-                <div class="sample">
-                  <span>Answer</span><span>Reward</span><span>Advantage</span>
-                </div>
-              </div>
-              <p id="explain" role="status"></p>
-              <button id="play" type="button">▶ Run GRPO example</button>
-              <button id="next" type="button" hidden>Next step →</button>
+              <h5>Coding</h5>
+              <p>
+                I teach models to write code that recreates a webpage from a
+                screenshot.
+              </p>
             </div>
+            <button
+              class="demo-link"
+              data-dialog="grpo-demo"
+              aria-haspopup="dialog"
+              type="button"
+            >
+              <svg
+                viewBox="0 0 20 20"
+                width="20"
+                height="20"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 17v-5m5 5V8m5 9V3m5 14V6"
+                  stroke="currentColor"
+                  stroke-width="3"
+                />
+              </svg>
+              Try the GRPO demo <span aria-hidden="true">↗</span>
+            </button>
           </div>
+          <a
+            class="media"
+            href="https://www.linkedin.com/posts/mustafa-suleyman_great-to-have-our-superintelligence-team-share-7475240916564242432-mucy/"
+          >
+            <img
+              src="mai-team.webp"
+              width="1280"
+              height="960"
+              loading="lazy"
+              alt="The Microsoft AI team around a table"
+            />
+            <span>Team photo · Mustafa Suleyman ↗</span>
+          </a>
         </article>
-        <article class="with-talk" id="meta">
-          <div>
+        <article id="meta">
+          <header>
             <h3>Meta</h3>
-            2022 — 2025
-          </div>
-          <div class="projects">
+            <span>2022 — 2025</span>
+          </header>
+          <div class="work-copy">
             <h4>Multimodal reasoning in Llama</h4>
             <p>
               At Meta Superintelligence Labs, I worked on post-training Llama to
-              reason across images and text. Earlier, I worked with FAIR on
-              fine-tuning Code Llama, improving its HumanEval score by 13 points.
+              reason across images and text. Earlier, I worked with FAIR to
+              fine-tune Code Llama, improving its HumanEval score by 13 points.
             </p>
             <h4>Web crawling and page understanding</h4>
             <p>
               I started at Meta building machine learning models to make sense
-              of messy webpages as we crawled them.
-            </p>
-            <p>
-              Later, I distilled frontier LLMs into smaller, custom transformers
-              that could process hundreds of millions of crawls a day.
+              of messy webpages. Later, I distilled frontier LLMs into smaller,
+              custom transformers that could process hundreds of millions of
+              crawls a day.
             </p>
           </div>
-          <div class="talk" id="meta-talk">
-            <h4>Machine Learning @ Meta</h4>
-            <p>EPFL and ETH Zürich · November 2023</p>
-            <iframe
-              src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7133413957381304320?collapsed=1"
-              width="504"
-              height="626"
+          <a
+            class="media"
+            id="meta-talk"
+            data-dialog="meta-post"
+            aria-haspopup="dialog"
+            href="https://www.linkedin.com/feed/update/urn:li:activity:7133413958316625921"
+          >
+            <img
+              src="talk.jpg"
+              alt="Presenting Machine Learning @ Meta in a lecture hall"
               loading="lazy"
-              allowfullscreen
-              title="Aman Bansal’s photos from his talks at EPFL and ETH Zürich"
-            ></iframe>
-            <a
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7133413958316625921"
-              >View on LinkedIn ↗</a
-            >
-          </div>
+            />
+            <span>Talk at EPFL and ETH Zürich ↗</span>
+          </a>
         </article>
-        <article class="with-talk" id="biped">
-          <div>
+        <article id="biped">
+          <header>
             <h3>biped.ai</h3>
-            2021 — 2022
-          </div>
-          <div>
+            <span>2021 — 2022</span>
+          </header>
+          <div class="work-copy">
             <h4>Finding the edge of the pavement</h4>
             <p>
               At <a href="https://biped.ai">biped</a>, I worked on a wearable
-              that uses cameras and audio to help blind and visually impaired
-              people navigate. My part was figuring out where the ground ended
-              and obstacles began, in real time, on the device.
+              that helps blind and visually impaired people navigate using
+              cameras and audio. I built the part that detects where the ground
+              ends and obstacles begin, in real time, on the device.
             </p>
           </div>
-          <div class="talk" id="floor-segmentation">
-            <h4>Real-time floor segmentation without deep learning</h4>
-            <iframe
+          <a
+            class="media"
+            id="floor-segmentation"
+            data-dialog="biped-video"
+            aria-haspopup="dialog"
+            href="https://www.youtube.com/watch?v=yDretAy_QJ0"
+          >
+            <img
+              src="https://i.ytimg.com/vi/yDretAy_QJ0/hqdefault.jpg"
+              alt=""
               loading="lazy"
-              src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
-              title="Real-time floor segmentation without deep learning — Aman Bansal"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="encrypted-media; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
-              >Watch on YouTube ↗</a
-            >
-          </div>
+            />
+            <span>▶ Watch the floor segmentation talk</span>
+          </a>
         </article>
       </section>
       <section id="journey">
-        <h2 class="eyebrow" id="timeline">02 / About me</h2>
+        <h2 class="eyebrow" id="timeline">About me</h2>
         <div class="split">
           <canvas
             hidden
@@ -210,15 +201,12 @@
               EPFL. I moved to London in 2022.
             </p>
             <p>
-              Outside work I cycle and hike. I keep a map of the places I’ve
-              been, with photos and routes from along the way.
+              My atlas brings together the places I’ve been, the photos I’ve
+              taken and the routes I’ve <a href="hobbies.html">cycled</a> and
+              <a href="national-parks.html">hiked</a>.
             </p>
             <div class="links">
               <a class="button" href="atlas.html">Explore the atlas →</a>
-              <span>
-                <a href="hobbies.html">Cycling</a>
-                <a href="national-parks.html">National parks</a>
-              </span>
             </div>
             <iframe
               src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
@@ -230,8 +218,78 @@
           </div>
         </div>
       </section>
+      <dialog closedby="any" id="grpo-demo" aria-labelledby="grpo-demo-title">
+        <header>
+          <h2 id="grpo-demo-title">One question, four attempts</h2>
+          <form method="dialog"><button aria-label="Close">×</button></form>
+        </header>
+        <div class="quiz">
+          <strong>Which quarter had the largest increase in sales?</strong>
+          <div class="bars">
+            <button style="--value: 25%" value="0">Q1 · 25</button
+            ><button style="--value: 35%" value="1">Q2 · 35</button
+            ><button style="--value: 75%" value="2">Q3 · 75</button
+            ><button style="--value: 90%" value="3">Q4 · 90</button>
+          </div>
+          <output>Choose a bar to check your answer.</output>
+        </div>
+        <div class="grpo">
+          <span class="eyebrow">Group relative policy optimization</span>
+          <div id="samples" hidden>
+            <div class="sample">
+              <span>Answer</span><span>Reward</span><span>Advantage</span>
+            </div>
+          </div>
+          <p id="explain" role="status">
+            See how four answers to the same question guide the next training
+            step.
+          </p>
+          <button id="play" type="button">▶ Run GRPO example</button>
+          <button id="next" type="button" hidden>Next step →</button>
+        </div>
+      </dialog>
+      <dialog closedby="any" id="meta-post" aria-labelledby="meta-post-title">
+        <header>
+          <h2 id="meta-post-title">Machine Learning @ Meta</h2>
+          <form method="dialog"><button aria-label="Close">×</button></form>
+        </header>
+        <p>EPFL and ETH Zürich · November 2023</p>
+        <iframe
+          data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7133413957381304320?collapsed=1"
+          width="504"
+          height="626"
+          loading="lazy"
+          allowfullscreen
+          title="Aman Bansal’s photos from his talks at EPFL and ETH Zürich"
+        ></iframe>
+        <a
+          href="https://www.linkedin.com/feed/update/urn:li:activity:7133413958316625921"
+          >View on LinkedIn ↗</a
+        >
+      </dialog>
+      <dialog
+        closedby="any"
+        id="biped-video"
+        aria-labelledby="biped-video-title"
+      >
+        <header>
+          <h2 id="biped-video-title">Floor segmentation at biped.ai</h2>
+          <form method="dialog"><button aria-label="Close">×</button></form>
+        </header>
+        <iframe
+          loading="lazy"
+          data-src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
+          title="Real-time floor segmentation without deep learning — Aman Bansal"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
+          >Watch on YouTube ↗</a
+        >
+      </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=unified1"></script>
+    <script type="module" src="home.js?v=editorial1"></script>
   </body>
 </html>

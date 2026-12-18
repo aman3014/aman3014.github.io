@@ -1,3 +1,19 @@
+for (const trigger of document.querySelectorAll("[data-dialog]")) {
+  const dialog = document.getElementById(trigger.dataset.dialog);
+  const frame = dialog.querySelector("iframe");
+  trigger.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (frame) frame.src = frame.dataset.src;
+  });
+  // Unload the embed on close so playback stops.
+  if (frame)
+    dialog.addEventListener("close", () => frame.removeAttribute("src"));
+}
+
 document.querySelector(".bars").addEventListener("click", (event) => {
   if (!event.target.matches("button")) return;
   document.querySelector("output").textContent = [
@@ -26,15 +42,16 @@ const mean = rewards.reduce((sum, r) => sum + r, 0) / rewards.length;
 const deviation = Math.sqrt(
   rewards.reduce((sum, r) => sum + (r - mean) ** 2, 0) / rewards.length,
 );
+const demo = document.querySelector("#grpo-demo");
 const samples = document.querySelector("#samples");
 const play = document.querySelector("#play");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const next = document.querySelector("#next");
 const steps = [
-  "1 / 4   Sample four answers from the same model for the same question.",
-  "2 / 4   Q3 has the largest increase (+40). Each correct answer earns 1, and each other answer earns 0.",
-  "3 / 4   Subtract the group mean (0.5) and divide by the standard deviation (0.5). The result is each answer’s advantage.",
-  "4 / 4   Positive advantages push the model toward those responses. Negative ones push it away. Each bar shows the strength and direction of that signal.",
+  "1 / 4   Ask the same model the chart question four times.",
+  "2 / 4   Q3 grew the most (+40). Each correct answer earns 1. The others earn 0.",
+  "3 / 4   To get each advantage, subtract the mean reward (0.5) and divide by the standard deviation (0.5).",
+  "4 / 4   Positive advantages make those responses more likely. Negative ones make them less likely.",
 ];
 const rows = answers.map((answer, i) => {
   const advantage = (rewards[i] - mean) / (deviation || 1);
@@ -77,6 +94,7 @@ function showStep(index, auto) {
       : next.hidden
         ? "Next step →"
         : "Continue";
+  if (demo.open) demo.scrollTop = demo.scrollHeight;
   timer =
     auto && !finished
       ? setTimeout(() => showStep(step + 1, true), step === 2 ? 5500 : 3600)
@@ -90,3 +108,7 @@ play.onclick = () => {
   );
 };
 next.onclick = () => showStep(step + 1, false);
+
+demo.addEventListener("close", () => {
+  if (timer) showStep(step, false);
+});
