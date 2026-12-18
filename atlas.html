@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel atlas — Aman Bansal</title>
+    <meta
+      name="description"
+      content="Explore the places I've lived, cycled and hiked, from Ahmedabad to the Swiss Alps and beyond."
+    />
+    <link rel="stylesheet" href="atlas.css" />
+    <script type="module" src="atlas.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./">← Aman Bansal</a>
+      <nav>
+        <a href="hobbies.html">Cycling</a
+        ><a href="national-parks.html">National parks</a>
+      </nav>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="intro">
+          <small>Field notes &nbsp; / &nbsp; Travel</small>
+          <h1>My world <em>atlas</em></h1>
+          <p id="count"></p>
+        </div>
+        <div class="planet">
+          <canvas
+            aria-label="Interactive globe of places I've visited"
+          ></canvas>
+        </div>
+        <div class="legend"><span>Visited</span><span>Lived in</span></div>
+        <button id="reset">↺ Center globe</button>
+        <div id="strip" role="group" aria-label="Travel photographs"></div>
+      </section>
+      <section class="panel">
+        <div id="story" aria-live="polite"></div>
+        <div class="navigation">
+          <button id="prev" aria-label="Previous country">←</button
+          ><small id="position"></small
+          ><button id="next" aria-label="Next country">→</button>
+        </div>
+        <details open>
+          <summary>All destinations</summary>
+          <input
+            type="search"
+            placeholder="Find a country"
+            aria-label="Find a country"
+          />
+          <div id="countries"></div>
+        </details>
+      </section>
+    </main>
+    <footer>Geography by Natural Earth <a href="./">Back home ↑</a></footer>
+    <dialog>
+      <button aria-label="Close photo">×</button><img alt="" />
+      <p></p>
+    </dialog>
+  </body>
+</html>
