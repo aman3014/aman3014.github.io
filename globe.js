@@ -1,3 +1,4 @@
+import { journey } from "./journey.js?v=unified1";
 import * as T from "./vendor/three.module.min.js";
 
 // Public domain Natural Earth 1:110m land polygons.
@@ -47,13 +48,7 @@ for (const { geometry } of land.features) {
       0xb5d3ae,
     );
 }
-const cities = [
-  [72.57, 23.02],
-  [5.78, 43.83],
-  [6.63, 46.52],
-  [-0.13, 51.51],
-];
-const stops = cities.map(([lon, lat]) => point(lon, lat, 1.02));
+const stops = journey.map(({ lat, lng }) => point(lng, lat, 1.02));
 const legs = [];
 const pins = [];
 stops.forEach((position, i) => {

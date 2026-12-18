@@ -1,102 +1,22 @@
+import { journey } from "./journey.js?v=unified1";
+import { routes } from "./route-data.js?v=unified1";
+
 // Globe coordinates mark a featured stop in each country, not a GPS track.
 export const countries = [
-  {
-    code: "IN",
-    name: "India",
+  ...journey.map(({ code, country, city, lat, lng, description }) => ({
+    code,
+    name: country,
     lived: true,
-    lat: 23.02,
-    lng: 72.57,
+    lat,
+    lng,
     places: [
       {
-        name: "Ahmedabad",
-        description: "I grew up here and lived in India until I was 15.",
-        href: "index.html#journey",
+        name: city,
+        description,
+        href: code === "GB" ? "hobbies.html" : "/#journey",
       },
     ],
-  },
-  {
-    code: "FR",
-    name: "France",
-    lived: true,
-    lat: 43.83,
-    lng: 5.78,
-    places: [
-      {
-        name: "Manosque",
-        description:
-          "I moved here from Ahmedabad and finished school in southern France.",
-        href: "index.html#journey",
-      },
-    ],
-  },
-  {
-    code: "CH",
-    name: "Switzerland",
-    lived: true,
-    lat: 46.52,
-    lng: 6.63,
-    places: [
-      {
-        name: "Lausanne",
-        description: "I came to Lausanne to study computer science at EPFL.",
-        href: "index.html#journey",
-      },
-      {
-        name: "Lucerne",
-        kind: "Ride",
-        id: "lucerne",
-        lat: 47.05,
-        lng: 8.31,
-        description:
-          "My longest ride so far, just over 100 km with 964 m of climbing.",
-        href: "https://www.strava.com/activities/15561991548",
-      },
-      {
-        name: "Zürichsee",
-        kind: "Ride",
-        id: "zurichsee",
-        lat: 47.24,
-        lng: 8.68,
-        description:
-          "I rode 67 km by Lake Zurich the day before my Lucerne ride.",
-        href: "https://www.strava.com/activities/15548559549",
-      },
-    ],
-  },
-  {
-    code: "GB",
-    name: "United Kingdom",
-    lived: true,
-    lat: 51.51,
-    lng: -0.13,
-    places: [
-      {
-        name: "London",
-        description:
-          "Home since 2022, and the starting point for rides out of the city.",
-        href: "hobbies.html",
-      },
-      {
-        name: "Beaconsfield / Marlow",
-        kind: "Ride",
-        id: "beaconsfield-marlow",
-        lat: 51.59,
-        lng: -0.71,
-        description:
-          "Rolling through Buckinghamshire in March, with 409 m of climbing.",
-        href: "https://www.strava.com/activities/13824714059",
-      },
-      {
-        name: "Windsor",
-        kind: "Ride",
-        id: "windsor",
-        lat: 51.48,
-        lng: -0.61,
-        description: "A 54 km summer ride from London to Windsor.",
-        href: "https://www.strava.com/activities/19555776198",
-      },
-    ],
-  },
+  })),
   {
     code: "AT",
     name: "Austria",
@@ -122,18 +42,7 @@ export const countries = [
     lived: false,
     lat: 47.24,
     lng: 9.55,
-    places: [
-      {
-        name: "Rheindamm",
-        kind: "Ride",
-        id: "rheindamm",
-        lat: 47.24,
-        lng: 9.55,
-        description:
-          "Day three on the bike took me along the Rhine, 66 km in all.",
-        href: "https://www.strava.com/activities/15570911140",
-      },
-    ],
+    places: [],
   },
   {
     code: "US",
@@ -142,94 +51,6 @@ export const countries = [
     lat: 37.73,
     lng: -119.56,
     places: [
-      {
-        name: "Yosemite · Mist and Panorama Trails",
-        kind: "Hike",
-        id: "mist-panorama",
-        lat: 37.73,
-        lng: -119.56,
-        description:
-          "My watch logged 30 km and 2,171 m of climbing before it died.",
-        href: "https://www.strava.com/activities/14228978678",
-      },
-      {
-        name: "Cape Cod",
-        kind: "Ride",
-        id: "cape-cod",
-        lat: 41.58,
-        lng: -70.63,
-        description:
-          "A June ride along the Shining Sea Bikeway, 42.71 km in all.",
-        href: "https://www.strava.com/activities/19000926751",
-      },
-      {
-        name: "Acadia · Beehive Trail",
-        kind: "Hike",
-        id: "beehive",
-        lat: 44.33,
-        lng: -68.19,
-        description: "A short, steep 4.58 km hike on the Maine coast.",
-        href: "https://www.strava.com/activities/19757519997",
-      },
-      {
-        name: "Zion · Angels Landing",
-        kind: "Hike",
-        id: "angels-landing",
-        lat: 37.2692,
-        lng: -112.9469,
-        description:
-          "I climbed the chained ridge. My watch ran out of power on the way down.",
-        href: "https://www.strava.com/activities/15910628864",
-      },
-      {
-        name: "Zion · The Narrows",
-        kind: "Hike",
-        id: "the-narrows",
-        lat: 37.3119,
-        lng: -112.9479,
-        description:
-          "The Virgin River was the trail. GPS struggled in the canyon, so the 15 km estimate is rough.",
-        href: "https://www.strava.com/activities/15894349490",
-      },
-      {
-        name: "Bryce Canyon",
-        kind: "Hike",
-        id: "bryce-canyon",
-        lat: 37.593,
-        lng: -112.187,
-        description:
-          "I linked Queens Trail, Navajo Loop and Wall Street in one 6.23 km hike.",
-        href: "https://www.strava.com/activities/15882023567",
-      },
-      {
-        name: "Pinnacles",
-        kind: "Hike",
-        id: "pinnacles",
-        lat: 36.4906,
-        lng: -121.1825,
-        description: "A 22 km day among California’s volcanic spires.",
-        href: "https://www.strava.com/activities/20718633039",
-      },
-      {
-        name: "Sequoia · Congress Trail",
-        kind: "Hike",
-        id: "congress-trail",
-        lat: 36.58,
-        lng: -118.75,
-        description:
-          "Nearly seven kilometres on foot among the giant sequoias.",
-        href: "https://www.strava.com/activities/20796427984",
-      },
-      {
-        name: "Yosemite · Dead Giant Tunnel Tree",
-        kind: "Hike",
-        id: "dead-giant",
-        lat: 37.76,
-        lng: -119.81,
-        description:
-          "A shorter Yosemite outing, 3.4 km with 216 m of climbing.",
-        href: "https://www.strava.com/activities/14236914374",
-      },
       {
         name: "Everglades and Death Valley",
         description:
@@ -292,6 +113,23 @@ for (const [code, name, lat, lng] of [
   ["VA", "Vatican City", 41.903, 12.453],
 ])
   countries.push({ code, name, lat, lng, lived: false, places: [] });
+
+for (const [id, { code, kind, name, lat, lng, description }] of Object.entries(
+  routes,
+)) {
+  const page = kind === "Ride" ? "hobbies.html" : "national-parks.html";
+  countries
+    .find((c) => c.code === code)
+    .places.push({
+      id,
+      kind,
+      name,
+      lat,
+      lng,
+      description,
+      href: page + "#" + id,
+    });
+}
 
 // A null kind keeps a stop in the photo album without an activity marker.
 const outings = [

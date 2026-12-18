@@ -19,60 +19,61 @@
       content="Reinforcement learning for large language models at Microsoft AI, London. Previously Meta Superintelligence Labs; EPFL."
     />
     <meta property="og:url" content="https://aman3014.github.io/" />
-    <meta property="og:image" content="https://aman3014.github.io/dp.jpg" />
+    <meta
+      property="og:image"
+      content="https://aman3014.github.io/portrait.jpg"
+    />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="dp.jpg" />
-    <link rel="stylesheet" href="home.css?v=journey3" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css?v=unified1" />
+    <script type="module" src="/site.js?v=unified1"></script>
+    <link rel="stylesheet" href="home.css?v=unified1" />
   </head>
   <body>
-    <header>
-      <a class="mark" href="#about" aria-label="Aman Bansal home"
+    <header class="site-header">
+      <a class="mark" href="/" aria-label="Aman Bansal home"
         >ab<span>.</span></a
       >
-      <nav>
-        <a href="#work">Work</a><a href="#talks">Talks</a
-        ><a href="#journey">About</a><a href="atlas.html">Atlas</a
-        ><a href="cv.html">CV ↗</a>
-      </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <section id="about">
         <div>
-          <small>London, UK &nbsp; / &nbsp; AI research</small>
+          <span class="eyebrow">AI research &nbsp; / &nbsp; London</span>
           <h1>Aman <em>Bansal</em></h1>
           <p class="lead">
-            I work on reinforcement learning for large language models.
+            I work on reinforcement learning for large language models as a
+            Member of Technical Staff at Microsoft AI.
           </p>
-          <p>I'm a Member of Technical Staff at Microsoft AI in London.</p>
+
           <div class="links">
             <a class="button" href="https://linkedin.com/in/aman3014"
               >Get in touch ↗</a
-            ><a href="https://github.com/aman3014">GitHub ↗</a
-            ><a href="https://x.com/amanbansll">X ↗</a>
+            >
           </div>
         </div>
         <figure><img src="portrait.jpg" alt="Aman Bansal" /></figure>
       </section>
       <section id="work">
-        <small id="experience">01 / Selected work</small>
+        <h2 class="eyebrow" id="experience">01 / Selected work</h2>
         <article>
           <div>
-            <h2>Microsoft AI</h2>
+            <h3>Microsoft AI</h3>
             2026 — Present
           </div>
           <div>
-            <h3>How models learn from feedback</h3>
+            <h4>How models learn from feedback</h4>
             <p>
-              I work on training models with rewards that reflect how well they
-              solve a task. For example, a model might write code to recreate a
-              web page from a screenshot or answer a question about a chart.
+              I lead synthetic data generation for tasks like reading charts,
+              counting objects in images and solving STEM problems. We generate
+              questions with known answers so we can check a model’s response
+              automatically and use the result as a training reward.
             </p>
             <p>
-              Take the chart below. A model that picks the tallest bar will get
-              this question wrong. Can you see why?
+              Some tasks involve writing code to recreate a webpage from a
+              screenshot. Others come down to a single number. Try this one.
             </p>
             <div class="quiz">
-              <strong>Which quarter had the biggest increase in sales?</strong>
+              <strong>Which quarter had the largest increase in sales?</strong>
               <div class="bars">
                 <button style="--value: 25%" value="0">Q1 · 25</button
                 ><button style="--value: 35%" value="1">Q2 · 35</button
@@ -82,10 +83,11 @@
               <output>Choose a bar to check your answer.</output>
             </div>
             <div class="grpo">
-              <small>Group relative policy optimization</small>
-              <h4>One question, four attempts</h4>
+              <span class="eyebrow">Group relative policy optimization</span>
+              <h5>One question, four attempts</h5>
               <p>
-                Watch a simplified GRPO training step using the chart above.
+                See how GRPO uses four answers to the same chart question to
+                guide the next training step.
               </p>
               <div id="samples" hidden>
                 <div class="sample">
@@ -96,21 +98,15 @@
               <button id="play" type="button">▶ Run GRPO example</button>
               <button id="next" type="button" hidden>Next step →</button>
             </div>
-            <p>
-              I lead synthetic data generation for tasks like reading charts,
-              counting objects in images and solving STEM problems. We generate
-              each question alongside its answer so we can check the model’s
-              response automatically and use the result as a training reward.
-            </p>
           </div>
         </article>
         <article>
           <div>
-            <h2>Meta</h2>
+            <h3>Meta</h3>
             2022 — 2025
           </div>
           <div>
-            <h3>Multimodal reasoning in Llama</h3>
+            <h4>Multimodal reasoning in Llama</h4>
             <p>
               At Meta Superintelligence Labs, I worked on post-training Llama to
               reason across images and text. Earlier, I worked with FAIR on
@@ -122,25 +118,22 @@
         </article>
         <article>
           <div>
-            <h2>biped.ai</h2>
+            <h3>biped.ai</h3>
             2021 — 2022
           </div>
           <div>
-            <h3>Finding the edge of the pavement</h3>
+            <h4>Finding the edge of the pavement</h4>
             <p>
               At <a href="https://biped.ai">biped</a>, I worked on a wearable
               that uses cameras and audio to help blind and visually impaired
               people navigate. My part was figuring out where the ground ended
               and obstacles began, in real time, on the device.
             </p>
-            <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
-              >Watch my floor segmentation talk ↗</a
-            >
           </div>
         </article>
       </section>
       <section id="talks">
-        <small>02 / Talks</small>
+        <h2 class="eyebrow">02 / Talks</h2>
         <div class="split">
           <img
             src="talk.jpg"
@@ -156,11 +149,15 @@
               behind large-scale training.
             </p>
             <a href="https://clic.epfl.ch/icbd">EPFL IC Boost Day ↗</a>
+            <h3>Floor segmentation at biped.ai</h3>
+            <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
+              >Watch the talk ↗</a
+            >
           </div>
         </div>
       </section>
       <section id="journey">
-        <small id="timeline">03 / About me</small>
+        <h2 class="eyebrow" id="timeline">03 / About me</h2>
         <div class="split">
           <canvas
             hidden
@@ -168,36 +165,26 @@
             aria-label="Globe showing the journey from India to London"
           ></canvas>
           <div>
-            <h2 id="education">Ahmedabad to <em>London</em></h2>
+            <h3 id="education">Ahmedabad to <em>London</em></h3>
             <p>
               I grew up in Ahmedabad and moved to Manosque, France, when I was
               15. From there I went to Lausanne to study computer science at
               EPFL. I moved to London in 2022.
             </p>
-            <a href="atlas.html">Explore my travel atlas →</a>
-          </div>
-        </div>
-        <div class="split">
-          <img
-            loading="lazy"
-            src="ride1.jpg"
-            alt="Cycling with a group in London"
-          />
-          <div>
-            <h3>On two wheels and on foot</h3>
             <p>
-              Outside work, I spend time on my bike and on hiking trails. I’ve
-              been keeping track of both here.
+              Outside work I cycle and hike. I keep a map of the places I’ve
+              been, with photos and routes from along the way.
             </p>
             <div class="links">
-              <a href="hobbies.html">Cycling →</a
-              ><a href="national-parks.html">US national parks →</a>
+              <a class="button" href="atlas.html">Explore the atlas →</a>
+              <a href="hobbies.html">Cycling</a>
+              <a href="national-parks.html">National parks</a>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer>© 2026 Aman Bansal<a href="#">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=journey7"></script>
+    <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
+    <script type="module" src="home.js?v=unified1"></script>
   </body>
 </html>

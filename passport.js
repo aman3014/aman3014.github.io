@@ -122,10 +122,15 @@ const entries = [...parkList.children].map((item) => {
   return { item, name, visited };
 });
 // Keep the stamp collection together, then list the remaining parks alphabetically.
-entries
-  .filter((entry) => entry.visited)
-  .reverse()
-  .forEach((entry) => parkList.prepend(entry.item));
+const visits = entries.filter((entry) => entry.visited);
+parkList.prepend(...visits.map((entry) => entry.item));
+const progress = passport.querySelector("progress");
+progress.max = entries.length;
+progress.value = visits.length;
+progress.nextElementSibling.textContent = `${visits.length} of ${entries.length} visited`;
+document.querySelector("#park-count").textContent = visits.length;
+document.querySelector("#hike-count").textContent =
+  document.querySelectorAll("[data-route]").length;
 const controls = passport.querySelector(".passport-tools");
 const buttons = controls.querySelectorAll("button");
 const search = controls.querySelector("input");
@@ -140,9 +145,11 @@ function showParks() {
     if (!item.hidden) count++;
   }
   results.textContent =
-    count === 0
-      ? "No parks found. Try another name or filter."
-      : count + (count === 1 ? " park" : " parks");
+    !query && filter === "all"
+      ? ""
+      : count === 0
+        ? "No parks found. Try another name or filter."
+        : count + (count === 1 ? " park" : " parks");
 }
 for (const button of buttons) {
   button.addEventListener("click", () => {

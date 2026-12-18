@@ -1,5 +1,5 @@
-import { photos } from "./atlas-photos.js?v=sports1";
-import { countries, photoNotes } from "./atlas-data.js?v=sports1";
+import { photos } from "./atlas-photos.js?v=unified1";
+import { countries, photoNotes } from "./atlas-data.js?v=unified1";
 
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
@@ -70,7 +70,9 @@ function openPhoto(frame) {
     currentPhoto + 1 + " / " + frames.length;
   modal.querySelector("img").src = frame.src;
   modal.querySelector("img").alt = frame.caption;
-  modal.querySelector("p").textContent = frame.caption + " · " + frame.date;
+  modal.querySelector("p").textContent = [frame.caption, frame.date]
+    .filter(Boolean)
+    .join(" · ");
   $("#photo-place").textContent =
     "Explore " + byCode.get(frame.code).name + " →";
   if (!modal.open) modal.showModal();
@@ -174,13 +176,13 @@ for (const b of modes)
 function placeCard(place, locate = false) {
   const block = document.createElement("div");
   const heading = place.href
-    ? `<a href="${place.href}">${place.name} ↗</a>`
+    ? `<a href="${place.href}">${place.name} →</a>`
     : place.name;
   block.innerHTML = `<h3>${heading}</h3><p>${place.description}</p>`;
   if (locate) {
     const go = document.createElement("button");
     const photo = photoFor(place);
-    if (photo && (mode || photo !== activeFrame)) {
+    if (photo && mode) {
       const preview = document.createElement("button");
       preview.className = "preview";
       preview.innerHTML = `<img loading="lazy" src="${photo.thumb}" alt="${photo.caption}">`;
@@ -222,7 +224,9 @@ function show(code, frame, pin) {
     cover.className = "cover";
     cover.style.setProperty("--photo", `url("${frame.thumb}")`);
     cover.setAttribute("aria-label", "Enlarge " + frame.caption);
-    cover.innerHTML = `<img src="${frame.src}" alt="${frame.caption}"><span>${frame.caption}<small>${frame.date}</small></span>
+    cover.innerHTML = `<img src="${frame.src}" alt="${frame.caption}"><span>${
+      frame.caption
+    }${frame.date ? `<small>${frame.date}</small>` : ""}</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>`;
     cover.onclick = () => openPhoto(frame);
     story.append(cover);
@@ -250,8 +254,8 @@ function show(code, frame, pin) {
       story.querySelector(".stop").scrollIntoView({ block: "start" });
     story.append(jump);
   }
-  if (album.length > 1 || (!frame && album.length))
-    story.append(photoGrid(album, frame));
+  const others = album.filter((photo) => photo !== frame);
+  if (others.length) story.append(photoGrid(others));
   for (const place of places) {
     if (pin && pin.id === place.id) continue;
     const block = placeCard(place, Boolean(place.kind));
@@ -265,8 +269,10 @@ function show(code, frame, pin) {
   }
   if (!album.length && !places.length) nearbyAlbums(country, story);
   for (const [id, b] of buttons) b.setAttribute("aria-pressed", id === code);
-  for (const b of strip.children)
+  for (const b of strip.children) {
     b.setAttribute("aria-pressed", b.dataset.id === frame?.id);
+    b.tabIndex = b.dataset.id === (frame ?? frames[0]).id ? 0 : -1;
+  }
   const selected = strip.querySelector('[aria-pressed="true"]');
   if (selected)
     strip.scrollLeft =
@@ -309,14 +315,10 @@ function nearbyAlbums(country, story) {
     story.append(btn);
   }
 }
-function photoGrid(photos, selected) {
+function photoGrid(photos) {
   const gallery = document.createElement("div");
   gallery.className = "album";
-  for (const item of photos) {
-    const thumb = thumbnail(item);
-    thumb.setAttribute("aria-pressed", item === selected);
-    gallery.append(thumb);
-  }
+  for (const item of photos) gallery.append(thumbnail(item));
   return gallery;
 }
 $("#memory").onclick = () => {
@@ -337,6 +339,13 @@ function thumbnail(frame) {
   return btn;
 }
 for (const frame of frames) strip.append(thumbnail(frame));
+strip.onkeydown = (event) => {
+  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  stepPhoto(direction);
+  strip.querySelector('[tabindex="0"]').focus({ preventScroll: true });
+};
 for (const country of sorted) {
   const button = document.createElement("button");
   button.textContent = country.name;
@@ -361,7 +370,7 @@ search.onkeydown = (event) => {
   event.preventDefault();
   $("#countries button:not([hidden])")?.click();
 };
-$("#find").onclick = $("#destinations").onclick = () => {
+$("#find").onclick = () => {
   search.value = "";
   filterCountries();
   directory.showModal();
@@ -390,7 +399,7 @@ show(
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=field1");
+  const { createGlobe } = await import("./atlas-globe.js?v=unified1");
   globe = await createGlobe(
     $("canvas"),
     countries,

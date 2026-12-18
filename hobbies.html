@@ -6,36 +6,44 @@
     <title>Cycling — Aman Bansal</title>
     <meta
       name="description"
-      content="Aman Bansal cycling: 26 rides, 754 km, longest 100.58 km in Lucerne, Etape Loch Ness 2027."
+      content="Explore Aman Bansal’s cycling routes from London to Lake Lucerne, with maps and ride statistics from Strava."
     />
     <link rel="canonical" href="https://aman3014.github.io/hobbies.html" />
+
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css?v=unified1" />
+    <script type="module" src="/site.js?v=unified1"></script>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="routes.css?v=unified1" />
     <script defer src="vendor/leaflet/leaflet.js"></script>
-    <link rel="stylesheet" href="cycling.css?v=ride4" />
+    <script type="module" src="routes.js?v=unified1"></script>
   </head>
   <body>
-    <nav>
-      <a href="/">Aman Bansal</a
-      ><a href="/national-parks.html">National parks</a
-      ><a href="/cv.html">CV</a>
-    </nav>
-    <main>
-      <h1>Cycling</h1>
-      <div class="photos">
-        <figure>
-          <img src="ride1.jpg" alt="Aman Bansal cycling" loading="lazy" />
-          <figcaption>Group ride near London.</figcaption>
-        </figure>
-        <figure>
-          <img
-            src="ride2.jpg"
-            alt="Aman Bansal's bike at the Austria Vorarlberg border sign"
-            loading="lazy"
-          />
-          <figcaption>
-            Crossing into Austria — Vorarlberg border ride.
-          </figcaption>
-        </figure>
+    <header class="site-header">
+      <a class="mark" href="/" aria-label="Aman Bansal home"
+        >ab<span>.</span></a
+      >
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="route-intro">
+        <div>
+          <small class="eyebrow">On two wheels</small>
+          <h1>Cycling</h1>
+          <p>
+            My rides have taken me from the roads outside London to the shores
+            of Lake Lucerne.
+          </p>
+        </div>
+        <div class="route-photos">
+          <a href="atlas.html#ride1"
+            ><img src="ride1.jpg" alt="Group ride near London"
+          /></a>
+          <a href="atlas.html#ride2"
+            ><img
+              src="ride2.jpg"
+              alt="My bike at the Vorarlberg border crossing into Austria"
+          /></a>
+        </div>
       </div>
       <div class="stats">
         <div>
@@ -48,62 +56,66 @@
           >
         </div>
         <div><b>754 km</b><span>total distance</span></div>
-        <div><b>100.58 km</b><span>longest ride, Lucerne</span></div>
+        <div><b>100.58 km</b><span>longest ride</span></div>
       </div>
-      <aside>
-        <strong><small>Upcoming ride</small>Etape Loch Ness</strong>
+      <section
+        id="rides"
+        aria-labelledby="ride-title"
+        class="routes"
+        data-default="beaconsfield-marlow"
+      >
+        <h2 id="ride-title">Selected rides</h2>
+        <div class="explorer">
+          <div
+            class="route-list"
+            id="places"
+            role="group"
+            aria-label="Selected rides"
+          >
+            <a
+              data-route="windsor"
+              href="https://www.strava.com/activities/19555776198"
+              >Windsor</a
+            >
+            <a
+              data-route="cape-cod"
+              href="https://www.strava.com/activities/19000926751"
+              >Cape Cod</a
+            >
+            <a
+              data-route="rheindamm"
+              href="https://www.strava.com/activities/15570911140"
+              >Liechtenstein · Rheindamm</a
+            >
+            <a
+              data-route="lucerne"
+              href="https://www.strava.com/activities/15561991548"
+              >Lucerne</a
+            >
+            <a
+              data-route="zurichsee"
+              href="https://www.strava.com/activities/15548559549"
+              >Zürichsee</a
+            >
+            <a
+              data-route="beaconsfield-marlow"
+              href="https://www.strava.com/activities/13824714059"
+              >Beaconsfield / Marlow</a
+            >
+          </div>
+        </div>
+      </section>
+      <aside id="upcoming">
+        <div>
+          <small class="eyebrow">Next ride · 25 April 2027</small>
+          <h2>Etape Loch Ness</h2>
+        </div>
         <p>
-          On Sunday 25 April 2027, I’ll set out from Inverness for a 66-mile
-          (106 km) ride around Loch Ness on closed roads.
+          Starting in Inverness, I’ll ride 66 miles (106 km) around Loch Ness on
+          closed roads.
         </p>
       </aside>
-      <h2>Ride map</h2>
-      <div id="places" role="group" aria-label="Choose a ride"></div>
-      <!-- Isolate Strava's orange trace, then widen it with a white casing. -->
-      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-        <filter id="ride-highlight" color-interpolation-filters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -3"
-          />
-          <feMorphology operator="dilate" radius="1.4" result="line" />
-          <feMorphology operator="dilate" radius="1.5" result="outline" />
-          <feFlood flood-color="white" flood-opacity=".9" />
-          <feComposite in2="outline" operator="in" result="casing" />
-          <feFlood flood-color="#e2460a" />
-          <feComposite in2="line" operator="in" result="trace" />
-          <feMerge>
-            <feMergeNode in="SourceGraphic" />
-            <feMergeNode in="casing" />
-            <feMergeNode in="trace" />
-          </feMerge>
-        </filter>
-      </svg>
-      <a id="route" hidden>
-        <div class="ride-summary" aria-live="polite">
-          <div><strong></strong><time></time></div>
-          <div>Distance<b class="distance"></b></div>
-          <div>Elevation gain<b class="ascent"></b></div>
-          <div class="strava-link">View on Strava ↗</div>
-        </div>
-        <img width="1200" height="630" alt="" />
-        <span hidden>Open the route on Strava ↗</span>
-      </a>
-      <div id="map" aria-label="Cycling map">
-        <p>
-          Windsor, Cape Cod, Liechtenstein, Lucerne, Zürichsee and Beaconsfield
-          / Marlow. Next up is Inverness.
-        </p>
-      </div>
-      <p id="ride-info" aria-live="polite">
-        Select a ride to see its distance, elevation and Strava activity.
-      </p>
-      <div id="activity"></div>
     </main>
-    <footer>
-      <a href="/">← Home</a><a href="/national-parks.html">National parks →</a>
-    </footer>
-    <script defer src="strava.js?v=ride4"></script>
-    <script defer src="cycling.js?v=ride4"></script>
+    <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
   </body>
 </html>

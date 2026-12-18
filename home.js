@@ -12,7 +12,7 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    import("./globe.js?v=7").catch(
+    import("./globe.js?v=unified1").catch(
       () => (document.querySelector("canvas").hidden = true),
     );
   },
@@ -28,12 +28,13 @@ const deviation = Math.sqrt(
 );
 const samples = document.querySelector("#samples");
 const play = document.querySelector("#play");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const next = document.querySelector("#next");
 const steps = [
   "1 / 4   Sample four answers from the same model for the same question.",
   "2 / 4   Q3 has the largest increase (+40). Each correct answer earns 1, and each other answer earns 0.",
   "3 / 4   Subtract the group mean (0.5) and divide by the standard deviation (0.5). The result is each answer’s advantage.",
-  "4 / 4   Positive advantages push the model toward those responses. Negative ones push it away. The bars show the learning signal, not a measured change in probability.",
+  "4 / 4   Positive advantages push the model toward those responses. Negative ones push it away. Each bar shows the strength and direction of that signal.",
 ];
 const rows = answers.map((answer, i) => {
   const advantage = (rewards[i] - mean) / (deviation || 1);
@@ -53,7 +54,7 @@ function showStep(index, auto) {
   clearTimeout(timer);
   step = index;
   samples.hidden = false;
-  samples.dataset.step = step;
+
   document.querySelector("#explain").textContent = steps[step];
   rows.forEach((row, i) => {
     row.querySelector(".reward").hidden = step < 1;
@@ -68,8 +69,14 @@ function showStep(index, auto) {
       );
   });
   const finished = step === steps.length - 1;
-  next.hidden = finished;
-  play.textContent = finished ? "↻ Replay" : auto ? "Pause" : "Continue";
+  next.hidden = finished || reduced.matches;
+  play.textContent = finished
+    ? "↻ Replay"
+    : auto
+      ? "Pause"
+      : next.hidden
+        ? "Next step →"
+        : "Continue";
   timer =
     auto && !finished
       ? setTimeout(() => showStep(step + 1, true), step === 2 ? 5500 : 3600)
@@ -77,7 +84,9 @@ function showStep(index, auto) {
 }
 play.onclick = () => {
   const start = step < 0 || step === steps.length - 1;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  showStep(start ? 0 : reduced ? step + 1 : step, !timer && !reduced);
+  showStep(
+    start ? 0 : reduced.matches ? step + 1 : step,
+    !timer && !reduced.matches,
+  );
 };
 next.onclick = () => showStep(step + 1, false);

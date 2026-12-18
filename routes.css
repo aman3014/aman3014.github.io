@@ -1,0 +1,351 @@
+.route-intro,
+#upcoming {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(22px, 4vw, 60px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px) 0;
+}
+.route-intro h1 {
+  text-wrap: balance;
+}
+.route-intro p {
+  max-width: 42ch;
+}
+.route-photos {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+}
+.route-photos a {
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 1.18;
+}
+.route-photos a:nth-child(2) {
+  aspect-ratio: auto;
+  min-height: 0;
+  position: relative;
+}
+.route-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.route-photos a:nth-child(2) img {
+  position: absolute;
+  inset: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 12px;
+  border-block: 1px solid var(--line);
+  padding: 24px 0;
+}
+.stats b {
+  display: block;
+  font:
+    normal clamp(32px, 4.2vw, 50px) / 1.12 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: var(--green);
+}
+.stats span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.routes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: clamp(36px, 5vw, 64px);
+  scroll-margin-top: 24px;
+  gap: 20px;
+}
+.route-actions,
+.route-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.routes button,
+.route-picker select {
+  font:
+    500 14px/1.2 system-ui,
+    sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: transparent;
+  color: var(--green);
+  padding: 12px 18px;
+  min-height: 44px;
+}
+.routes button:hover,
+.route-list a:hover {
+  background: var(--tint);
+}
+.routes #interactive,
+.routes #overview[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.routes #interactive:hover,
+.routes #overview[aria-pressed="true"]:hover {
+  background: var(--ink);
+}
+.explorer {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 0.61fr);
+  gap: clamp(16px, 2.8vw, 36px);
+  align-items: start;
+}
+.route-list {
+  grid-column: 2;
+}
+.route-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.route-list span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+.route-list strong {
+  display: block;
+  font:
+    normal 20px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.route-list small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.route-list a[aria-current] {
+  background: var(--green);
+  color: #fff;
+  border-radius: 10px;
+}
+.route-list [aria-current] :is(span, small) {
+  color: #deeee4;
+}
+.route-picker {
+  display: none;
+}
+.route-panel {
+  position: sticky;
+  top: 20px;
+  grid-column: 1;
+  grid-row: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tint);
+}
+#recording img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: url(#route-highlight);
+}
+#recording iframe {
+  display: block;
+  width: 100%;
+  max-width: 554px;
+  height: clamp(440px, calc(70vw + 220px), 635px);
+  border: 0;
+  margin: auto;
+}
+#recording a {
+  display: block;
+  text-align: center;
+}
+.route-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+}
+.route-caption strong {
+  display: block;
+  font:
+    normal 23px/1.15 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.route-caption span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.route-links {
+  display: flex;
+  gap: 16px;
+  font-weight: 550;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#recording-note {
+  padding: 0 20px 18px;
+  margin: 0;
+  font-size: 14px;
+}
+#map {
+  height: clamp(330px, 36vw, 450px);
+  z-index: 0;
+}
+.route-pin {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  border: 2px solid white;
+  font: bold 12px system-ui;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #18251e55;
+}
+.route-pin.upcoming {
+  background: var(--accent);
+}
+#upcoming {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+}
+@media (max-width: 850px) {
+  .route-intro,
+  #upcoming {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .route-photos a {
+    aspect-ratio: 1.52;
+  }
+  .route-intro p {
+    max-width: 60ch;
+  }
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .route-list {
+    grid-column: 1;
+  }
+  .route-list.enhanced {
+    display: none;
+  }
+  .route-panel {
+    grid-row: auto;
+    position: static;
+  }
+  .route-picker {
+    display: flex;
+  }
+  .route-picker select {
+    min-width: 0;
+    flex: 1;
+    font-size: 16px;
+    padding: 10px;
+  }
+  .route-picker button {
+    width: 44px;
+    padding: 0;
+    font-size: 20px;
+  }
+  .route-caption {
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+  .route-caption strong {
+    font-size: 20px;
+  }
+  .route-caption span {
+    font-size: 13px;
+  }
+  #recording-note {
+    padding: 0 15px 15px;
+  }
+}
+@media (max-width: 680px) {
+  .routes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .stats {
+    gap: 8px;
+    padding: 18px 0;
+  }
+  .stats b {
+    font-size: clamp(20px, 5.7vw, 32px);
+    white-space: nowrap;
+  }
+  .stats span {
+    font-size: 12px;
+  }
+  .routes .route-actions button {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .route-actions {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-photos img {
+    transition: transform 0.4s;
+  }
+  .route-photos a:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.route-panel:has(iframe) .route-caption > div {
+  display: none;
+}
+.route-panel:has(iframe) .route-caption {
+  justify-content: center;
+  padding: 6px 0;
+}
+.route-options button {
+  display: block;
+  width: 100%;
+  padding: 8px 4px;
+  line-height: 1.3;
+  border: 0;
+  border-radius: 5px;
+  text-align: left;
+}
+.route-pin.cluster {
+  outline: 2px solid var(--green);
+  background: var(--ink);
+  font-size: 13px;
+}
+.routes .leaflet-popup-close-button {
+  z-index: 1;
+}
+
+.route-panel:has(iframe) {
+  background: transparent;
+}
+@media (max-width: 680px) {
+  #hikes {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #hikes h2 {
+    font-size: clamp(23px, 6.4vw, 31px);
+  }
+}
