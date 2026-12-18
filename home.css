@@ -75,19 +75,38 @@ article h4 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
   margin-top: 34px;
 }
-.split > img,
+.team-photo {
+  display: block;
+  margin-top: 22px;
+  font-size: 13px;
+}
+.team-photo img {
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+#talks .split {
+  align-items: start;
+}
 #talks iframe {
+  display: block;
+  width: 100%;
+  margin: 18px 0 10px;
+  border: 0;
   border-radius: 14px;
 }
-#talks iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+#meta-talk iframe {
+  max-width: 504px;
+}
+#floor-segmentation iframe {
+  aspect-ratio: 16/9;
   min-height: 200px;
-  border: 0;
   background: var(--ink);
 }
-.split h3:not(:first-child) {
-  margin-top: 28px;
+#floor-segmentation {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 30px;
+  margin-bottom: 30px;
 }
 #journey {
   padding-bottom: 0;
@@ -263,6 +282,11 @@ output {
   .links {
     font-size: 14px;
     gap: 14px;
+  }
+}
+@media (max-width: 360px) {
+  #meta-talk iframe {
+    height: 660px;
   }
 }
 @media (max-width: 480px) {
