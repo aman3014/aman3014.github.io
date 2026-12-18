@@ -1,5 +1,5 @@
-import { photos as frames } from "./atlas-photos.js?v=albums1";
-import { countries } from "./atlas-data.js?v=albums1";
+import { photos as frames } from "./atlas-photos.js?v=trips2";
+import { countries } from "./atlas-data.js?v=trips2";
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
 const pins = countries.flatMap(({ code, places }) =>
@@ -43,8 +43,8 @@ modal.onkeydown = (e) => {
 };
 const modes = [...document.querySelectorAll("#modes button")];
 const activities = $("#activities");
-function setMode(kind) {
-  globe?.setMode(kind === "Photos" ? "" : kind);
+function setMode(kind, filter = "") {
+  globe?.setMode(filter || (kind === "Photos" ? "" : kind));
   for (const b of modes)
     b.setAttribute("aria-pressed", b.dataset.kind === kind);
   activities.replaceChildren();
@@ -59,10 +59,33 @@ function setMode(kind) {
     }
     return;
   }
+  if (kind === "More") {
+    const picker = document.createElement("select");
+    picker.setAttribute("aria-label", "Activity type");
+    picker.add(new Option("All other activities", ""));
+    const labels = {
+      Conference: "Conferences",
+      Surf: "Surfing",
+      Boat: "Boat trips",
+      Golf: "Golf",
+      Sledding: "Husky sledding",
+      Sandboarding: "Sandboarding",
+      Skydiving: "Skydiving",
+      Walk: "Walks",
+      Visit: "Sightseeing",
+    };
+    for (const [key, label] of Object.entries(labels))
+      picker.add(new Option(label, key));
+    picker.value = filter;
+    picker.onchange = () => setMode("More", picker.value);
+    activities.append(picker);
+  }
   for (const country of sorted) {
     const stops = country.places.filter((p) =>
       kind === "More"
-        ? p.kind && !["Ride", "Hike"].includes(p.kind)
+        ? filter
+          ? p.kind === filter
+          : p.kind && !["Ride", "Hike"].includes(p.kind)
         : p.kind === kind,
     );
     if (!stops.length) continue;
@@ -248,7 +271,7 @@ show(
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=albums1");
+  const { createGlobe } = await import("./atlas-globe.js?v=trips2");
   globe = await createGlobe(
     $("canvas"),
     countries,
@@ -263,7 +286,8 @@ try {
   );
   globe.focus(active.code, region);
   const mode = $("#modes [aria-pressed=true]").dataset.kind;
-  if (mode && mode !== "Photos") globe.setMode(mode);
+  if (mode && mode !== "Photos")
+    globe.setMode($("#activities select")?.value || mode);
 } catch (error) {
   console.error(error);
   $(".planet").textContent = "Explore destinations using the country list.";

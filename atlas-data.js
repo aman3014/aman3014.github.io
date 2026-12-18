@@ -296,6 +296,44 @@ for (const [code, name, lat, lng] of [
 // Personal stops without a recorded route. Use landmark or regional coordinates.
 const outings = [
   [
+    "US",
+    "waikiki",
+    "Surf",
+    "Surfing in Waikīkī",
+    21.276,
+    -157.83,
+    "A break from ICML on the south shore of Oʻahu in July 2023.",
+  ],
+  [
+    "US",
+    "diamond-head",
+    "Hike",
+    "Diamond Head",
+    21.26,
+    -157.81,
+    "Up the stairs to the crater rim, with Honolulu on one side and the Pacific on the other.",
+  ],
+  [
+    "US",
+    "icml-hawaii",
+    "Conference",
+    "ICML 2023 · Honolulu",
+    21.29,
+    -157.84,
+    "I was in Honolulu for the International Conference on Machine Learning at the Hawaiʻi Convention Center.",
+    "https://icml.cc/Conferences/2023",
+  ],
+  [
+    "AT",
+    "icml-vienna",
+    "Conference",
+    "ICML 2024 · Vienna",
+    48.217,
+    16.41,
+    "A year after Honolulu, I went to Vienna for ICML at Messe Wien.",
+    "https://icml.cc/Conferences/2024",
+  ],
+  [
     "EG",
     "sand",
     "Sandboarding",
@@ -431,8 +469,8 @@ const outings = [
     "Looking across Granada at the Alhambra, a day before Málaga.",
   ],
 ];
-for (const [code, id, kind, name, lat, lng, description] of outings) {
+for (const [code, id, kind, name, lat, lng, description, href] of outings) {
   countries
     .find((country) => country.code === code)
-    .places.push({ id, kind, name, lat, lng, description });
+    .places.push({ id, kind, name, lat, lng, description, href });
 }

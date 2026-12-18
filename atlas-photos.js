@@ -2,6 +2,7 @@
 export const photos = [
   ["NO", "aurora", "Northern lights, Norway", "March 2025"],
   ["PT", "freefall", "Freefall over the Algarve", "Mar 2024", "algarve"],
+  ["US", "waikiki-beach", "Surfing at Waikīkī Beach", "Jul 2023", "waikiki"],
   ["GB", "storr", "Old Man of Storr, Isle of Skye", "Sep 2022", "skye"],
   [
     "US",
@@ -27,9 +28,17 @@ export const photos = [
   ["EG", "eg", "Pyramids of Giza", "December 2025"],
   ["GB", "london", "Tower of London", "March 2025"],
   ["US", "zion", "Zion Canyon, Utah", "September 2025", "37.3,-113"],
-  ["US", "hawaii", "Oʻahu, Hawaii", "July 2023", "21.3,-157.8"],
+  ["US", "hawaii", "Diamond Head, Oʻahu", "July 2023", "diamond-head"],
   ["CH", "ch", "Lake Lucerne region", "August 2025", "lucerne"],
   ["LI", "li", "Cycling in Liechtenstein", "August 2025", "rheindamm"],
+  [
+    "US",
+    "honolulu",
+    "ICML at the Hawaiʻi Convention Center",
+    "Jul 2023",
+    "icml-hawaii",
+  ],
+  ["AT", "messe-wien", "At Messe Wien for ICML", "Jul 2024", "icml-vienna"],
   ["AT", "ride2", "Crossing into Vorarlberg", "Austria", "vorarlberg"],
   ["GB", "ride1", "Group ride near London", "United Kingdom"],
   ["US", "half-dome", "Half Dome", "Yosemite National Park", "mist-panorama"],

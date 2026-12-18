@@ -203,48 +203,15 @@ input::placeholder {
   color: #061619;
   background: #9be1ce;
 }
-@media (max-width: 850px) {
-  main {
-    display: block;
-    padding: 18px 0;
-  }
-  .stage {
-    position: relative;
-    top: 0;
-    height: calc(90vw + 176px);
-    max-height: 790px;
-  }
-  .planet {
-    inset: 130px 0 40px;
-  }
-  .panel {
-    padding: 22px 0;
-    border: none;
-    border-top: 1px solid #284042;
-    margin-top: 12px;
-  }
-  header,
-  nav {
-    font-size: 13px;
-    gap: 12px;
-  }
-  h1 {
-    font-size: 48px;
-  }
-  .legend {
-    font-size: 10px;
-    gap: 10px;
-  }
-  #reset {
-    font-size: 12px;
-  }
-  .intro p {
-    font-size: 14px;
-  }
-}
+
 #strip {
   display: grid;
-
+  grid-auto-flow: column;
+  grid-auto-columns: max(56px, calc((100% - 48px) / 9));
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #48756f transparent;
+  padding: 4px;
   gap: 6px;
   position: absolute;
   bottom: 0;
@@ -314,7 +281,8 @@ dialog {
 }
 dialog img {
   display: block;
-  max-height: 78svh;
+  margin: auto;
+  max-height: 70svh;
   max-width: 88vw;
 }
 dialog::backdrop {
@@ -328,29 +296,6 @@ dialog button {
   font-size: 24px;
   width: 42px;
   border-radius: 50%;
-}
-@media (max-width: 850px) {
-  .stage {
-    height: calc(90vw + 235px);
-    max-height: 820px;
-  }
-  .planet {
-    inset: 137px 0 110px;
-  }
-  .legend,
-  #reset {
-    bottom: 72px;
-  }
-  #strip {
-    gap: 4px;
-  }
-  #strip button {
-    height: 54px;
-  }
-  .panel {
-    max-width: 580px;
-    margin: 16px auto;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .cover img {
@@ -368,14 +313,6 @@ dialog button {
       transform: translateY(7px);
     }
   }
-}
-#strip {
-  grid-auto-flow: column;
-  grid-auto-columns: max(56px, calc((100% - 48px) / 9));
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #48756f transparent;
-  padding: 4px;
 }
 #modes,
 .paging {
@@ -433,13 +370,6 @@ dialog button {
 }
 .paging button {
   position: static;
-}
-dialog img {
-  margin: auto;
-  max-height: 70svh;
-}
-#story .cover img[src$=".jpg"] {
-  aspect-ratio: auto;
 }
 .feature {
   padding: 0 16px 8px;
@@ -531,10 +461,55 @@ dialog img {
 #all-photos {
   color: #a1e6d2;
 }
+#activities select {
+  color-scheme: dark;
+  width: 100%;
+  background: #10292c;
+  border: 1px solid #375153;
+  border-radius: 8px;
+  color: #edf6ed;
+  padding: 10px;
+  font: inherit;
+  margin-bottom: 14px;
+}
 @media (max-width: 850px) {
+  main {
+    display: block;
+    padding: 18px 0;
+  }
   .stage {
+    position: relative;
+    top: 0;
     height: calc(90vw + 272px);
     max-height: 850px;
+  }
+  .planet {
+    inset: 134px 0 139px;
+  }
+  .panel {
+    padding: 22px 0;
+    border: none;
+    border-top: 1px solid #284042;
+    max-width: 580px;
+    margin: 16px auto;
+  }
+  header,
+  nav {
+    font-size: 13px;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 48px;
+  }
+  .legend {
+    font-size: 10px;
+    gap: 10px;
+  }
+  #reset {
+    font-size: 12px;
+  }
+  .intro p {
+    font-size: 14px;
   }
   .legend,
   #reset {
@@ -544,14 +519,14 @@ dialog img {
     bottom: 75px;
     font-size: 13px;
   }
-  .planet {
-    inset: 134px 0 139px;
-  }
   #modes button {
     font-size: 13px;
     padding: 9px 2px;
   }
-  .panel {
-    scroll-margin-top: 100px;
+  #strip {
+    gap: 4px;
+  }
+  #strip button {
+    height: 54px;
   }
 }
