@@ -26,8 +26,8 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
-    <script type="module" src="/site.js?v=unified1"></script>
-    <link rel="stylesheet" href="home.css?v=spotify1" />
+    <script type="module" src="/site.js?v=work2"></script>
+    <link rel="stylesheet" href="home.css?v=work2" />
   </head>
   <body>
     <header class="site-header">
@@ -55,7 +55,7 @@
       </section>
       <section id="work">
         <h2 class="eyebrow" id="experience">01 / Selected work</h2>
-        <article>
+        <article id="mai">
           <div>
             <h3>Microsoft AI</h3>
             2026 — Present
@@ -73,17 +73,30 @@
             >
           </div>
           <div>
-            <h4>How models learn from feedback</h4>
+            <h4>Large-scale reinforcement learning</h4>
             <p>
-              I lead synthetic data generation for tasks like reading charts,
-              counting objects in images and solving STEM problems. We generate
-              questions with known answers so we can check a model’s response
-              automatically and use the result as a training reward.
+              I lead synthetic data generation for reinforcement learning. We
+              give language models tasks ranging from solving STEM problems to
+              recreating webpages, score their answers automatically and use
+              those scores as training rewards.
             </p>
-            <p>
-              Some tasks involve writing code to recreate a webpage from a
-              screenshot. Others come down to a single number. Try this one.
-            </p>
+            <div class="tasks">
+              <div>
+                <h5>Vision</h5>
+                <p>
+                  I train models to reason about images. A task might ask them
+                  to count objects in a photo or find the biggest jump in sales
+                  on a chart.
+                </p>
+              </div>
+              <div>
+                <h5>Coding</h5>
+                <p>
+                  I teach models to recreate a webpage from a screenshot by
+                  writing code that matches its layout, typography and spacing.
+                </p>
+              </div>
+            </div>
             <div class="quiz">
               <strong>Which quarter had the largest increase in sales?</strong>
               <div class="bars">
@@ -112,43 +125,30 @@
             </div>
           </div>
         </article>
-        <article>
+        <article class="with-talk" id="meta">
           <div>
             <h3>Meta</h3>
             2022 — 2025
           </div>
-          <div>
+          <div class="projects">
             <h4>Multimodal reasoning in Llama</h4>
             <p>
               At Meta Superintelligence Labs, I worked on post-training Llama to
               reason across images and text. Earlier, I worked with FAIR on
-              fine-tuning Code Llama, improving its HumanEval score by 13
-              points. I also distilled language models to process over 200
-              million web crawls a day.
+              fine-tuning Code Llama, improving its HumanEval score by 13 points.
             </p>
-          </div>
-        </article>
-        <article>
-          <div>
-            <h3>biped.ai</h3>
-            2021 — 2022
-          </div>
-          <div>
-            <h4>Finding the edge of the pavement</h4>
+            <h4>Web crawling and page understanding</h4>
             <p>
-              At <a href="https://biped.ai">biped</a>, I worked on a wearable
-              that uses cameras and audio to help blind and visually impaired
-              people navigate. My part was figuring out where the ground ended
-              and obstacles began, in real time, on the device.
+              I started at Meta building machine learning models to make sense
+              of messy webpages as we crawled them.
+            </p>
+            <p>
+              Later, I distilled frontier LLMs into smaller, custom transformers
+              that could process hundreds of millions of crawls a day.
             </p>
           </div>
-        </article>
-      </section>
-      <section id="talks">
-        <h2 class="eyebrow">02 / Talks</h2>
-        <div class="split">
-          <div id="meta-talk">
-            <h3>Machine Learning @ Meta</h3>
+          <div class="talk" id="meta-talk">
+            <h4>Machine Learning @ Meta</h4>
             <p>EPFL and ETH Zürich · November 2023</p>
             <iframe
               src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7133413957381304320?collapsed=1"
@@ -163,35 +163,39 @@
               >View on LinkedIn ↗</a
             >
           </div>
+        </article>
+        <article class="with-talk" id="biped">
           <div>
-            <div id="floor-segmentation">
-              <h3>Floor segmentation at biped.ai</h3>
-              <p>
-                Real-time detection of walkable ground without deep learning.
-              </p>
-              <iframe
-                loading="lazy"
-                src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
-                title="Real-time floor segmentation without deep learning — Aman Bansal"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-              <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
-                >Watch on YouTube ↗</a
-              >
-            </div>
-            <h3>How to train a large language model from scratch</h3>
-            <p>
-              Harold Benoit and I discussed the data, compute and infrastructure
-              behind large-scale training.
-            </p>
-            <a href="https://clic.epfl.ch/icbd">EPFL IC Boost Day ↗</a>
+            <h3>biped.ai</h3>
+            2021 — 2022
           </div>
-        </div>
+          <div>
+            <h4>Finding the edge of the pavement</h4>
+            <p>
+              At <a href="https://biped.ai">biped</a>, I worked on a wearable
+              that uses cameras and audio to help blind and visually impaired
+              people navigate. My part was figuring out where the ground ended
+              and obstacles began, in real time, on the device.
+            </p>
+          </div>
+          <div class="talk" id="floor-segmentation">
+            <h4>Real-time floor segmentation without deep learning</h4>
+            <iframe
+              loading="lazy"
+              src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
+              title="Real-time floor segmentation without deep learning — Aman Bansal"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <a href="https://www.youtube.com/watch?v=yDretAy_QJ0"
+              >Watch on YouTube ↗</a
+            >
+          </div>
+        </article>
       </section>
       <section id="journey">
-        <h2 class="eyebrow" id="timeline">03 / About me</h2>
+        <h2 class="eyebrow" id="timeline">02 / About me</h2>
         <div class="split">
           <canvas
             hidden

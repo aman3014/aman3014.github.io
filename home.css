@@ -11,7 +11,7 @@ article {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  gap: 7%;
+  column-gap: 7%;
 }
 #about {
   padding-block: clamp(48px, 6vw, 90px);
@@ -85,13 +85,40 @@ article h4 {
   border-radius: 14px;
   margin-bottom: 8px;
 }
-#talks .split {
-  align-items: start;
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px 32px;
+  margin-top: 24px;
 }
-#talks iframe {
+.tasks > div,
+.projects h4:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.tasks h5,
+.talk h4 {
+  margin: 0;
+  font: normal 24px/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.tasks p {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+.projects h4:not(:first-child) {
+  margin-top: 28px;
+}
+.talk {
+  font-size: 14px;
+}
+.talk p {
+  margin: 6px 0 0;
+}
+.talk iframe {
   display: block;
   width: 100%;
-  margin: 18px 0 10px;
+  margin: 16px 0 8px;
   border: 0;
   border-radius: 14px;
 }
@@ -103,10 +130,16 @@ article h4 {
   min-height: 200px;
   background: var(--ink);
 }
-#floor-segmentation {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 30px;
-  margin-bottom: 30px;
+@media (min-width: 741px) {
+  .with-talk {
+    grid-template-columns: minmax(0, 1fr) 42%;
+    grid-template-rows: auto 1fr;
+    row-gap: 32px;
+  }
+  .talk {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
 }
 #journey {
   padding-bottom: 0;
@@ -295,7 +328,7 @@ output {
     gap: 14px;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 360px), (min-width: 741px) and (max-width: 860px) {
   #meta-talk iframe {
     height: 660px;
   }
