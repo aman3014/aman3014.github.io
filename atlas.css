@@ -58,12 +58,14 @@ main {
 .stage {
   position: sticky;
   top: 12px;
-  height: clamp(650px, calc(100svh - 130px), 1020px);
+  height: clamp(730px, calc(100svh - 130px), 1050px);
   background: radial-gradient(ellipse at 50% 54%, #13434a77, transparent 70%);
 }
 .planet {
   position: absolute;
-  inset: 12% 0 6%;
+  inset: 155px 0 165px;
+  overflow: hidden;
+  border-radius: 16px;
 }
 canvas {
   display: block;
@@ -108,7 +110,7 @@ p {
 .legend,
 #reset {
   position: absolute;
-  bottom: 8px;
+  bottom: 139px;
 }
 .legend {
   left: 0;
@@ -133,6 +135,7 @@ p {
 }
 .panel {
   min-width: 0;
+  scroll-margin-top: 100px;
   border-left: 1px solid #284042;
   padding-left: 2.6vw;
 }
@@ -239,19 +242,9 @@ input::placeholder {
     font-size: 14px;
   }
 }
-.stage {
-  height: clamp(680px, calc(100svh - 130px), 1050px);
-}
-.planet {
-  inset: 16% 0 17%;
-}
-.legend,
-#reset {
-  bottom: 92px;
-}
 #strip {
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
+
   gap: 6px;
   position: absolute;
   bottom: 0;
@@ -288,12 +281,12 @@ input::placeholder {
 #story .cover img {
   display: block;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: auto;
+  max-height: 62svh;
+  object-fit: contain;
+  background: #0b2024;
   margin: 0;
   border-radius: 0;
-}
-#story .cover img[src$="hawaii.webp"] {
-  aspect-ratio: 4/3;
 }
 .cover span {
   display: block;
@@ -377,7 +370,6 @@ dialog button {
   }
 }
 #strip {
-  grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: max(56px, calc((100% - 48px) / 9));
   overflow-x: auto;
@@ -456,4 +448,110 @@ dialog img {
   background: #10292c;
   display: flow-root;
   border-radius: 0 10px 10px 0;
+}
+#story .preview img,
+#activities .preview img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  margin: 0;
+}
+.stop,
+#activities section div {
+  display: flow-root;
+}
+#story .preview,
+#activities .preview {
+  float: right;
+  padding: 0;
+  margin: 4px 0 8px 12px;
+  width: 26%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#story .locate,
+#activities .locate {
+  font-size: 13px;
+  color: #9be1ce;
+  padding: 5px 0;
+}
+#story .locate:hover,
+#activities .locate:hover {
+  text-decoration: underline;
+}
+.album {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 6px;
+  margin: 12px 0 24px;
+}
+.album button,
+#activities .album button {
+  padding: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.album button:hover,
+.preview:hover,
+.album [aria-pressed="true"] {
+  outline: 2px solid #ffce83;
+  outline-offset: 1px;
+}
+.album img,
+#story .album img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+.film {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100px;
+  gap: 8px;
+  font-size: 14px;
+}
+.film button {
+  padding: 0;
+  white-space: nowrap;
+}
+#memory {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffce83;
+}
+#all-photos {
+  color: #a1e6d2;
+}
+@media (max-width: 850px) {
+  .stage {
+    height: calc(90vw + 272px);
+    max-height: 850px;
+  }
+  .legend,
+  #reset {
+    bottom: 104px;
+  }
+  .film {
+    bottom: 75px;
+    font-size: 13px;
+  }
+  .planet {
+    inset: 134px 0 139px;
+  }
+  #modes button {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .panel {
+    scroll-margin-top: 100px;
+  }
 }

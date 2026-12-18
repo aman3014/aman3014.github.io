@@ -8,8 +8,8 @@
       name="description"
       content="Explore the places I've lived, cycled and hiked, from Ahmedabad to the Swiss Alps and beyond."
     />
-    <link rel="stylesheet" href="atlas.css?v=33cfc6a" />
-    <script type="module" src="atlas.js?v=33cfc6a"></script>
+    <link rel="stylesheet" href="atlas.css?v=albums1" />
+    <script type="module" src="atlas.js?v=albums1"></script>
   </head>
   <body>
     <header>
@@ -33,6 +33,10 @@
         </div>
         <div class="legend"><span>Visited</span><span>Lived in</span></div>
         <button id="reset">↺ Center globe</button>
+        <div class="film">
+          <button id="memory" aria-label="View selected place"></button
+          ><button id="all-photos"></button>
+        </div>
         <div id="strip" role="group" aria-label="Travel photographs"></div>
       </section>
       <section class="panel">
@@ -40,7 +44,8 @@
           <button data-kind="">Places</button
           ><button data-kind="Ride">Rides</button
           ><button data-kind="Hike">Hikes</button
-          ><button data-kind="More">More</button>
+          ><button data-kind="More">More</button
+          ><button data-kind="Photos">Photos</button>
         </div>
         <div id="activities"></div>
         <div id="story" aria-live="polite"></div>

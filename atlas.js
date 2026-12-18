@@ -1,36 +1,12 @@
-import { countries } from "./atlas-data.js?v=33cfc6a";
+import { photos as frames } from "./atlas-photos.js?v=albums1";
+import { countries } from "./atlas-data.js?v=albums1";
 const $ = (selector) => document.querySelector(selector);
-const frames = [
-  ["NO", "aurora", "Northern lights, Norway", "March 2025"],
-  ["PT", "lisbon", "Above the rooftops of Lisbon", "December 2022"],
-  ["IT", "amalfi", "Amalfi Coast", "August 2024"],
-  ["EG", "eg", "Pyramids of Giza", "December 2025"],
-  ["GB", "london", "Tower of London", "March 2025"],
-  ["US", "zion", "Zion Canyon, Utah", "September 2025"],
-  ["US", "hawaii", "Oʻahu, Hawaii", "July 2023"],
-  ["CH", "ch", "Lake Lucerne region", "August 2025"],
-  ["LI", "li", "Cycling in Liechtenstein", "August 2025"],
-  ["AT", "ride2", "Crossing into Vorarlberg", "Austria"],
-  ["GB", "ride1", "Group ride near London", "United Kingdom"],
-  ["US", "half-dome", "Half Dome", "Yosemite National Park"],
-  ["GB", "gb", "St Paul’s at night", "London"],
-  ["NO", "no", "Aurora through the trees", "Norway"],
-].map(([code, id, caption, date]) => ({
-  code,
-  id,
-  caption,
-  date,
-  src: id.startsWith("ride") ? id + ".jpg" : "atlas/" + id + ".webp",
-}));
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
 const pins = countries.flatMap(({ code, places }) =>
   places.filter((p) => p.kind).map((p) => ({ ...p, code })),
 );
-const regions = {
-  hawaii: { lat: 21.5, lng: -158 },
-  zion: { lat: 37.3, lng: -113 },
-  ch: { lat: 47, lng: 8.4 },
-};
+const byId = new Map(pins.map((p) => [p.id, p]));
+const photoFor = (pin) => frames.find((f) => f.activity === pin.id);
 let globe, active, region;
 const buttons = new Map();
 const strip = $("#strip");
@@ -56,7 +32,7 @@ modal.onclick = (e) => {
 };
 function stepPhoto(delta) {
   const frame = frames[(currentPhoto + delta + frames.length) % frames.length];
-  show(frame.code, frame);
+  show(frame.code, frame, byId.get(frame.activity));
   openPhoto(frame);
 }
 modal.querySelector(".paging button:first-child").onclick = () => stepPhoto(-1);
@@ -68,11 +44,21 @@ modal.onkeydown = (e) => {
 const modes = [...document.querySelectorAll("#modes button")];
 const activities = $("#activities");
 function setMode(kind) {
-  globe?.setMode(kind === "More" ? "" : kind);
+  globe?.setMode(kind === "Photos" ? "" : kind);
   for (const b of modes)
     b.setAttribute("aria-pressed", b.dataset.kind === kind);
   activities.replaceChildren();
   if (!kind) return;
+  if (kind === "Photos") {
+    for (const country of sorted) {
+      const photos = frames.filter((f) => f.code === country.code);
+      if (!photos.length) continue;
+      const title = document.createElement("h3");
+      title.textContent = country.name;
+      activities.append(title, photoGrid(photos));
+    }
+    return;
+  }
   for (const country of sorted) {
     const stops = country.places.filter((p) =>
       kind === "More"
@@ -98,17 +84,29 @@ function placeCard(place, locate = false) {
   block.innerHTML = `<h3>${heading}</h3><p>${place.description}</p>`;
   if (locate) {
     const go = document.createElement("button");
+    const photo = photoFor(place);
+    if (photo) {
+      const preview = document.createElement("button");
+      preview.className = "preview";
+      preview.innerHTML = `<img loading="lazy" src="${photo.thumb}" alt="${photo.caption}">`;
+      preview.onclick = () => selectPin(byId.get(place.id));
+      block.prepend(preview);
+    }
     go.textContent = "Show on globe →";
-    go.onclick = () => selectPin(pins.find((p) => p.id === place.id));
+    go.className = "locate";
+    go.onclick = () => selectPin(byId.get(place.id));
     block.append(go);
   }
   return block;
 }
 function selectPin(pin) {
-  show(pin.code, undefined, pin);
-  $(".stage").scrollIntoView({ block: "start" });
+  show(pin.code, photoFor(pin), pin);
+  revealStory();
 }
-function show(code, frame = frames.find((f) => f.code === code), pin) {
+function show(code, frame, pin) {
+  const countryView = !frame && !pin;
+  const album = frames.filter((f) => f.code === code);
+  if (!frame) frame = pin ? photoFor(pin) : album[0];
   const country = sorted.find((c) => c.code === code);
   if (!country) return;
   active = country;
@@ -127,13 +125,9 @@ function show(code, frame = frames.find((f) => f.code === code), pin) {
     const jump = document.createElement("button");
     jump.className = "jump";
     jump.textContent =
-      [...new Set(stops.map((p) => p.kind))]
-        .map((k) => {
-          const n = stops.filter((p) => p.kind === k).length;
-          if (["Skydiving", "Sledding"].includes(k)) return k;
-          return n + " " + k.toLowerCase() + (n === 1 ? "" : "s");
-        })
-        .join(" · ") + " ↓";
+      stops.length === 1
+        ? stops[0].name + " ↓"
+        : `Explore ${stops.length} activities ↓`;
     jump.onclick = () =>
       story.querySelector(".stop").scrollIntoView({ block: "start" });
     story.append(jump);
@@ -146,9 +140,13 @@ function show(code, frame = frames.find((f) => f.code === code), pin) {
     cover.onclick = () => openPhoto(frame);
     story.append(cover);
   }
+  if (album.length > 1 || (!frame && album.length)) {
+    const gallery = photoGrid(album, frame);
+    story.append(gallery);
+  }
   for (const place of places) {
     if (pin && pin.id === place.id) continue;
-    const block = placeCard(place);
+    const block = placeCard(place, Boolean(place.kind));
     if (place.kind) {
       block.className = "stop";
       const tag = document.createElement("small");
@@ -168,24 +166,60 @@ function show(code, frame = frames.find((f) => f.code === code), pin) {
     String(sorted.indexOf(country) + 1).padStart(2, "0") +
     " / " +
     sorted.length;
-  history.replaceState(null, "", "#" + (pin?.id ?? frame?.id ?? code));
-  region = pin ?? regions[frame?.id];
+  const key = countryView
+    ? code
+    : pin && (!frame || frame === photoFor(pin))
+      ? pin.id
+      : frame?.id ?? code;
+  history.replaceState(null, "", "#" + key);
+  const target = pin ?? frame?.location ?? byId.get(frame?.activity);
+  region =
+    countryView && target ? { lat: target.lat, lng: target.lng } : target;
+  $("#memory").textContent = pin?.name ?? frame?.caption ?? country.name;
   globe?.focus(code, region);
 }
-for (const frame of frames) {
+function photoGrid(photos, selected) {
+  const gallery = document.createElement("div");
+  gallery.className = "album";
+  for (const item of photos) {
+    const thumb = thumbnail(item);
+    thumb.setAttribute("aria-pressed", item === selected);
+    gallery.append(thumb);
+  }
+  return gallery;
+}
+$("#memory").onclick = () => {
+  setMode("");
+  revealStory();
+};
+$("#all-photos").textContent = frames.length + " photos ↗";
+$("#all-photos").onclick = () => {
+  setMode("Photos");
+  $(".panel").scrollIntoView({ block: "start" });
+};
+function thumbnail(frame) {
   const btn = document.createElement("button");
   btn.dataset.id = frame.id;
-  btn.innerHTML = `<img alt="${frame.caption}" src="${frame.src}">`;
+  btn.innerHTML = `<img loading="lazy" alt="${frame.caption}" src="${frame.thumb}">`;
   btn.title = frame.caption;
-  btn.onclick = () => show(frame.code, frame);
-  strip.append(btn);
+  btn.onclick = () => {
+    show(frame.code, frame, byId.get(frame.activity));
+    revealStory();
+  };
+  return btn;
+}
+function revealStory() {
+  $(".panel").scrollIntoView({ block: "start" });
+}
+for (const frame of frames) {
+  strip.append(thumbnail(frame));
 }
 for (const country of sorted) {
   const button = document.createElement("button");
   button.textContent = country.name;
   button.onclick = () => {
     show(country.code);
-    $(".stage").scrollIntoView({ block: "start" });
+    revealStory();
   };
   buttons.set(country.code, button);
   $("#countries").append(button);
@@ -207,21 +241,29 @@ $("#next").onclick = () => move(1);
 $("#reset").onclick = () => globe?.reset();
 const hash = location.hash.slice(1);
 const initial = frames.find((f) => f.id === hash);
-const initialPin = pins.find((p) => p.id === hash);
+const initialPin = byId.get(hash) ?? byId.get(initial?.activity);
 show(
   initialPin?.code ?? initial?.code ?? (buttons.has(hash) ? hash : "NO"),
   initial,
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=33cfc6a");
+  const { createGlobe } = await import("./atlas-globe.js?v=albums1");
   globe = await createGlobe(
     $("canvas"),
     countries,
-    (code, pin) => (pin ? selectPin(pin) : show(code)),
+    (code, pin) => {
+      if (pin) selectPin(pin);
+      else {
+        show(code);
+        revealStory();
+      }
+    },
     pins,
   );
   globe.focus(active.code, region);
+  const mode = $("#modes [aria-pressed=true]").dataset.kind;
+  if (mode && mode !== "Photos") globe.setMode(mode);
 } catch (error) {
   console.error(error);
   $(".planet").textContent = "Explore destinations using the country list.";

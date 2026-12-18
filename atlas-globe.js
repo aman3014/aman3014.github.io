@@ -74,6 +74,8 @@ const symbols = {
   Swim: '<circle cx="18" cy="9" r="2.5"/><path d="m3 14 10-5-5-5 3-2m-9 14q2 2 5 0t5 0 5 0 5 0M2 21q2 2 5 0t5 0 5 0 5 0"/>',
   Ride: '<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l5-8 4 8H5m9 0 3-9m-9 0h4m3-3h3l1 12"/>',
   Hike: '<path d="m2 19 8-15 5 9 3-5 5 11ZM7 10l3 2 2-3m1 10 2-6"/>',
+  Sandboarding:
+    '<circle cx="14" cy="4" r="2"/><path d="m5 7 7 1 5 4 4-1M12 8l-3 5 6 1 1 5m-7-6-4 2M2 14q0 2 3 3l13 5q3 1 4-2"/>',
   Skydiving:
     '<path d="M2 11a10 10 0 0 1 20 0H2Zm0 0 10 9 10-9m-10 9L8 11a16 16 0 0 1 4-10 16 16 0 0 1 4 10l-4 9Zm0 0v3"/>',
   Sledding:
@@ -90,6 +92,7 @@ const accents = {
   Hike: "#70efce",
   Sledding: "#b8daff",
   Skydiving: "#ffab9c",
+  Sandboarding: "#ffcf59",
 };
 function icon(kind) {
   return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${accents[kind]}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">${symbols[kind]}</svg>`;
@@ -247,22 +250,27 @@ function activityOverlay(canvas, activities, onSelect) {
     layer.append(b);
     return { b, line };
   }
+  const sightseeing = new Set(["Visit", "Walk", "Boat"]);
   function draw(rotation, camera) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     const scale = (h * camera.zoom) / (2 * camera.top);
     const groups = [];
     for (const { activity, point } of stops) {
-      if (kind && kind !== activity.kind) continue;
+      if (kind === "More") {
+        if (activity.kind === "Ride" || activity.kind === "Hike") continue;
+      } else if (kind && kind !== activity.kind) continue;
       const p = point.clone().applyQuaternion(rotation);
-      if (p.z < 0.055) continue;
+      if (p.z < 0.12) continue;
       const x = w / 2 + p.x * scale,
         y = h / 2 - p.y * scale;
       if (x < 0 || x > w || y < 0 || y > h) continue;
       // Group by projected distance so nearby trails split apart when zoomed.
       const group = groups.find(
         (g) =>
-          g.items[0].kind === activity.kind &&
+          (g.items[0].kind === activity.kind ||
+            (sightseeing.has(g.items[0].kind) &&
+              sightseeing.has(activity.kind))) &&
           Math.abs(g.x - x) < 56 &&
           Math.abs(g.y - y) < 43,
       );
@@ -433,7 +441,11 @@ export async function createGlobe(
       );
     const yaw = -rad(country.lng);
     const turns = Math.round((view.x - yaw) / (2 * Math.PI));
-    target.set(yaw + turns * 2 * Math.PI, rad(country.lat), 1.0);
+    target.set(
+      yaw + turns * 2 * Math.PI,
+      rad(country.lat),
+      location?.id ? 1.55 : 1,
+    );
     invalidate();
   }
   function reset() {
