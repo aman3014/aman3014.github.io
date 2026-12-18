@@ -155,7 +155,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
   peek.setAttribute("aria-hidden", "true");
   layer.append(menu, peek);
   canvas.after(layer);
-  let kind = "",
+  let photoMode = false,
     expanded,
     previewAnchor;
   const badges = new Map();
@@ -171,7 +171,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
   }
   function choose(item) {
     close();
-    if (kind === "Photos") onPhoto(item);
+    if (photoMode) onPhoto(item);
     else onSelect(item.code, item);
   }
   function open(b, items) {
@@ -189,7 +189,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
     menu.replaceChildren(
       ...items.map((item) => {
         const option = document.createElement("button");
-        if (kind === "Photos") option.append(thumbnail(item), item.caption);
+        if (photoMode) option.append(thumbnail(item), item.caption);
         else {
           option.innerHTML = icon(item.kind);
           option.append(item.name);
@@ -289,11 +289,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
       h = canvas.clientHeight;
     const scale = (h * camera.zoom) / (2 * camera.top);
     const groups = [];
-    const photoMode = kind === "Photos";
     for (const { activity, point } of photoMode ? shots : stops) {
-      if (kind === "More") {
-        if (activity.kind === "Ride" || activity.kind === "Hike") continue;
-      } else if (!photoMode && kind && kind !== activity.kind) continue;
       const p = point.clone().applyQuaternion(rotation);
       if (p.z < 0.12) continue;
       const x = w / 2 + p.x * scale,
@@ -347,10 +343,10 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
     draw,
     close,
     get photoMode() {
-      return kind === "Photos";
+      return photoMode;
     },
-    filter(value) {
-      kind = value;
+    showPhotos(value) {
+      photoMode = value;
       close();
     },
   };
@@ -627,8 +623,8 @@ export async function createGlobe(
     focus,
     reset,
     zoom,
-    setMode(kind) {
-      markers.filter(kind);
+    showPhotos(value) {
+      markers.showPhotos(value);
       invalidate();
     },
   };

@@ -23,8 +23,7 @@ button {
   text-decoration: none;
 }
 button,
-input,
-select {
+input {
   background: none;
   border: none;
   padding: 0;
@@ -47,15 +46,12 @@ main a:hover,
 #find,
 .legend,
 .film,
-.navigation,
-#modes,
 .paging,
 .nearby {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-#modes,
 .paging {
   justify-content: space-between;
 }
@@ -85,7 +81,6 @@ main a:hover,
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(335px, 33vw, 525px);
-  grid-template-rows: auto 1fr;
   column-gap: var(--gap);
   padding: 24px 0 30px;
 }
@@ -95,7 +90,6 @@ main {
   position: sticky;
   top: 18px;
   align-self: start;
-  grid-area: 1/1/3/2;
   height: clamp(510px, calc(100svh - 130px), 1150px);
   background: radial-gradient(ellipse at 50% 46%, #16555e77, transparent 68%);
 }
@@ -266,8 +260,7 @@ small,
   padding: 4px;
 }
 #strip button,
-.album button,
-.preview {
+.album button {
   overflow: hidden;
   border-radius: 8px;
 }
@@ -276,67 +269,31 @@ small,
   opacity: 0.76;
 }
 #strip img,
-.album img,
-.preview img {
+.album img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 #strip button:hover,
 #strip [aria-pressed="true"],
-.album button:hover,
-.preview:hover {
+.album button:hover {
   opacity: 1;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-#modes,
 .panel {
   grid-column: 2;
   min-width: 0;
   border-left: 1px solid var(--line);
   padding-left: var(--gap);
 }
-#modes {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--paper);
-}
-#modes::before {
-  content: "";
-  position: absolute;
-  left: var(--gap);
-  right: 0;
-  bottom: 0;
-  border-bottom: 1px solid var(--line);
-}
-#modes button {
-  padding: 12px 0 15px;
-  position: relative;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 550;
-  border-bottom: 2px solid transparent;
-}
-#modes button:hover {
-  color: #fff;
-}
-#modes button[aria-pressed="true"] {
-  color: var(--green);
-  border-color: currentColor;
-}
-.navigation {
-  margin: 21px 0 5px;
-}
-#position {
-  margin-right: auto;
-  color: var(--accent);
-}
-#return,
-#activities:not(:empty) ~ #story,
-#activities:not(:empty) ~ .navigation {
+#return {
   display: none;
+}
+#all-photos[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 h2 {
   font-size: clamp(42px, 3.6vw, 62px);
@@ -415,30 +372,22 @@ h3 {
 #story .album {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-#activities section,
-#activities > h3 {
-  margin-top: 26px;
-}
-#activities > h3,
-#activities section > button {
-  font:
-    normal 26px/1.2 Georgia,
-    serif;
+#albums > h3 {
+  font: normal 26px/1.2 var(--serif);
   letter-spacing: -0.03em;
+  margin: 26px 0 0;
 }
-#activities section > button {
-  color: var(--accent);
+#albums > h3:first-child {
+  margin-top: 0;
 }
-#activities section div,
 .stop,
 .feature {
   display: flow-root;
   border-top: 1px solid var(--line);
   margin-top: 15px;
   padding: 17px 0 0;
-  scroll-margin-top: 65px;
+  scroll-margin-top: 16px;
 }
-#activities section h3,
 .stop h3,
 .feature h3 {
   margin-top: 3px;
@@ -446,12 +395,6 @@ h3 {
 .stop small,
 .jump {
   color: var(--accent);
-}
-.preview {
-  float: right;
-  width: 24%;
-  aspect-ratio: 4/5;
-  margin: 4px 0 10px 16px;
 }
 .locate,
 .jump,
@@ -480,8 +423,7 @@ h3 {
   object-fit: cover;
   border-radius: 8px;
 }
-input,
-select {
+input {
   width: 100%;
   padding: 12px 14px;
   margin: 18px 0 0;
@@ -729,19 +671,11 @@ dialog::backdrop {
     display: block;
     padding-top: 0;
   }
-  #modes,
   .panel {
     border: none;
     padding: 0;
     margin: auto;
     max-width: 620px;
-  }
-  #modes::before {
-    left: 0;
-  }
-  #modes button {
-    font-size: 14px;
-    padding: 12px 2px;
   }
   .stage {
     --thumb: 60px;
@@ -779,18 +713,11 @@ dialog::backdrop {
   }
   .panel {
     border-top: 1px solid var(--line);
-    scroll-margin-top: 49px;
+    scroll-margin-top: 8px;
   }
   #return {
     display: block;
-    margin: 8px 0 0;
-  }
-  .navigation {
-    margin: 6px 0;
-  }
-  #activities section,
-  #activities > h3 {
-    margin-top: 12px;
+    margin: 8px 0 12px;
   }
   .cover img {
     max-height: 61svh;
@@ -825,16 +752,13 @@ dialog::backdrop {
   .controls {
     gap: 5px;
   }
-  #modes button {
-    font-size: 13px;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   #strip {
     scroll-behavior: smooth;
   }
   .cover,
-  #activities,
+  #albums,
   .album,
   dialog[open] {
     animation: enter 0.35s ease-out;

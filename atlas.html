@@ -12,8 +12,8 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <script type="module" src="/site.js?v=unified1"></script>
-    <link rel="stylesheet" href="atlas.css?v=unified1" />
-    <script type="module" src="atlas.js?v=unified1"></script>
+    <link rel="stylesheet" href="atlas.css?v=clean1" />
+    <script type="module" src="atlas.js?v=clean1"></script>
   </head>
   <body>
     <header class="site-header">
@@ -22,14 +22,6 @@
       >
     </header>
     <main id="main" tabindex="-1">
-      <div id="modes" role="group" aria-label="Explore by">
-        <button data-kind="">Places</button>
-        <button data-kind="Photos">Photos</button>
-        <button data-kind="Ride">Rides</button>
-        <button data-kind="Hike">Hikes</button>
-        <button data-kind="More">More</button>
-      </div>
-
       <section class="stage" aria-label="Travel globe">
         <div class="intro">
           <button id="find" aria-label="Find a country" aria-haspopup="dialog">
@@ -61,7 +53,11 @@
         <div class="legend"><span>Visited</span><span>Lived in</span></div>
         <div class="film">
           <button id="memory" aria-label="View selected place"></button>
-          <button id="all-photos"></button>
+          <button
+            id="all-photos"
+            aria-controls="albums"
+            aria-pressed="false"
+          ></button>
           <button class="circle" id="back" aria-label="Previous photograph">
             ←
           </button>
@@ -73,14 +69,7 @@
       </section>
       <section class="panel" aria-label="Explore the atlas">
         <button id="return">↑ Back to globe</button>
-        <div id="activities"></div>
-        <div class="navigation">
-          <small id="position"></small>
-          <button class="circle" id="prev" aria-label="Previous country">
-            ←
-          </button>
-          <button class="circle" id="next" aria-label="Next country">→</button>
-        </div>
+        <div id="albums" hidden></div>
         <div id="story" aria-live="polite"></div>
       </section>
     </main>

@@ -23,15 +23,10 @@ const buttons = new Map();
 const strip = $("#strip");
 const modal = $("#lightbox");
 const directory = $("#directory");
-const modes = [...document.querySelectorAll("#modes button")];
-const activities = $("#activities");
+const albums = $("#albums");
+const allPhotos = $("#all-photos");
 const mobile = matchMedia("(max-width: 850px)");
-let globe,
-  active,
-  region,
-  activeFrame,
-  currentPhoto,
-  mode = "";
+let globe, active, region, activeFrame, currentPhoto;
 
 $("#count").textContent =
   countries.length +
@@ -116,63 +111,21 @@ modal.ontouchend = (e) => {
   swipe = null;
 };
 
-function setMode(kind, filter = "") {
-  mode = kind;
-  globe?.setMode(filter || kind);
-  for (const b of modes)
-    b.setAttribute("aria-pressed", b.dataset.kind === kind);
-  activities.replaceChildren();
-  if (!kind) return;
-  if (kind === "Photos") {
+function showAlbums(open) {
+  if (open && !albums.childElementCount) {
     for (const country of sorted) {
       const album = albumFor(country.code);
       if (!album.length) continue;
       const title = document.createElement("h3");
       title.textContent = country.name;
-      activities.append(title, photoGrid(album));
+      albums.append(title, photoGrid(album));
     }
-    return;
   }
-  if (kind === "More") {
-    const picker = document.createElement("select");
-    picker.setAttribute("aria-label", "Activity type");
-    picker.add(new Option("All other activities", ""));
-    const labels = {
-      Surf: "Surfing",
-      Golf: "Golf",
-      Sledding: "Husky sledding",
-      Sandboarding: "Sandboarding",
-      Skydiving: "Skydiving",
-    };
-    for (const [key, label] of Object.entries(labels))
-      picker.add(new Option(label, key));
-    picker.value = filter;
-    picker.onchange = () => setMode("More", picker.value);
-    activities.append(picker);
-  }
-  for (const country of sorted) {
-    const stops = country.places.filter((p) =>
-      kind === "More" && !filter
-        ? p.kind && !["Ride", "Hike"].includes(p.kind)
-        : p.kind === (filter || kind),
-    );
-    if (!stops.length) continue;
-    const group = document.createElement("section");
-    const title = document.createElement("button");
-    title.textContent = country.name + "  ·  " + stops.length + " →";
-    title.onclick = () => buttons.get(country.code).click();
-    group.append(title);
-    for (const stop of stops) group.append(placeCard(stop, true));
-    activities.append(group);
-  }
+  albums.hidden = !open;
+  $("#story").hidden = open;
+  allPhotos.setAttribute("aria-pressed", open);
+  globe?.showPhotos(open);
 }
-for (const b of modes)
-  b.onclick = () => {
-    setMode(b.dataset.kind);
-    if (mobile.matches && $("main").getBoundingClientRect().top < 0)
-      revealGlobe();
-    else if (!mobile.matches) revealStory();
-  };
 function placeCard(place, locate = false) {
   const block = document.createElement("div");
   const heading = place.href
@@ -181,14 +134,6 @@ function placeCard(place, locate = false) {
   block.innerHTML = `<h3>${heading}</h3><p>${place.description}</p>`;
   if (locate) {
     const go = document.createElement("button");
-    const photo = photoFor(place);
-    if (photo && mode) {
-      const preview = document.createElement("button");
-      preview.className = "preview";
-      preview.innerHTML = `<img loading="lazy" src="${photo.thumb}" alt="${photo.caption}">`;
-      preview.onclick = () => selectPin(byId.get(place.id));
-      block.prepend(preview);
-    }
     go.textContent = "Show on globe →";
     go.className = "locate";
     go.onclick = () => selectPin(byId.get(place.id), true);
@@ -213,8 +158,8 @@ function show(code, frame, pin) {
   if (!country) return;
   active = country;
   activeFrame = frame;
-  setMode("");
-  const { name, lived, places } = country;
+  showAlbums(false);
+  const { name, places } = country;
   const story = $("#story");
   story.innerHTML = `<h2>${name}</h2>`;
   const stops = places.filter((p) => p.kind);
@@ -277,10 +222,6 @@ function show(code, frame, pin) {
   if (selected)
     strip.scrollLeft =
       selected.offsetLeft - (strip.clientWidth - selected.clientWidth) / 2;
-  const number = String(sorted.indexOf(country) + 1).padStart(2, "0");
-  $("#position").textContent = `${
-    lived ? "Lived in" : "Visited"
-  } · ${number} / ${sorted.length}`;
   const key = countryView
     ? code
     : pin && (!frame || frame === photoFor(pin))
@@ -322,12 +263,12 @@ function photoGrid(photos) {
   return gallery;
 }
 $("#memory").onclick = () => {
-  setMode("");
+  showAlbums(false);
   revealStory();
 };
-$("#all-photos").textContent = frames.length + " photos ↗";
-$("#all-photos").onclick = () => {
-  setMode("Photos");
+allPhotos.textContent = frames.length + " photos ↗";
+allPhotos.onclick = () => {
+  showAlbums(albums.hidden);
   revealStory();
 };
 function thumbnail(frame) {
@@ -376,14 +317,6 @@ $("#find").onclick = () => {
   directory.showModal();
   directory.scrollTop = 0;
 };
-function move(delta) {
-  show(
-    sorted[(sorted.indexOf(active) + delta + sorted.length) % sorted.length]
-      .code,
-  );
-}
-$("#prev").onclick = () => move(-1);
-$("#next").onclick = () => move(1);
 $("#reset").onclick = () => globe?.reset();
 $("#in").onclick = () => globe?.zoom(1.35);
 $("#out").onclick = () => globe?.zoom(1 / 1.35);
@@ -399,7 +332,7 @@ show(
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=unified1");
+  const { createGlobe } = await import("./atlas-globe.js?v=clean1");
   globe = await createGlobe(
     $("canvas"),
     countries,
@@ -412,7 +345,7 @@ try {
     openPhoto,
   );
   globe.focus(active.code, region);
-  if (mode) globe.setMode($("#activities select")?.value || mode);
+  if (!albums.hidden) globe.showPhotos(true);
 } catch (error) {
   console.error(error);
   $(".planet").textContent = "Explore destinations using the country list.";
