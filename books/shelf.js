@@ -61,6 +61,45 @@ const books = [
       "M12 2v20M2 19l10-17 10 17H2ZM4 13l8 6 8-6M3 6l9 9 9-9",
     ],
   },
+  {
+    title: "The Picture of Dorian Gray",
+    author: "Oscar Wilde",
+    slug: "5297.The_Picture_of_Dorian_Gray",
+    binding: [
+      "#344b3c",
+      "#f5dba2",
+      56,
+      273,
+      "M5 2H19V22H5ZM8 5h8v14H8ZM10 13l4-4",
+    ],
+    ratio: 0.646,
+  },
+  {
+    title: "The Da Vinci Code",
+    author: "Dan Brown",
+    slug: "968.The_Da_Vinci_Code",
+    binding: [
+      "#792b2b",
+      "#ffe1b6",
+      62,
+      256,
+      "M12 2 2 19h20ZM12 6v12M6 14h12M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0",
+    ],
+    ratio: 0.644,
+  },
+  {
+    title: "The Hitchhiker’s Guide to the Galaxy",
+    author: "Douglas Adams",
+    slug: "386162.The_Hitchhiker_s_Guide_to_the_Galaxy",
+    ratio: 0.669,
+    binding: [
+      "#31405c",
+      "#cde8b1",
+      64,
+      278,
+      "M6 11a6.5 6.5 0 1 1 11 6M7 16a6 6 0 0 0 9 1M5 12c-7 8 2 7 9 3s11-11 4-8M4 4h4M6 2v4m11 14h4m-2-2v4",
+    ],
+  },
 ];
 
 const shelf = document.querySelector("#bookshelf");
@@ -70,6 +109,8 @@ const author = shelf.querySelector(".book-author");
 const [previous, next] = shelf.querySelectorAll(".shelf-caption button");
 let current = 0;
 
+const groups = row.querySelectorAll(".book-group");
+const booksPerGroup = Math.ceil(books.length / groups.length);
 const volumes = books.map((book, index) => {
   const [cloth, ink, width, height, motif] = book.binding;
   const button = document.createElement("button");
@@ -90,7 +131,7 @@ const volumes = books.map((book, index) => {
     "",
   );
   button.onclick = () => select(index);
-  row.append(button);
+  groups[Math.floor(index / booksPerGroup)].append(button);
   return button;
 });
 

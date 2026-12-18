@@ -36,8 +36,8 @@
       crossorigin
     />
     <link rel="stylesheet" href="home.css?v=mai2" />
-    <link rel="stylesheet" href="books/shelf.css" />
-    <script type="module" src="books/shelf.js"></script>
+    <link rel="stylesheet" href="books/shelf.css?v=2" />
+    <script type="module" src="books/shelf.js?v=2"></script>
   </head>
   <body>
     <header class="site-header">
@@ -249,7 +249,11 @@
           >
         </div>
         <div class="shelf-row">
-          <div class="volumes" role="group" aria-label="Choose a book"></div>
+          <div class="volumes" role="group" aria-label="Choose a book">
+            <div class="book-group"></div>
+            <div class="shelf-edge"></div>
+            <div class="book-group"></div>
+          </div>
           <img
             src="books/plant.svg"
             alt=""
