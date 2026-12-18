@@ -75,8 +75,16 @@ article h4 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
   margin-top: 34px;
 }
-.split > img {
+.split > img,
+#talks iframe {
   border-radius: 14px;
+}
+#talks iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  background: var(--ink);
 }
 .split h3:not(:first-child) {
   margin-top: 28px;
