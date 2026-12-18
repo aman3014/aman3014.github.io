@@ -1,4 +1,4 @@
-// The final field links to an activity or a public landmark.
+// The final field links to a place or a public landmark.
 export const photos = [
   ["NO", "aurora", "Northern lights, Norway", "March 2025"],
   ["PT", "freefall", "Freefall over the Algarve", "Mar 2024", "algarve"],
@@ -23,7 +23,6 @@ export const photos = [
   ["ES", "malaga", "La Malagueta, Málaga", "Apr 2024", "36.72,-4.41"],
   ["TH", "krabi", "Above Ao Nang, Krabi", "Dec 2023", "ao-nang"],
   ["AE", "palm", "Looking out over Palm Jumeirah", "Jan 2023", "dubai"],
-  ["PT", "lisbon", "Above the rooftops of Lisbon", "December 2022"],
   ["IT", "amalfi", "Amalfi Coast", "August 2024"],
   ["EG", "eg", "Pyramids of Giza", "December 2025"],
   ["GB", "london", "Tower of London", "March 2025"],
@@ -80,7 +79,7 @@ export const photos = [
     id,
     caption,
     date,
-    activity: lat == null ? target : undefined,
+    placeId: lat == null ? target : undefined,
     location: lat == null ? undefined : { lat, lng },
     src: id.startsWith("ride") ? id + ".jpg" : "atlas/" + id + ".webp",
     thumb: "atlas/thumbs/" + id + ".webp",

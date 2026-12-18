@@ -293,7 +293,7 @@ for (const [code, name, lat, lng] of [
 ])
   countries.push({ code, name, lat, lng, lived: false, places: [] });
 
-// Personal stops without a recorded route. Use landmark or regional coordinates.
+// A null kind keeps a stop in the photo album without an activity marker.
 const outings = [
   [
     "US",
@@ -316,7 +316,7 @@ const outings = [
   [
     "US",
     "icml-hawaii",
-    "Conference",
+    null,
     "ICML 2023 · Honolulu",
     21.29,
     -157.84,
@@ -326,7 +326,7 @@ const outings = [
   [
     "AT",
     "icml-vienna",
-    "Conference",
+    null,
     "ICML 2024 · Vienna",
     48.217,
     16.41,
@@ -354,7 +354,7 @@ const outings = [
   [
     "GB",
     "loch",
-    "Boat",
+    null,
     "Loch Dunvegan",
     57.45,
     -6.6,
@@ -363,7 +363,7 @@ const outings = [
   [
     "GB",
     "studio",
-    "Visit",
+    null,
     "Leavesden studio tour",
     51.69,
     -0.42,
@@ -372,7 +372,7 @@ const outings = [
   [
     "FR",
     "palace",
-    "Visit",
+    null,
     "Palace of Versailles",
     48.8,
     2.12,
@@ -408,7 +408,7 @@ const outings = [
   [
     "IT",
     "faraglioni",
-    "Boat",
+    null,
     "Capri by boat",
     40.55,
     14.22,
@@ -417,7 +417,7 @@ const outings = [
   [
     "HR",
     "boardwalk",
-    "Walk",
+    null,
     "Plitvice Lakes",
     44.88,
     15.61,
@@ -426,7 +426,7 @@ const outings = [
   [
     "HR",
     "split-boat",
-    "Boat",
+    null,
     "Sunset off Split",
     43.5,
     16.43,
@@ -435,7 +435,7 @@ const outings = [
   [
     "NL",
     "gardens",
-    "Walk",
+    null,
     "Keukenhof",
     52.27,
     4.55,
@@ -444,7 +444,7 @@ const outings = [
   [
     "TH",
     "ao-nang",
-    "Visit",
+    null,
     "Ao Nang",
     8.03,
     98.82,
@@ -453,7 +453,7 @@ const outings = [
   [
     "AE",
     "dubai",
-    "Visit",
+    null,
     "Palm Jumeirah",
     25.11,
     55.14,
@@ -462,14 +462,19 @@ const outings = [
   [
     "ES",
     "mirador",
-    "Walk",
+    null,
     "Mirador de San Nicolás",
     37.18,
     -3.59,
     "Looking across Granada at the Alhambra, a day before Málaga.",
   ],
 ];
+export const photoNotes = new Map();
 for (const [code, id, kind, name, lat, lng, description, href] of outings) {
+  if (!kind) {
+    photoNotes.set(id, { name, lat, lng, description, href });
+    continue;
+  }
   countries
     .find((country) => country.code === code)
     .places.push({ id, kind, name, lat, lng, description, href });

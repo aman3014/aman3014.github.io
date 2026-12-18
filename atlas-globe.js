@@ -67,14 +67,8 @@ const rad = T.MathUtils.degToRad;
 // Keep icon sizes in CSS pixels, independent of globe scale and pixel density.
 const symbols = {
   Cluster: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
-  Boat: '<path d="M12 2v13M12 3 3 14h9m3-9 6 9h-6ZM2 17h20l-3 4H5Z"/>',
   Golf: '<path d="M8 18V2l12 4-12 4M5 15c-5 1-4 6 3 6 3 0 5-.5 6-1"/><circle cx="19" cy="17" r="2.5"/>',
-  Walk: '<circle cx="13" cy="3.5" r="1.9"/><path d="M4 12l3-4 5-1 4 5 4 1m-8-6-2 7 5 3 1 5M9 16l-4 6"/>',
-  Visit: '<path d="M3 20h18M5 17h14M3 8l9-5 9 5H3Zm3 3v6m6-6v6m6-6v6"/>',
   Surf: '<path d="M2 19c8 0 6-14 15-14 3 0 5 2 5 5-4-3-8 0-7 4 1 3 4 5 7 5H2Zm3 3h14"/><path d="m5 13 4-7 4-3-1 5"/>',
-  Conference:
-    '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M10 2h4v5h-4zM8 17q4-5 8 0"/><circle cx="12" cy="11.5" r="2"/>',
-  Swim: '<circle cx="18" cy="9" r="2.5"/><path d="m3 14 10-5-5-5 3-2m-9 14q2 2 5 0t5 0 5 0 5 0M2 21q2 2 5 0t5 0 5 0 5 0"/>',
   Ride: '<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l5-8 4 8H5m9 0 3-9m-9 0h4m3-3h3l1 12"/>',
   Hike: '<path d="m2 19 8-15 5 9 3-5 5 11ZM7 10l3 2 2-3m1 10 2-6"/>',
   Sandboarding:
@@ -86,13 +80,8 @@ const symbols = {
 };
 const accents = {
   Cluster: "#ddf6ef",
-  Boat: "#83d7ff",
   Golf: "#c3e987",
-  Walk: "#ffafa3",
-  Visit: "#ecd0ff",
   Surf: "#58e4fc",
-  Conference: "#d3b1ff",
-  Swim: "#94f1fa",
   Ride: "#ffcd87",
   Hike: "#70efce",
   Sledding: "#b8daff",
@@ -255,7 +244,6 @@ function activityOverlay(canvas, activities, onSelect) {
     layer.append(b);
     return { b, line };
   }
-  const sightseeing = new Set(["Visit", "Walk", "Boat"]);
   function draw(rotation, camera) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
@@ -273,9 +261,7 @@ function activityOverlay(canvas, activities, onSelect) {
       // Group by projected distance so nearby trails split apart when zoomed.
       const group = groups.find(
         (g) =>
-          (g.items[0].kind === activity.kind ||
-            (sightseeing.has(g.items[0].kind) &&
-              sightseeing.has(activity.kind))) &&
+          g.items[0].kind === activity.kind &&
           Math.abs(g.x - x) < 56 &&
           Math.abs(g.y - y) < 43,
       );
