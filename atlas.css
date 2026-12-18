@@ -449,3 +449,11 @@ dialog img {
 #story .cover img[src$=".jpg"] {
   aspect-ratio: auto;
 }
+.feature {
+  padding: 0 16px 8px;
+  margin-top: 16px;
+  border-left: 2px solid #ffce83;
+  background: #10292c;
+  display: flow-root;
+  border-radius: 0 10px 10px 0;
+}

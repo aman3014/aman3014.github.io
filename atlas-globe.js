@@ -64,7 +64,248 @@ async function geography(countries) {
 }
 
 const rad = T.MathUtils.degToRad;
-export async function createGlobe(canvas, countries, onSelect) {
+// Keep icon sizes in CSS pixels, independent of globe scale and pixel density.
+const symbols = {
+  Cluster: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  Boat: '<path d="M12 2v13M12 3 3 14h9m3-9 6 9h-6ZM2 17h20l-3 4H5Z"/>',
+  Golf: '<path d="M8 18V2l12 4-12 4M5 15c-5 1-4 6 3 6 3 0 5-.5 6-1"/><circle cx="19" cy="17" r="2.5"/>',
+  Walk: '<circle cx="13" cy="3.5" r="1.9"/><path d="M4 12l3-4 5-1 4 5 4 1m-8-6-2 7 5 3 1 5M9 16l-4 6"/>',
+  Visit: '<path d="M3 20h18M5 17h14M3 8l9-5 9 5H3Zm3 3v6m6-6v6m6-6v6"/>',
+  Swim: '<circle cx="18" cy="9" r="2.5"/><path d="m3 14 10-5-5-5 3-2m-9 14q2 2 5 0t5 0 5 0 5 0M2 21q2 2 5 0t5 0 5 0 5 0"/>',
+  Ride: '<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l5-8 4 8H5m9 0 3-9m-9 0h4m3-3h3l1 12"/>',
+  Hike: '<path d="m2 19 8-15 5 9 3-5 5 11ZM7 10l3 2 2-3m1 10 2-6"/>',
+  Skydiving:
+    '<path d="M2 11a10 10 0 0 1 20 0H2Zm0 0 10 9 10-9m-10 9L8 11a16 16 0 0 1 4-10 16 16 0 0 1 4 10l-4 9Zm0 0v3"/>',
+  Sledding:
+    '<circle cx="9" cy="4" r="2"/><path d="m8 8 3 5h5l3 5M5 13l11 5M3 16l14 5q5 1 5-3M7 15l-1 2m7 0-1 2"/>',
+};
+const accents = {
+  Cluster: "#ddf6ef",
+  Boat: "#83d7ff",
+  Golf: "#c3e987",
+  Walk: "#ffafa3",
+  Visit: "#ecd0ff",
+  Swim: "#94f1fa",
+  Ride: "#ffcd87",
+  Hike: "#70efce",
+  Sledding: "#b8daff",
+  Skydiving: "#ffab9c",
+};
+function icon(kind) {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${accents[kind]}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">${symbols[kind]}</svg>`;
+}
+
+// Try short leaders first. Dense destinations share a picker when all nearby
+// slots are occupied, so no activity is lost or drawn on top of another.
+const offsets = [];
+for (const radius of [36, 49, 65]) {
+  const count = radius < 60 ? 8 : 16;
+  for (let i = 0; i < count; i++) {
+    const angle = (i * 2 * Math.PI) / count;
+    offsets.push([Math.sin(angle) * radius, -Math.cos(angle) * radius]);
+  }
+}
+function layoutBadges(groups, w, h) {
+  const placed = [];
+  for (const group of groups) {
+    const { x, y, items } = group;
+    const room = 33;
+    const slot = offsets.find(([dx, dy]) => {
+      const left = x + dx,
+        top = y + dy;
+      if (left < room || left > w - room || top < 21 || top > h - 21)
+        return false;
+      return !placed.some(
+        (p) =>
+          Math.abs(p.left - left) < p.room + room + 5 &&
+          Math.abs(p.top - top) < 44,
+      );
+    });
+    if (slot) {
+      placed.push({ ...group, room, left: x + slot[0], top: y + slot[1] });
+      continue;
+    }
+    const distance = (p) => Math.hypot(x - p.x, y - p.y);
+    if (!placed.length) continue;
+    const nearest = placed.reduce((a, b) =>
+      distance(a) < distance(b) ? a : b,
+    );
+    nearest.items.push(...items);
+  }
+  return placed;
+}
+function activityOverlay(canvas, activities, onSelect) {
+  const stops = activities.map((activity) => ({
+    activity,
+    point: new T.Vector3().setFromSphericalCoords(
+      1,
+      rad(90 - activity.lat),
+      rad(activity.lng),
+    ),
+  }));
+  const layer = document.createElement("div");
+  layer.className = "sport-pins";
+  layer.innerHTML = `<style>
+    .sport-pins{position:absolute;inset:0;pointer-events:none}
+    .sport-pins button{pointer-events:auto;display:flex;align-items:center;gap:6px;color:white;font:600 13px system-ui}
+    .sport-pins .badge{position:absolute;transform:translate(-50%,-50%);background:#082126f5;padding:7px;border:1.5px solid var(--accent);border-radius:32px;box-shadow:0 2px 8px #02171faa}
+    .sport-pins .badge:hover,.sport-pins .badge:focus-visible,.sport-pins .badge[aria-expanded=true]{background:#195052;outline:2px solid #fff;outline-offset:2px;z-index:1}
+    .sport-pins .badge span{padding-right:3px}
+    .sport-pins .leader{position:absolute;width:1.25px;opacity:.78;transform-origin:top;background:var(--accent);filter:drop-shadow(0 0 2px #112b33)}
+    .sport-pins .leader::after{content:"";position:absolute;left:-2px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:var(--accent);outline:1px solid #07252b}
+    .sport-pins .choices{position:absolute;z-index:3;width:max-content;max-width:min(280px,96%);max-height:80%;overflow:auto;pointer-events:auto;background:#051c20fa;color:#fff;border:1px solid #679c96;border-radius:12px;box-shadow:0 6px 20px #00151666;padding:5px}
+    .sport-pins .choices button{text-align:left;width:100%;padding:8px;border-radius:7px}
+    .sport-pins .choices button:hover,.sport-pins .choices button:focus-visible{background:#164446}
+    .sport-pins .choices svg{flex:none}
+  </style>`;
+  const menu = document.createElement("div");
+  menu.className = "choices";
+  menu.hidden = true;
+  layer.append(menu);
+  canvas.after(layer);
+  let kind = "",
+    expanded;
+  const badges = new Map();
+  function close() {
+    menu.hidden = true;
+    expanded?.setAttribute("aria-expanded", "false");
+    expanded = null;
+  }
+  function choose(item) {
+    close();
+    onSelect(item.code, item);
+  }
+  function open(b, items) {
+    if (expanded === b) {
+      close();
+      return;
+    }
+    close();
+    if (items.length === 1) {
+      choose(items[0]);
+      return;
+    }
+    expanded = b;
+    b.setAttribute("aria-expanded", "true");
+    menu.replaceChildren(
+      ...items.map((item) => {
+        const option = document.createElement("button");
+        option.innerHTML = icon(item.kind);
+        option.append(item.name);
+        option.onclick = () => choose(item);
+        return option;
+      }),
+    );
+    menu.hidden = false;
+    menu.style.left =
+      T.MathUtils.clamp(
+        b.offsetLeft - menu.offsetWidth / 2,
+        0,
+        layer.clientWidth - menu.offsetWidth,
+      ) + "px";
+    const y = b.offsetTop + 24;
+    menu.style.top =
+      T.MathUtils.clamp(
+        y + menu.offsetHeight > layer.clientHeight
+          ? b.offsetTop - menu.offsetHeight - 24
+          : y,
+        0,
+        layer.clientHeight - menu.offsetHeight,
+      ) + "px";
+    menu.firstChild.focus({ preventScroll: true });
+  }
+  layer.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      expanded?.focus({ preventScroll: true });
+      close();
+    }
+  };
+  canvas.addEventListener("pointerdown", close);
+  layer.onfocusout = (e) => {
+    if (!layer.contains(e.relatedTarget)) close();
+  };
+  function makeBadge(items) {
+    const b = document.createElement("button");
+    const type = items.every((i) => i.kind === items[0].kind)
+      ? items[0].kind
+      : "Cluster";
+    b.className = "badge";
+    b.style.setProperty("--accent", accents[type]);
+    b.innerHTML =
+      icon(type) + (items.length > 1 ? `<span>${items.length}</span>` : "");
+    b.title = items.map((item) => item.name).join(" · ");
+    b.setAttribute(
+      "aria-label",
+      items.map((item) => item.kind + ": " + item.name).join(", "),
+    );
+    if (items.length > 1) b.setAttribute("aria-expanded", "false");
+    b.onclick = () => open(b, items);
+    const line = document.createElement("span");
+    line.className = "leader";
+    line.style.setProperty("--accent", accents[type]);
+    layer.prepend(line);
+    layer.append(b);
+    return { b, line };
+  }
+  function draw(rotation, camera) {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    const scale = (h * camera.zoom) / (2 * camera.top);
+    const groups = [];
+    for (const { activity, point } of stops) {
+      if (kind && kind !== activity.kind) continue;
+      const p = point.clone().applyQuaternion(rotation);
+      if (p.z < 0.055) continue;
+      const x = w / 2 + p.x * scale,
+        y = h / 2 - p.y * scale;
+      if (x < 0 || x > w || y < 0 || y > h) continue;
+      // Group by projected distance so nearby trails split apart when zoomed.
+      const group = groups.find(
+        (g) =>
+          g.items[0].kind === activity.kind &&
+          Math.abs(g.x - x) < 56 &&
+          Math.abs(g.y - y) < 43,
+      );
+      if (group) group.items.push(activity);
+      else groups.push({ x, y, items: [activity] });
+    }
+    const visible = new Set();
+    for (const { x, y, items, left, top } of layoutBadges(groups, w, h)) {
+      const key = items.map((a) => a.id).join("/");
+      visible.add(key);
+      if (!badges.has(key)) badges.set(key, makeBadge(items));
+      const { b, line } = badges.get(key);
+      b.style.left = left + "px";
+      b.style.top = top + "px";
+      line.style.left = b.style.left;
+      line.style.top = b.style.top;
+      line.style.transform = "rotate(" + Math.atan2(left - x, y - top) + "rad)";
+      line.style.height = Math.hypot(x - left, y - top) + "px";
+    }
+    for (const [key, { b, line }] of badges)
+      if (!visible.has(key)) {
+        if (expanded === b) close();
+        b.remove();
+        line.remove();
+        badges.delete(key);
+      }
+  }
+  return {
+    draw,
+    close,
+    filter(value) {
+      kind = value;
+      close();
+    },
+  };
+}
+
+export async function createGlobe(
+  canvas,
+  countries,
+  onSelect,
+  activities = [],
+) {
   const { texture, pick } = await geography(countries);
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -132,6 +373,7 @@ export async function createGlobe(canvas, countries, onSelect) {
     scene.add(anchor);
     return { country, anchor, position, ring };
   });
+  const markers = activityOverlay(canvas, activities, onSelect);
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   const home = new T.Vector3(-0.32, 0.54, 1);
   const view = home.clone(),
@@ -155,6 +397,7 @@ export async function createGlobe(canvas, countries, onSelect) {
       anchor.scale.setScalar((selected ? 1.35 : 0.88) / view.z);
       ring.visible = selected;
     }
+    markers.draw(world.quaternion, camera);
     renderer.render(scene, camera);
     if (view.distanceTo(target) > 0.0001) invalidate();
   }
@@ -177,6 +420,7 @@ export async function createGlobe(canvas, countries, onSelect) {
   new ResizeObserver(resize).observe(canvas);
 
   function focus(code, location) {
+    markers.close();
     const country = location ?? countries.find((c) => c.code === code);
     if (!country) return;
     active = code;
@@ -193,6 +437,7 @@ export async function createGlobe(canvas, countries, onSelect) {
     invalidate();
   }
   function reset() {
+    markers.close();
     active = null;
     target.copy(home);
     target.x += 2 * Math.PI * Math.round((view.x - home.x) / (2 * Math.PI));
@@ -304,5 +549,12 @@ export async function createGlobe(canvas, countries, onSelect) {
     },
     { passive: false },
   );
-  return { focus, reset };
+  return {
+    focus,
+    reset,
+    setMode(kind) {
+      markers.filter(kind);
+      invalidate();
+    },
+  };
 }

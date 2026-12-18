@@ -44,6 +44,9 @@ export const countries = [
       {
         name: "Lucerne",
         kind: "Ride",
+        id: "lucerne",
+        lat: 47.05,
+        lng: 8.31,
         description:
           "My longest ride so far, just over 100 km with 964 m of climbing.",
         href: "https://www.strava.com/activities/15561991548",
@@ -51,6 +54,9 @@ export const countries = [
       {
         name: "Zürichsee",
         kind: "Ride",
+        id: "zurichsee",
+        lat: 47.24,
+        lng: 8.68,
         description:
           "I rode 67 km by Lake Zurich the day before my Lucerne ride.",
         href: "https://www.strava.com/activities/15548559549",
@@ -73,6 +79,9 @@ export const countries = [
       {
         name: "Beaconsfield / Marlow",
         kind: "Ride",
+        id: "beaconsfield-marlow",
+        lat: 51.59,
+        lng: -0.71,
         description:
           "Rolling through Buckinghamshire in March, with 409 m of climbing.",
         href: "https://www.strava.com/activities/13824714059",
@@ -80,6 +89,9 @@ export const countries = [
       {
         name: "Windsor",
         kind: "Ride",
+        id: "windsor",
+        lat: 51.48,
+        lng: -0.61,
         description: "A 54 km summer ride from London to Windsor.",
         href: "https://www.strava.com/activities/19555776198",
       },
@@ -95,6 +107,9 @@ export const countries = [
       {
         name: "Vorarlberg",
         kind: "Ride",
+        id: "vorarlberg",
+        lat: 47.35,
+        lng: 9.9,
         description:
           "I crossed into Austria by bike and stopped for a photo at the border sign.",
         href: "hobbies.html",
@@ -111,6 +126,9 @@ export const countries = [
       {
         name: "Rheindamm",
         kind: "Ride",
+        id: "rheindamm",
+        lat: 47.24,
+        lng: 9.55,
         description:
           "Day three on the bike took me along the Rhine, 66 km in all.",
         href: "https://www.strava.com/activities/15570911140",
@@ -127,6 +145,9 @@ export const countries = [
       {
         name: "Yosemite · Mist and Panorama Trails",
         kind: "Hike",
+        id: "mist-panorama",
+        lat: 37.73,
+        lng: -119.56,
         description:
           "My watch logged 30 km and 2,171 m of climbing before it died.",
         href: "https://www.strava.com/activities/14228978678",
@@ -134,6 +155,9 @@ export const countries = [
       {
         name: "Cape Cod",
         kind: "Ride",
+        id: "cape-cod",
+        lat: 41.58,
+        lng: -70.63,
         description:
           "A June ride along the Shining Sea Bikeway, 42.71 km in all.",
         href: "https://www.strava.com/activities/19000926751",
@@ -141,12 +165,18 @@ export const countries = [
       {
         name: "Acadia · Beehive Trail",
         kind: "Hike",
+        id: "beehive",
+        lat: 44.33,
+        lng: -68.19,
         description: "A short, steep 4.58 km hike on the Maine coast.",
         href: "https://www.strava.com/activities/19757519997",
       },
       {
         name: "Zion · Angels Landing",
         kind: "Hike",
+        id: "angels-landing",
+        lat: 37.2692,
+        lng: -112.9469,
         description:
           "I climbed the chained ridge. My watch ran out of power on the way down.",
         href: "https://www.strava.com/activities/15910628864",
@@ -154,6 +184,9 @@ export const countries = [
       {
         name: "Zion · The Narrows",
         kind: "Hike",
+        id: "the-narrows",
+        lat: 37.3119,
+        lng: -112.9479,
         description:
           "The Virgin River was the trail. GPS struggled in the canyon, so the 15 km estimate is rough.",
         href: "https://www.strava.com/activities/15894349490",
@@ -161,6 +194,9 @@ export const countries = [
       {
         name: "Bryce Canyon",
         kind: "Hike",
+        id: "bryce-canyon",
+        lat: 37.593,
+        lng: -112.187,
         description:
           "I linked Queens Trail, Navajo Loop and Wall Street in one 6.23 km hike.",
         href: "https://www.strava.com/activities/15882023567",
@@ -168,12 +204,18 @@ export const countries = [
       {
         name: "Pinnacles",
         kind: "Hike",
+        id: "pinnacles",
+        lat: 36.4906,
+        lng: -121.1825,
         description: "A 22 km day among California’s volcanic spires.",
         href: "https://www.strava.com/activities/20718633039",
       },
       {
         name: "Sequoia · Congress Trail",
         kind: "Hike",
+        id: "congress-trail",
+        lat: 36.58,
+        lng: -118.75,
         description:
           "Nearly seven kilometres on foot among the giant sequoias.",
         href: "https://www.strava.com/activities/20796427984",
@@ -181,6 +223,9 @@ export const countries = [
       {
         name: "Yosemite · Dead Giant Tunnel Tree",
         kind: "Hike",
+        id: "dead-giant",
+        lat: 37.76,
+        lng: -119.81,
         description:
           "A shorter Yosemite outing, 3.4 km with 216 m of climbing.",
         href: "https://www.strava.com/activities/14236914374",
@@ -190,6 +235,41 @@ export const countries = [
         description:
           "Two more stamps in my national park passport, both without a hike.",
         href: "national-parks.html#passport",
+      },
+    ],
+  },
+  {
+    code: "NO",
+    name: "Norway",
+    lived: false,
+    lat: 69,
+    lng: 19,
+    places: [
+      {
+        name: "Husky sledding",
+        kind: "Sledding",
+        id: "husky",
+        // Regional camera target. No exact trail location recorded here.
+        lat: 69,
+        lng: 19,
+        description: "I went sledding with huskies in Norway.",
+      },
+    ],
+  },
+  {
+    code: "PT",
+    name: "Portugal",
+    lived: false,
+    lat: 38.7,
+    lng: -9.1,
+    places: [
+      {
+        name: "Skydiving in the Algarve",
+        kind: "Skydiving",
+        id: "algarve",
+        lat: 37.2,
+        lng: -8.2,
+        description: "I went skydiving in southern Portugal.",
       },
     ],
   },
@@ -208,8 +288,6 @@ for (const [code, name, lat, lng] of [
   ["IT", "Italy", 40.6, 14.6],
   ["MC", "Monaco", 43.73, 7.42],
   ["NL", "Netherlands", 52.2, 5.3],
-  ["NO", "Norway", 69, 19],
-  ["PT", "Portugal", 38.7, -9.1],
   ["ES", "Spain", 40.4, -3.7],
   ["VA", "Vatican City", 41.903, 12.453],
 ])

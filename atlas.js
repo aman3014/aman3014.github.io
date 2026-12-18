@@ -23,6 +23,9 @@ const frames = [
   src: id.startsWith("ride") ? id + ".jpg" : "atlas/" + id + ".webp",
 }));
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+const pins = countries.flatMap(({ code, places }) =>
+  places.filter((p) => p.kind).map((p) => ({ ...p, code })),
+);
 const regions = {
   hawaii: { lat: 21.5, lng: -158 },
   zion: { lat: 37.3, lng: -113 },
@@ -65,29 +68,47 @@ modal.onkeydown = (e) => {
 const modes = [...document.querySelectorAll("#modes button")];
 const activities = $("#activities");
 function setMode(kind) {
+  globe?.setMode(kind === "More" ? "" : kind);
   for (const b of modes)
     b.setAttribute("aria-pressed", b.dataset.kind === kind);
   activities.replaceChildren();
   if (!kind) return;
   for (const country of sorted) {
-    const stops = country.places.filter((p) => p.kind === kind);
+    const stops = country.places.filter((p) =>
+      kind === "More"
+        ? p.kind && !["Ride", "Hike"].includes(p.kind)
+        : p.kind === kind,
+    );
     if (!stops.length) continue;
     const group = document.createElement("section");
     const title = document.createElement("button");
     title.textContent = country.name + "  ·  " + stops.length + " →";
     title.onclick = () => buttons.get(country.code).click();
     group.append(title);
-    for (const stop of stops) group.append(placeCard(stop));
+    for (const stop of stops) group.append(placeCard(stop, true));
     activities.append(group);
   }
 }
 for (const b of modes) b.onclick = () => setMode(b.dataset.kind);
-function placeCard(place) {
+function placeCard(place, locate = false) {
   const block = document.createElement("div");
-  block.innerHTML = `<h3><a href="${place.href}">${place.name} ↗</a></h3><p>${place.description}</p>`;
+  const heading = place.href
+    ? `<a href="${place.href}">${place.name} ↗</a>`
+    : place.name;
+  block.innerHTML = `<h3>${heading}</h3><p>${place.description}</p>`;
+  if (locate) {
+    const go = document.createElement("button");
+    go.textContent = "Show on globe →";
+    go.onclick = () => selectPin(pins.find((p) => p.id === place.id));
+    block.append(go);
+  }
   return block;
 }
-function show(code, frame = frames.find((f) => f.code === code)) {
+function selectPin(pin) {
+  show(pin.code, undefined, pin);
+  $(".stage").scrollIntoView({ block: "start" });
+}
+function show(code, frame = frames.find((f) => f.code === code), pin) {
   const country = sorted.find((c) => c.code === code);
   if (!country) return;
   active = country;
@@ -98,13 +119,18 @@ function show(code, frame = frames.find((f) => f.code === code)) {
     lived ? "Lived in" : "Visited"
   } &nbsp; / &nbsp; ${code}</small><h2>${name}</h2>`;
   const stops = places.filter((p) => p.kind);
-  if (stops.length) {
+  if (pin) {
+    const feature = placeCard(pin);
+    feature.className = "feature";
+    story.append(feature);
+  } else if (stops.length) {
     const jump = document.createElement("button");
     jump.className = "jump";
     jump.textContent =
       [...new Set(stops.map((p) => p.kind))]
         .map((k) => {
           const n = stops.filter((p) => p.kind === k).length;
+          if (["Skydiving", "Sledding"].includes(k)) return k;
           return n + " " + k.toLowerCase() + (n === 1 ? "" : "s");
         })
         .join(" · ") + " ↓";
@@ -121,6 +147,7 @@ function show(code, frame = frames.find((f) => f.code === code)) {
     story.append(cover);
   }
   for (const place of places) {
+    if (pin && pin.id === place.id) continue;
     const block = placeCard(place);
     if (place.kind) {
       block.className = "stop";
@@ -141,8 +168,8 @@ function show(code, frame = frames.find((f) => f.code === code)) {
     String(sorted.indexOf(country) + 1).padStart(2, "0") +
     " / " +
     sorted.length;
-  history.replaceState(null, "", "#" + (frame?.id ?? code));
-  region = regions[frame?.id];
+  history.replaceState(null, "", "#" + (pin?.id ?? frame?.id ?? code));
+  region = pin ?? regions[frame?.id];
   globe?.focus(code, region);
 }
 for (const frame of frames) {
@@ -180,10 +207,20 @@ $("#next").onclick = () => move(1);
 $("#reset").onclick = () => globe?.reset();
 const hash = location.hash.slice(1);
 const initial = frames.find((f) => f.id === hash);
-show(initial?.code ?? (buttons.has(hash) ? hash : "NO"), initial);
+const initialPin = pins.find((p) => p.id === hash);
+show(
+  initialPin?.code ?? initial?.code ?? (buttons.has(hash) ? hash : "NO"),
+  initial,
+  initialPin,
+);
 try {
   const { createGlobe } = await import("./atlas-globe.js");
-  globe = await createGlobe($("canvas"), countries, (code) => show(code));
+  globe = await createGlobe(
+    $("canvas"),
+    countries,
+    (code, pin) => (pin ? selectPin(pin) : show(code)),
+    pins,
+  );
   globe.focus(active.code, region);
 } catch (error) {
   console.error(error);
