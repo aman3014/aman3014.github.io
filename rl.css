@@ -595,85 +595,138 @@ input[type="range"]:active {
   flex-wrap: wrap;
   row-gap: 10px;
 }
-.submissions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  text-align: center;
-  margin: 20px 0;
+.trail-map {
+  background: center / cover url("trail-map.svg");
 }
-.submissions b {
-  font:
-    600 14px ui-monospace,
-    monospace;
-}
-.counter {
-  position: relative;
-  padding: 0 0 10px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  border-radius: 10px;
-  margin-top: 8px;
-  font-size: 15px;
-}
-.counter::before {
-  content: "";
-  display: block;
-  aspect-ratio: 1.9;
-  border-radius: 9px 9px 0 0;
-  background: center / cover url("trails.svg");
-  margin-bottom: 12px;
-}
-.counter span {
-  font: 30px/1 var(--serif);
-  vertical-align: middle;
-}
-.counter[data-pass]::after {
-  content: "✓";
-  position: absolute;
-  right: 5px;
-  top: 5px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--green);
-  color: white;
-  font-weight: 600;
-}
-.counter[data-pass="false"]::after {
-  content: "×";
-  background: var(--accent);
-}
-.readings {
+.trail-map svg {
   width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 20px;
-  font-size: 14px;
-  text-align: right;
+  display: block;
 }
-.readings th,
-.readings td {
-  font-weight: 550;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
+#legs path {
+  stroke: #667058;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 4 9;
+  fill: none;
 }
-.readings th:first-child {
-  text-align: left;
-  color: var(--muted);
-  font-weight: 400;
-  width: 34%;
+#legs .on-route {
+  stroke: #b44118;
+  stroke-width: 8;
+  stroke-dasharray: none;
 }
-.readings td {
-  width: 22%;
+.trail-map text {
+  text-anchor: middle;
+  font: 600 23px system-ui;
+  fill: #172f27;
+  stroke: #fff9e7;
+  stroke-width: 12;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
-.readings .gain {
+.map-names text {
+  font-size: 27px;
+  font-weight: 700;
+}
+.distances .on-route {
+  fill: #a03915;
+}
+.choices {
+  display: flex;
+  gap: 4px;
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 4px;
+}
+.choices button {
+  flex: auto;
+  padding: 4px;
+  border-radius: 11px;
+  background: transparent;
   color: var(--green);
 }
-.readings .loss {
+.choices button:hover {
+  background: #d8e2d6;
+}
+.choices button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+#itinerary {
+  font-size: 15px;
+  margin: 16px 0 8px;
+  color: var(--ink);
+  font-weight: 550;
+}
+.rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 400;
+  min-height: 48px;
+}
+label.rule {
+  cursor: pointer;
+}
+.rule span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rule input {
+  accent-color: var(--green);
+  margin: 0;
+  width: 20px;
+  height: 20px;
+}
+.rule strong {
+  text-align: right;
+  color: var(--green);
+}
+.rule strong[data-result="fail"] {
   color: var(--accent);
 }
-#verdict {
-  min-height: 3.2em;
+.rule strong[data-result="off"] {
+  color: var(--muted);
+  font-weight: 400;
+}
+.verdict {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: #153f34;
+  color: #fffdf5;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.verdict strong {
+  white-space: nowrap;
+  color: #ffce90;
+  font: 24px var(--serif);
+  letter-spacing: -0.03em;
+}
+@media (max-width: 500px) {
+  .verdict {
+    display: block;
+    padding: 14px;
+  }
+  .verdict strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+  #itinerary,
+  .rule {
+    font-size: 13px;
+  }
+  .rule span {
+    gap: 5px;
+  }
 }
 .effort {
   display: grid;
@@ -736,17 +789,5 @@ input[type="range"]:active {
   }
   .models caption {
     font-size: 24px;
-  }
-  .submissions {
-    gap: 6px;
-  }
-  .counter {
-    font-size: 13px;
-  }
-  .counter span {
-    font-size: 24px;
-  }
-  .readings {
-    font-size: 13px;
   }
 }

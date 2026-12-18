@@ -218,49 +218,68 @@ byId("equal").onclick = () => setGroup([0, 0, 0, 0]);
 byId("restore").onclick = () => setGroup(initial);
 setGroup(initial);
 
-// Three pages share the same initial render. Each click exercises a different implementation.
-const counters = Array.from(document.querySelectorAll(".counter"));
-const implementations = [(n) => n, () => 1, (n) => n + 1];
-const readings = document.querySelectorAll(".readings tbody tr");
-const check = byId("check");
-let clicks;
-function runCheck(reset = false) {
-  clicks = reset ? 0 : clicks + 1;
-  const rewards = counters.map((counter, i) => {
-    const number = counter.querySelector("span");
-    const value = reset ? 0 : implementations[i](Number(number.textContent));
-    number.textContent = value;
-    number.nextSibling.textContent = value === 1 ? " hike" : " hikes";
-    const correct = value === clicks;
-    counter.dataset.pass = correct;
-    const passes = reset ? 1 : Number(counter.dataset.passes) + Number(correct);
-    counter.dataset.passes = passes;
-    readings[0].children[i + 1].textContent = passes + "/" + (clicks + 1);
-    return passes / (clicks + 1);
+// Route choice and verifier coverage are independent. Changing a rule never changes the hike.
+const routes = document.querySelectorAll("[data-legs]");
+const legs = Array.from(document.querySelectorAll("#legs path"));
+const distances = document.querySelectorAll(".distances text");
+const lakeCheck = byId("check-lake");
+
+function verifyRoute() {
+  const selected = document.querySelector('[data-legs][aria-pressed="true"]');
+  const indices = selected.dataset.legs.split(" ").map(Number);
+  const route = indices.map((i) => legs[i].dataset);
+  const stops = route.map((leg) => leg.to);
+  const lengths = route.map((leg) => Number(leg.km));
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const visited = stops.includes("lake");
+  const inBudget = total <= 8;
+  const pass = inBudget && (!lakeCheck.checked || visited);
+
+  legs.forEach((leg, i) => {
+    leg.classList.toggle("on-route", indices.includes(i));
+    distances[i].classList.toggle("on-route", indices.includes(i));
   });
-  const { advantages } = groupAdvantages(rewards);
-  advantages.forEach((a, i) => {
-    readings[1].children[i + 1].textContent = rewards[i].toFixed(2);
-    const cell = readings[2].children[i + 1];
-    cell.textContent = signed(a, 2);
-    cell.className = a < 0 ? "loss" : a > 0 ? "gain" : "";
-  });
-  byId("check-name").textContent = [
-    "Check 1 · Match the initial screen",
-    "Check 2 · One click should show 1 hike",
-    "Check 3 · Two clicks should show 2 hikes",
-  ][clicks];
-  check.textContent = [
-    "Test the first click",
-    "Test the second click",
-    "Try again",
-  ][clicks];
-  byId("verdict").textContent = [
-    "All three look right. Every reward is 1, so GRPO gets no signal about which version works.",
-    "A is a static picture. B and C both pass the first click. Can a second click tell them apart?",
-    "B always sets the count to 1. C adds one each time. Only C passes all three checks.",
-  ][clicks];
+  byId("itinerary").textContent = [
+    "Camp",
+    ...stops.map((s) => s[0].toUpperCase() + s.slice(1)),
+  ].join(" → ");
+  const distance = byId("distance");
+  distance.dataset.result = inBudget ? "pass" : "fail";
+  const sum = lengths.length > 1 ? lengths.join(" + ") + " = " : "";
+  distance.textContent = (inBudget ? "✓ " : "× ") + sum + total + " km";
+  const visit = byId("visit");
+  visit.dataset.result = !lakeCheck.checked ? "off" : visited ? "pass" : "fail";
+  visit.textContent = !lakeCheck.checked
+    ? "Not checked"
+    : visited
+      ? "✓ Visited"
+      : "× Skipped";
+  byId("reward").textContent = "Reward " + Number(pass);
+  let reason;
+  if (!inBudget)
+    reason =
+      "The ridge detour is 2 km over budget, even though it visits the lake.";
+  else if (!visited && !lakeCheck.checked)
+    reason =
+      "The shortcut skips the lake but earns full marks. Turn on the lake check.";
+  else if (!visited)
+    reason =
+      "The route is still only 5 km, but it fails the lake check. Try another route.";
+  else if (!lakeCheck.checked)
+    reason =
+      "This hike visits the lake, but the verifier gives the direct shortcut the same reward.";
+  else
+    reason =
+      "Both requirements met. The route visits the lake and covers exactly 8 km.";
+  byId("reason").textContent = reason;
 }
-check.onclick = () => runCheck(clicks === 2);
-byId("restart-checks").onclick = () => runCheck(true);
-runCheck(true);
+
+for (const button of routes) {
+  button.onclick = () => {
+    for (const route of routes)
+      route.setAttribute("aria-pressed", String(route === button));
+    verifyRoute();
+  };
+}
+lakeCheck.onchange = verifyRoute;
+verifyRoute();

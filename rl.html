@@ -6,15 +6,15 @@
     <title>Learning from rewards — Aman Bansal’s RL lab</title>
     <meta
       name="description"
-      content="Explore REINFORCE, PPO, GRPO and verifiable rewards through interactive experiments with hiking trails and a coding task."
+      content="Explore REINFORCE, PPO, GRPO and verifiable rewards through interactive experiments on a trail map."
     />
     <link rel="canonical" href="https://aman3014.github.io/rl.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <link rel="stylesheet" href="/type.css" />
-    <link rel="stylesheet" href="/rl.css?v=2" />
+    <link rel="stylesheet" href="/rl.css?v=3" />
     <script type="module" src="/site.js?v=lab1"></script>
-    <script type="module" src="/rl.js?v=2"></script>
+    <script type="module" src="/rl.js?v=3"></script>
   </head>
   <body>
     <header class="site-header">
@@ -444,101 +444,117 @@
         <div class="story">
           <div class="setup">
             <span class="eyebrow">04 &nbsp; / &nbsp; Verification</span>
-            <h2>Who scores the answer?</h2>
+            <h2>Can you fool the verifier?</h2>
             <p>
-              GRPO tells us how to compare rewards. We still have to decide how
-              to score each answer. When we can check the work directly, a test
-              can supply the reward. This is
-              <strong>reinforcement learning with verifiable rewards</strong>
-              (RLVR). Both PPO and GRPO can use these rewards.
+              You ask a model to plan a hike from camp to the summit. It must
+              <strong>visit the lake</strong> and cover
+              <strong>at most 8 km</strong>.
             </p>
             <p>
-              Suppose a model gets a screenshot and a request to build a trail
-              counter. It should start at zero and add one hike per click. Three
-              versions match the screenshot. Which one works?
+              The model takes a shortcut and skips the lake. It earns the full
+              reward anyway. Why?
             </p>
           </div>
           <div class="notes">
             <p class="try">
-              Test the first click, then the second. The programs stay the same.
-              Changing what we check changes what the model learns.
+              Leave the direct route selected. Turn on the lake check and watch
+              the reward change. Now find a route that passes both checks.
             </p>
-            <details>
-              <summary>How the verifier scores each version</summary>
-              <p>
-                Each check counts equally. The reward is the fraction of checks
-                passed so far. We then compute advantages across the three
-                rewards using the same formula as for the hikes.
-              </p>
-              <p>
-                These are hand-built examples. They share the same initial
-                screen. The click tests run the three counters and compare their
-                outputs with the expected count. Even two passing clicks leave
-                room for a bug on the third.
-              </p>
-            </details>
+            <h3>Where the reward comes from</h3>
+            <p>
+              A <strong>verifier</strong> is a program that checks an answer.
+              Ours gives 1 if every enabled check passes and 0 otherwise.
+              When it checks only distance, the shortcut and the lake route
+              both earn 1. The model has no incentive to visit the lake.
+            </p>
+            <p>
+              Training a model with rewards from checks like these is called
+              <strong>reinforcement learning with verifiable rewards</strong>
+              (RLVR). PPO and GRPO can both use that reward.
+            </p>
           </div>
         </div>
-        <div class="experiment controls" id="verifier">
-          <div class="policy-label">
-            <strong>Three submissions</strong>
-            <button class="reset" id="restart-checks">Reset</button>
+        <div class="experiment" id="verifier">
+          <div class="trail-map">
+            <svg viewBox="0 0 600 320" role="img" aria-labelledby="map-title">
+              <title id="map-title">
+                Three routes from camp to the summit. The direct trail is 5 km.
+                The lake trail is 3 plus 5 km. The ridge detour via the lake is
+                3 plus 4 plus 3 km.
+              </title>
+              <g id="legs">
+                <path
+                  data-to="summit"
+                  data-km="5"
+                  d="M70 264C140 286 140 240 189 259S289 304 347 264 410 252 475 218 514 164 525 109"
+                />
+                <path
+                  data-to="lake"
+                  data-km="3"
+                  d="M70 264Q89 164 143 172T211 142"
+                />
+                <path
+                  data-to="summit"
+                  data-km="5"
+                  d="M211 142C230 184 282 143 315 169S377 186 411 152 481 176 525 109"
+                />
+                <path
+                  data-to="ridge"
+                  data-km="4"
+                  d="M211 142C249 105 289 148 293 99S345 88 354 53"
+                />
+                <path
+                  data-to="summit"
+                  data-km="3"
+                  d="M354 53C421 103 417 31 463 95Q490 128 525 109"
+                />
+              </g>
+              <g class="map-names">
+                <text x="70" y="274">Camp</text>
+                <text x="211" y="152">Lake</text>
+                <text x="354" y="63">Ridge</text>
+                <text x="525" y="119">Summit</text>
+              </g>
+              <g class="distances" aria-hidden="true">
+                <text x="268" y="291">5 km</text>
+                <text x="115" y="187">3 km</text>
+                <text x="361" y="193">5 km</text>
+                <text x="284" y="111">4 km</text>
+                <text x="436" y="80">3 km</text>
+              </g>
+            </svg>
           </div>
-          <p id="check-name">Check 1 · Match the initial screen</p>
-          <div class="submissions">
-            <div>
-              <b>A</b>
-              <div class="counter"><span>0</span> hikes</div>
+          <div class="controls">
+            <div class="choices" role="group" aria-label="Choose a route">
+              <button data-legs="0" aria-pressed="true">Direct</button>
+              <button data-legs="1 2" aria-pressed="false">Via lake</button>
+              <button data-legs="1 3 4" aria-pressed="false">
+                Lake + ridge
+              </button>
             </div>
-            <div>
-              <b>B</b>
-              <div class="counter"><span>0</span> hikes</div>
+            <p id="itinerary"></p>
+            <div class="rule">
+              <span>8 km limit</span><strong id="distance"></strong>
             </div>
-            <div>
-              <b>C</b>
-              <div class="counter"><span>0</span> hikes</div>
+            <label class="rule" for="check-lake">
+              <span
+                ><input type="checkbox" id="check-lake" />Check lake visit</span
+              >
+              <strong id="visit"></strong>
+            </label>
+            <div class="verdict" role="status">
+              <strong id="reward"></strong>
+              <span id="reason"></span>
             </div>
           </div>
-          <table class="readings" aria-label="Verifier results by submission">
-            <thead>
-              <tr>
-                <th scope="col">Version</th>
-                <th scope="col">A</th>
-                <th scope="col">B</th>
-                <th scope="col">C</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Passed</th>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">Reward</th>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-              <tr>
-                <th scope="row">Advantage</th>
-                <td></td>
-                <td></td>
-                <td></td>
-              </tr>
-            </tbody>
-          </table>
-          <button class="button" id="check">Test the first click</button>
-          <p class="result" id="verdict" role="status"></p>
         </div>
       </section>
       <aside class="closing">
         <h2>Why checking can be <em>easier</em></h2>
         <p>
-          Writing a working page from a screenshot takes many decisions.
-          Checking a counter takes a couple of clicks. Once we’ve written those
-          tests, we can run them on thousands of submissions.
+          To plan the hike, you may need to explore several paths. To check a
+          proposed route, you just need to look for the lake in the list of
+          stops and add up the distances.
         </p>
         <p>
           Jason Wei calls this the <strong>asymmetry of verification</strong>.
@@ -570,11 +586,9 @@
           </div>
         </dl>
         <p>
-          We can change that balance by investing in better checks. A counter
-          has a clear target, and passing two tests out of three gives us a way
-          to reward partial progress. But a fast test is useful only if it
-          measures what we care about. A screenshot alone would give a static
-          picture full marks.
+          The same idea applies to code. Writing a program may take hours, but a
+          test suite can check each new version in seconds. A missing test can
+          reward a shortcut just as easily as forgetting to check for the lake.
         </p>
         <a
           class="reading"
