@@ -12,9 +12,9 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <link rel="stylesheet" href="/type.css" />
-    <link rel="stylesheet" href="/rl.css?v=3" />
+    <link rel="stylesheet" href="/rl.css?v=4" />
     <script type="module" src="/site.js?v=lab1"></script>
-    <script type="module" src="/rl.js?v=3"></script>
+    <script type="module" src="/rl.js?v=4"></script>
   </head>
   <body>
     <header class="site-header">
@@ -460,17 +460,22 @@
               Leave the direct route selected. Turn on the lake check and watch
               the reward change. Now find a route that passes both checks.
             </p>
-            <h3>Where the reward comes from</h3>
+            <h3>What can we verify?</h3>
             <p>
-              A <strong>verifier</strong> is a program that checks an answer.
-              Ours gives 1 if every enabled check passes and 0 otherwise.
-              When it checks only distance, the shortcut and the lake route
-              both earn 1. The model has no incentive to visit the lake.
+              The verifier gives 1 if the route passes every enabled check
+              and 0 otherwise. Training on scores from checks like these is
+              called <strong>reinforcement learning with verifiable rewards</strong>
+              (RLVR). Both PPO and GRPO can use them.
+            </p>
+            <h3>What can’t we verify?</h3>
+            <p>
+              Now ask the model to <strong>choose the most beautiful route</strong>.
+              That’s unverifiable as stated. Two hikers can agree on every
+              detail of the map and still disagree about which view is best.
             </p>
             <p>
-              Training a model with rewards from checks like these is called
-              <strong>reinforcement learning with verifiable rewards</strong>
-              (RLVR). PPO and GRPO can both use that reward.
+              We could ask 100 hikers to vote and verify which route won.
+              That would measure the preferences of those 100 hikers.
             </p>
           </div>
         </div>
@@ -545,6 +550,10 @@
             <div class="verdict" role="status">
               <strong id="reward"></strong>
               <span id="reason"></span>
+            </div>
+            <div class="preference" aria-live="polite">
+              <strong>Is this the most beautiful route?</strong>
+              <p id="opinion"></p>
             </div>
           </div>
         </div>

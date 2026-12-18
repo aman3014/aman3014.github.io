@@ -711,6 +711,17 @@ label.rule {
   font: 24px var(--serif);
   letter-spacing: -0.03em;
 }
+.preference {
+  margin-top: 20px;
+  font-size: 15px;
+}
+.preference p {
+  margin: 4px 0 0;
+  text-wrap: pretty;
+}
+#verification .notes p + h3 {
+  margin-top: 26px;
+}
 @media (max-width: 500px) {
   .verdict {
     display: block;

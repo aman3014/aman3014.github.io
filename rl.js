@@ -272,6 +272,13 @@ function verifyRoute() {
     reason =
       "Both requirements met. The route visits the lake and covers exactly 8 km.";
   byId("reason").textContent = reason;
+
+  // Scenery is a preference, so it never changes the route reward.
+  byId("opinion").textContent = stops.includes("ridge")
+    ? "One hiker loves the sweeping views from the ridge. Another prefers the quiet of the lakeshore."
+    : visited
+      ? "One hiker would stop for the reflections on the lake. Another would trade them for the view from the ridge."
+      : "One hiker might love the forest on the direct trail. Another might miss the open views by the lake.";
 }
 
 for (const button of routes) {
