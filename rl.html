@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning from rewards — Aman Bansal’s RL lab</title>
+    <meta
+      name="description"
+      content="Train a hiker, bend a PPO curve and compare groups of trails. An interactive guide to REINFORCE, PPO and GRPO, with the original papers."
+    />
+    <link rel="canonical" href="https://aman3014.github.io/rl.html" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css?v=unified1" />
+    <link rel="stylesheet" href="/type.css" />
+    <link rel="stylesheet" href="/rl.css?v=1" />
+    <script type="module" src="/site.js?v=lab1"></script>
+    <script type="module" src="/rl.js?v=1"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="mark" href="/" aria-label="Aman Bansal home"
+        >ab<span>.</span></a
+      >
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <span class="eyebrow">Reinforcement learning</span>
+        <h1>Learning from <em>rewards</em></h1>
+        <p>
+          Three trails, one decision. How does a hiker learn which way to go?
+        </p>
+        <nav aria-label="Jump to an algorithm">
+          <a href="#reinforce"><span>01</span> REINFORCE</a>
+          <a href="#ppo"><span>02</span> PPO</a>
+          <a href="#grpo"><span>03</span> GRPO</a>
+        </nav>
+      </header>
+      <noscript
+        >Turn on JavaScript to run the experiments. The explanations and papers
+        are available below.</noscript
+      >
+      <section id="reinforce">
+        <div class="story">
+          <div class="setup">
+            <span class="eyebrow">01 &nbsp; / &nbsp; 1992</span>
+            <h2>REINFORCE</h2>
+            <h3>Which trail should I take?</h3>
+            <p>
+              The hiker’s <strong>policy</strong> assigns a probability to each
+              trail. All three start equally likely. Pick one or let the hiker
+              choose.
+            </p>
+          </div>
+          <div class="notes">
+            <p>
+              REINFORCE makes a sampled trail more likely after a positive
+              reward and less likely after a negative one. For the same choice,
+              a larger absolute reward gives a stronger push.
+            </p>
+            <p class="try">
+              Train for 25 hikes, then reset and repeat. Does the hiker always
+              discover the summit?
+            </p>
+            <details>
+              <summary>See the update rule</summary>
+              <p>
+                Each trail has a score, or logit, <i>z</i>. A softmax turns the
+                scores into probabilities <i>p</i>. After taking trail <i>a</i>,
+                we update every score.
+              </p>
+              <div class="equation">Δzᵢ = η R (1[i = a] − pᵢ)</div>
+              <p>
+                The indicator is 1 for the chosen trail and 0 otherwise. Here
+                the learning rate η is 0.25 and the reward R is the entire
+                return. This is a one-step policy gradient with no baseline.
+              </p>
+              <p>
+                Picking a trail forces a single example. Sampling draws from the
+                current policy, as in on-policy training.
+              </p>
+            </details>
+            <a class="paper" href="https://doi.org/10.1007/BF00992696"
+              >Williams (1992) · Original paper ↗</a
+            >
+          </div>
+        </div>
+        <div class="experiment" id="hike">
+          <div
+            class="landscape"
+            role="group"
+            aria-label="Choose a trail to demonstrate one update"
+          >
+            <svg viewBox="0 0 640 370" aria-hidden="true">
+              <defs>
+                <path
+                  id="lake"
+                  d="M320 339Q302 295 243 307T165 282Q151 264 110 245"
+                />
+                <path
+                  id="summit"
+                  d="M320 339C373 293 267 290 310 261S399 231 348 208 294 197 325 173 293 154 309 125L327 54"
+                />
+                <path id="dead-end" d="M320 339Q353 288 435 289T511 226" />
+              </defs>
+              <g class="tracks">
+                <use href="#lake" />
+                <use href="#summit" />
+                <use href="#dead-end" />
+              </g>
+              <g class="dashes">
+                <use href="#lake" />
+                <use href="#summit" />
+                <use href="#dead-end" />
+              </g>
+              <path id="traveled" />
+              <circle
+                cx="320"
+                cy="339"
+                r="8"
+                fill="#143d32"
+                stroke="#fff8e6"
+                stroke-width="4"
+              />
+              <circle
+                id="walker"
+                cx="320"
+                cy="339"
+                r="8"
+                fill="#c14b21"
+                stroke="#fff8e6"
+                stroke-width="4"
+              />
+            </svg>
+            <button type="button" data-route="0">Lake <b>+1</b></button>
+            <button type="button" data-route="1">Summit <b>+3</b></button>
+            <button type="button" data-route="2">Dead end <b>−1</b></button>
+          </div>
+          <div class="controls">
+            <div class="policy-label">
+              <strong>Next hike</strong><span id="hikes">0 hikes</span>
+            </div>
+            <div id="policy"></div>
+            <div class="actions">
+              <button class="button" id="sample">Sample a hike</button>
+              <button class="secondary" id="train">Train × 25</button>
+              <button class="reset" id="reset">Reset</button>
+            </div>
+            <p class="result" id="outcome" role="status">
+              Each trail starts with a one-in-three chance.
+            </p>
+          </div>
+        </div>
+      </section>
+      <aside class="bridge" aria-labelledby="baseline-title">
+        <div>
+          <span class="eyebrow">From reward to advantage</span>
+          <h2 id="baseline-title">Is +1 a good result?</h2>
+          <p>
+            It depends on what you expected. A <strong>baseline</strong> is a
+            point of comparison. Subtract it from the reward to get the
+            <strong>advantage</strong> for this one-step hike.
+          </p>
+        </div>
+        <div>
+          <label for="baseline"
+            >Expected reward <output for="baseline" id="prediction"></output
+          ></label>
+          <input
+            id="baseline"
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            value="0"
+          />
+          <p id="advantage" role="status"></p>
+        </div>
+      </aside>
+      <section id="ppo">
+        <div class="story">
+          <div class="setup">
+            <span class="eyebrow">02 &nbsp; / &nbsp; 2017</span>
+            <h2>PPO</h2>
+            <h3>How far is too far?</h3>
+            <p>
+              Proximal Policy Optimization can reuse the same batch of hikes for
+              several updates. The policy that collected them stays fixed as a
+              reference.
+            </p>
+            <p>
+              Suppose we took the lake trail. Its
+              <strong>probability ratio</strong> is its new probability divided
+              by its old one. A ratio of 1 means no change.
+            </p>
+          </div>
+          <div class="notes">
+            <p>
+              PPO-Clip stops giving extra credit for moving too far in the
+              helpful direction. The ratio can still move beyond the shaded
+              band.
+            </p>
+            <p class="try">
+              Drag the ratio past 1.2. Then raise the expected reward above +1
+              and try going below 0.8.
+            </p>
+            <details>
+              <summary>See the clipped objective</summary>
+              <div class="equation">
+                r = π<sub>new</sub>(lake) / π<sub>old</sub>(lake)
+              </div>
+              <div class="equation">L = min(rA, clip(r, 1 − ε, 1 + ε) A)</div>
+              <p>
+                We maximise this contribution. A is the advantage and ε is 0.2.
+                Positive A flattens the upper end of the curve. Negative A
+                flattens the lower end.
+              </p>
+              <p>
+                Here the old probability is ⅓. This plot isolates one sample’s
+                policy objective. A typical actor-critic implementation learns
+                the baseline with a value network and averages over a batch.
+              </p>
+            </details>
+            <a class="paper" href="https://arxiv.org/abs/1707.06347"
+              >Schulman et al. (2017) · Original paper ↗</a
+            >
+          </div>
+        </div>
+        <div class="experiment controls" id="clip">
+          <div class="policy-label">
+            <strong>Lake trail · reward +1</strong
+            ><span id="clip-advantage"></span>
+          </div>
+          <div class="legend">
+            <span>PPO objective</span><span>Unclipped</span>
+          </div>
+          <svg
+            id="curve"
+            viewBox="0 0 440 248"
+            role="img"
+            aria-label="PPO objective versus the new-to-old probability ratio"
+          >
+            <rect x="174" y="22" width="124" height="182" fill="#e5eede" />
+            <path
+              d="M50 22H422M50 113H422M50 204H422"
+              stroke="#cdd8cf"
+              fill="none"
+            />
+            <path
+              d="M174 22V204M298 22V204"
+              stroke="#a6b9a9"
+              stroke-dasharray="4 4"
+            />
+            <g id="y-ticks" text-anchor="end">
+              <text x="41" y="26" />
+              <text x="41" y="117" />
+              <text x="41" y="208" />
+            </g>
+            <g text-anchor="middle">
+              <text x="50" y="228">0.4</text>
+              <text x="174" y="228">0.8</text>
+              <text x="236" y="228">1</text>
+              <text x="298" y="228">1.2</text>
+              <text x="422" y="228">1.6</text>
+            </g>
+            <path
+              id="raw"
+              fill="none"
+              stroke="#ad4a28"
+              stroke-width="3"
+              stroke-dasharray="5 6"
+            />
+            <path
+              id="clipped"
+              fill="none"
+              stroke="#20563f"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <path id="cursor" stroke="#192d26" stroke-dasharray="3 3" />
+            <circle
+              id="point"
+              r="7"
+              fill="#20563f"
+              stroke="white"
+              stroke-width="2.5"
+            />
+          </svg>
+          <label for="ratio"
+            >Probability ratio <output id="ratio-value" for="ratio"></output
+          ></label>
+          <input
+            type="range"
+            id="ratio"
+            min="0.4"
+            max="1.6"
+            step="0.01"
+            value="1.4"
+          />
+          <label for="estimate"
+            >Expected reward <output for="estimate" id="estimate-value"></output
+          ></label>
+          <input
+            id="estimate"
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            value="0"
+          />
+          <p class="result" id="clip-result" role="status"></p>
+        </div>
+      </section>
+      <section id="grpo">
+        <div class="story">
+          <div class="setup">
+            <span class="eyebrow">03 &nbsp; / &nbsp; 2024</span>
+            <h2>GRPO</h2>
+            <h3>What if we compare hikes?</h3>
+            <p>
+              Group Relative Policy Optimization samples several answers to the
+              same prompt. Think of four hikers starting from the same trailhead
+              with the same policy.
+            </p>
+          </div>
+          <div class="notes">
+            <p>
+              Each hike is scored against its group. The mean reward becomes the
+              baseline, and the spread of rewards sets the scale. That replaces
+              a separate model, called a critic, that would predict the expected
+              reward.
+            </p>
+            <p class="try">
+              Keep one lake result fixed. Change the other three to summits,
+              then to dead ends. Watch the lake’s advantage flip.
+            </p>
+            <details>
+              <summary>See the group calculation</summary>
+              <div class="equation">Aᵢ = (Rᵢ − mean(R)) / std(R)</div>
+              <p>
+                We use the population standard deviation of these four rewards.
+                If all are equal we assign zero advantage. These bars are
+                training weights, not probability changes.
+              </p>
+              <p>
+                In the original outcome-supervised algorithm, each token of an
+                answer shares that answer’s advantage. GRPO uses a clipped ratio
+                like PPO and adds a penalty for drifting from a reference model.
+                This experiment isolates the advantage calculation.
+              </p>
+            </details>
+            <a class="paper" href="https://arxiv.org/abs/2402.03300"
+              >Shao et al. (2024) · DeepSeekMath §4 ↗</a
+            >
+          </div>
+        </div>
+        <div class="experiment controls" id="group">
+          <div class="policy-label">
+            <strong>Four hikes</strong
+            ><button id="restore" class="reset">Reset</button>
+          </div>
+          <p class="group-guide">
+            Change any trail or sample four new hikes with equal odds for each
+            trail.
+          </p>
+          <div class="group-row columns" aria-hidden="true">
+            <span>Trail</span><span>Reward</span><span>Advantage</span>
+          </div>
+          <div id="members"></div>
+          <div class="stats">
+            <span>Mean <b id="mean"></b></span
+            ><span>Std. dev. <b id="sd"></b></span>
+          </div>
+          <div class="actions">
+            <button class="button" id="resample">Sample a group</button>
+            <button class="secondary" id="equal">All lake</button>
+          </div>
+          <p class="result" id="group-result" role="status"></p>
+        </div>
+      </section>
+      <aside class="closing">
+        <h2>From trails to <em>tokens</em></h2>
+        <p>
+          A language model makes a choice at every token. A whole answer can
+          receive a single reward, just as a hike gets a score at the end. The
+          hard part is deciding which choices deserve credit.
+        </p>
+        <p>
+          REINFORCE shows how a reward changes a policy. PPO limits the
+          incentive to move too far on one batch. GRPO uses other answers to the
+          same question to estimate advantage.
+        </p>
+      </aside>
+    </main>
+    <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>

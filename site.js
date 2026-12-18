@@ -1,6 +1,7 @@
 // Keep the page links and current-page state in one place across the static site.
 const pages = [
   ["/#work", "Work"],
+  ["/rl.html", "RL lab"],
   ["/#journey", "About"],
   ["/atlas.html", "Atlas"],
   ["/hobbies.html", "Cycling"],
