@@ -1,22 +1,69 @@
-import { photos as frames } from "./atlas-photos.js?v=sports1";
+import { photos } from "./atlas-photos.js?v=sports1";
 import { countries, photoNotes } from "./atlas-data.js?v=sports1";
+
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+const byCode = new Map(countries.map((c) => [c.code, c]));
 const pins = countries.flatMap(({ code, places }) =>
   places.filter((p) => p.kind).map((p) => ({ ...p, code })),
 );
 const byId = new Map(pins.map((p) => [p.id, p]));
+// A public landmark or regional stop is enough to place a photo on the globe.
+const frames = photos.map((frame) => {
+  const { lat, lng } =
+    frame.location ??
+    photoNotes.get(frame.placeId) ??
+    byId.get(frame.placeId) ??
+    byCode.get(frame.code);
+  return { ...frame, lat, lng };
+});
 const photoFor = (pin) => frames.find((f) => f.placeId === pin.id);
-let globe, active, region;
+const albumFor = (code) => frames.filter((f) => f.code === code);
 const buttons = new Map();
 const strip = $("#strip");
-const modal = $("dialog");
+const modal = $("#lightbox");
+const directory = $("#directory");
+const modes = [...document.querySelectorAll("#modes button")];
+const activities = $("#activities");
+const mobile = matchMedia("(max-width: 850px)");
+let globe,
+  active,
+  region,
+  activeFrame,
+  currentPhoto,
+  mode = "";
+
 $("#count").textContent =
   countries.length +
   " countries visited · " +
   countries.filter((c) => c.lived).length +
   " lived in";
-let currentPhoto;
+
+function revealStory() {
+  if (mobile.matches) $(".panel").scrollIntoView({ block: "start" });
+  else if ($("main").getBoundingClientRect().top < 0)
+    $("main").scrollIntoView({ block: "start" });
+}
+function revealGlobe() {
+  $("main").scrollIntoView({ block: "start" });
+}
+$("#return").onclick = revealGlobe;
+
+for (const dialog of [directory, modal]) {
+  dialog.querySelector(".close").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) {
+      const box = dialog.getBoundingClientRect();
+      if (
+        e.clientX < box.left ||
+        e.clientX > box.right ||
+        e.clientY < box.top ||
+        e.clientY > box.bottom
+      )
+        dialog.close();
+    }
+  };
+}
 function openPhoto(frame) {
   currentPhoto = frames.indexOf(frame);
   modal.querySelector("small").textContent =
@@ -24,38 +71,63 @@ function openPhoto(frame) {
   modal.querySelector("img").src = frame.src;
   modal.querySelector("img").alt = frame.caption;
   modal.querySelector("p").textContent = frame.caption + " · " + frame.date;
+  $("#photo-place").textContent =
+    "Explore " + byCode.get(frame.code).name + " →";
   if (!modal.open) modal.showModal();
 }
-modal.onclick = (e) => {
-  if (e.target === modal || e.target.closest("[aria-label='Close photo']"))
-    modal.close();
+$("#photo-place").onclick = () => {
+  modal.close();
+  selectFrame(frames[currentPhoto]);
 };
 function stepPhoto(delta) {
-  const frame = frames[(currentPhoto + delta + frames.length) % frames.length];
-  show(frame.code, frame, byId.get(frame.placeId));
-  openPhoto(frame);
+  const index = modal.open ? currentPhoto : frames.indexOf(activeFrame);
+  const next =
+    index < 0 && delta < 0
+      ? frames.length - 1
+      : (index + delta + frames.length) % frames.length;
+  const frame = frames[next];
+  if (modal.open) openPhoto(frame);
+  else selectFrame(frame, false);
 }
-modal.querySelector(".paging button:first-child").onclick = () => stepPhoto(-1);
-modal.querySelector(".paging button:last-child").onclick = () => stepPhoto(1);
+for (const [selector, delta] of [
+  ["#back", -1],
+  ["#forward", 1],
+  [".paging button:first-child", -1],
+  [".paging button:last-child", 1],
+]) {
+  $(selector).onclick = () => stepPhoto(delta);
+}
 modal.onkeydown = (e) => {
   if (e.key === "ArrowRight") stepPhoto(1);
   if (e.key === "ArrowLeft") stepPhoto(-1);
 };
-const modes = [...document.querySelectorAll("#modes button")];
-const activities = $("#activities");
+let swipe;
+modal.ontouchstart = (e) => {
+  swipe = e.touches.length === 1 ? e.touches[0] : null;
+};
+modal.ontouchend = (e) => {
+  if (!swipe) return;
+  const dx = e.changedTouches[0].clientX - swipe.clientX;
+  const dy = e.changedTouches[0].clientY - swipe.clientY;
+  if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5))
+    stepPhoto(dx < 0 ? 1 : -1);
+  swipe = null;
+};
+
 function setMode(kind, filter = "") {
-  globe?.setMode(filter || (kind === "Photos" ? "" : kind));
+  mode = kind;
+  globe?.setMode(filter || kind);
   for (const b of modes)
     b.setAttribute("aria-pressed", b.dataset.kind === kind);
   activities.replaceChildren();
   if (!kind) return;
   if (kind === "Photos") {
     for (const country of sorted) {
-      const photos = frames.filter((f) => f.code === country.code);
-      if (!photos.length) continue;
+      const album = albumFor(country.code);
+      if (!album.length) continue;
       const title = document.createElement("h3");
       title.textContent = country.name;
-      activities.append(title, photoGrid(photos));
+      activities.append(title, photoGrid(album));
     }
     return;
   }
@@ -78,11 +150,9 @@ function setMode(kind, filter = "") {
   }
   for (const country of sorted) {
     const stops = country.places.filter((p) =>
-      kind === "More"
-        ? filter
-          ? p.kind === filter
-          : p.kind && !["Ride", "Hike"].includes(p.kind)
-        : p.kind === kind,
+      kind === "More" && !filter
+        ? p.kind && !["Ride", "Hike"].includes(p.kind)
+        : p.kind === (filter || kind),
     );
     if (!stops.length) continue;
     const group = document.createElement("section");
@@ -94,7 +164,13 @@ function setMode(kind, filter = "") {
     activities.append(group);
   }
 }
-for (const b of modes) b.onclick = () => setMode(b.dataset.kind);
+for (const b of modes)
+  b.onclick = () => {
+    setMode(b.dataset.kind);
+    if (mobile.matches && $("main").getBoundingClientRect().top < 0)
+      revealGlobe();
+    else if (!mobile.matches) revealStory();
+  };
 function placeCard(place, locate = false) {
   const block = document.createElement("div");
   const heading = place.href
@@ -104,7 +180,7 @@ function placeCard(place, locate = false) {
   if (locate) {
     const go = document.createElement("button");
     const photo = photoFor(place);
-    if (photo) {
+    if (photo && (mode || photo !== activeFrame)) {
       const preview = document.createElement("button");
       preview.className = "preview";
       preview.innerHTML = `<img loading="lazy" src="${photo.thumb}" alt="${photo.caption}">`;
@@ -113,50 +189,41 @@ function placeCard(place, locate = false) {
     }
     go.textContent = "Show on globe →";
     go.className = "locate";
-    go.onclick = () => selectPin(byId.get(place.id));
+    go.onclick = () => selectPin(byId.get(place.id), true);
     block.append(go);
   }
   return block;
 }
-function selectPin(pin) {
+function selectPin(pin, locate = false) {
   show(pin.code, photoFor(pin), pin);
-  revealStory();
+  if (locate && mobile.matches) revealGlobe();
+  else revealStory();
+}
+function selectFrame(frame, reveal = true) {
+  show(frame.code, frame, byId.get(frame.placeId));
+  if (reveal) revealStory();
 }
 function show(code, frame, pin) {
   const countryView = !frame && !pin;
-  const album = frames.filter((f) => f.code === code);
+  const album = albumFor(code);
   if (!frame) frame = pin ? photoFor(pin) : album[0];
-  const country = sorted.find((c) => c.code === code);
+  const country = byCode.get(code);
   if (!country) return;
   active = country;
+  activeFrame = frame;
   setMode("");
   const { name, lived, places } = country;
   const story = $("#story");
-  story.innerHTML = `<small>${
-    lived ? "Lived in" : "Visited"
-  } &nbsp; / &nbsp; ${code}</small><h2>${name}</h2>`;
+  story.innerHTML = `<h2>${name}</h2>`;
   const stops = places.filter((p) => p.kind);
-  if (pin) {
-    const feature = placeCard(pin);
-    feature.className = "feature";
-    story.append(feature);
-  } else if (stops.length) {
-    const jump = document.createElement("button");
-    jump.className = "jump";
-    jump.textContent =
-      stops.length === 1
-        ? stops[0].name + " ↓"
-        : `Explore ${stops.length} activities ↓`;
-    jump.onclick = () =>
-      story.querySelector(".stop").scrollIntoView({ block: "start" });
-    story.append(jump);
-  }
   const note = photoNotes.get(frame?.placeId);
   if (frame) {
     const cover = document.createElement("button");
     cover.className = "cover";
+    cover.style.setProperty("--photo", `url("${frame.thumb}")`);
     cover.setAttribute("aria-label", "Enlarge " + frame.caption);
-    cover.innerHTML = `<img src="${frame.src}" alt="${frame.caption}"><span>${frame.caption}<br><small>${frame.date}</small></span>`;
+    cover.innerHTML = `<img src="${frame.src}" alt="${frame.caption}"><span>${frame.caption}<small>${frame.date}</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>`;
     cover.onclick = () => openPhoto(frame);
     story.append(cover);
     if (note) {
@@ -171,10 +238,20 @@ function show(code, frame, pin) {
       story.append(caption);
     }
   }
-  if (album.length > 1 || (!frame && album.length)) {
-    const gallery = photoGrid(album, frame);
-    story.append(gallery);
+  if (pin) {
+    const feature = placeCard(pin);
+    feature.className = "feature";
+    story.append(feature);
+  } else if (stops.length > 1) {
+    const jump = document.createElement("button");
+    jump.className = "jump";
+    jump.textContent = `Explore ${stops.length} activities ↓`;
+    jump.onclick = () =>
+      story.querySelector(".stop").scrollIntoView({ block: "start" });
+    story.append(jump);
   }
+  if (album.length > 1 || (!frame && album.length))
+    story.append(photoGrid(album, frame));
   for (const place of places) {
     if (pin && pin.id === place.id) continue;
     const block = placeCard(place, Boolean(place.kind));
@@ -186,6 +263,7 @@ function show(code, frame, pin) {
     }
     story.append(block);
   }
+  if (!album.length && !places.length) nearbyAlbums(country, story);
   for (const [id, b] of buttons) b.setAttribute("aria-pressed", id === code);
   for (const b of strip.children)
     b.setAttribute("aria-pressed", b.dataset.id === frame?.id);
@@ -193,21 +271,43 @@ function show(code, frame, pin) {
   if (selected)
     strip.scrollLeft =
       selected.offsetLeft - (strip.clientWidth - selected.clientWidth) / 2;
-  $("#position").textContent =
-    String(sorted.indexOf(country) + 1).padStart(2, "0") +
-    " / " +
-    sorted.length;
+  const number = String(sorted.indexOf(country) + 1).padStart(2, "0");
+  $("#position").textContent = `${
+    lived ? "Lived in" : "Visited"
+  } · ${number} / ${sorted.length}`;
   const key = countryView
     ? code
     : pin && (!frame || frame === photoFor(pin))
       ? pin.id
       : frame?.id ?? code;
   history.replaceState(null, "", "#" + key);
-  const target = pin ?? frame?.location ?? note ?? byId.get(frame?.placeId);
-  region =
-    countryView && target ? { lat: target.lat, lng: target.lng } : target;
-  $("#memory").textContent = pin?.name ?? frame?.caption ?? country.name;
+  region = pin ?? (frame && { lat: frame.lat, lng: frame.lng });
+  $("#memory").textContent = pin?.name ?? country.name;
   globe?.focus(code, region);
+}
+// Offer the closest albums when the selected country has no photos yet.
+function nearbyAlbums(country, story) {
+  const distance = (c) =>
+    Math.hypot(
+      c.lat - country.lat,
+      (c.lng - country.lng) * Math.cos((country.lat * Math.PI) / 180),
+    );
+  const nearby = countries
+    .filter((c) => albumFor(c.code).length)
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, 3);
+  const heading = document.createElement("h3");
+  heading.textContent = "Nearby albums";
+  story.append(heading);
+  for (const c of nearby) {
+    const btn = document.createElement("button");
+    btn.className = "nearby";
+    btn.innerHTML = `<img src="${albumFor(c.code)[0].thumb}" alt="">${
+      c.name
+    } →`;
+    btn.onclick = () => buttons.get(c.code).click();
+    story.append(btn);
+  }
 }
 function photoGrid(photos, selected) {
   const gallery = document.createElement("div");
@@ -226,40 +326,46 @@ $("#memory").onclick = () => {
 $("#all-photos").textContent = frames.length + " photos ↗";
 $("#all-photos").onclick = () => {
   setMode("Photos");
-  $(".panel").scrollIntoView({ block: "start" });
+  revealStory();
 };
 function thumbnail(frame) {
   const btn = document.createElement("button");
   btn.dataset.id = frame.id;
   btn.innerHTML = `<img loading="lazy" alt="${frame.caption}" src="${frame.thumb}">`;
   btn.title = frame.caption;
-  btn.onclick = () => {
-    show(frame.code, frame, byId.get(frame.placeId));
-    revealStory();
-  };
+  btn.onclick = () => selectFrame(frame);
   return btn;
 }
-function revealStory() {
-  $(".panel").scrollIntoView({ block: "start" });
-}
-for (const frame of frames) {
-  strip.append(thumbnail(frame));
-}
+for (const frame of frames) strip.append(thumbnail(frame));
 for (const country of sorted) {
   const button = document.createElement("button");
   button.textContent = country.name;
   button.onclick = () => {
+    if (directory.open) directory.close();
     show(country.code);
     revealStory();
   };
   buttons.set(country.code, button);
   $("#countries").append(button);
 }
-$("input").oninput = (e) => {
+const search = $("#directory input");
+function filterCountries() {
+  const query = search.value.trim().toLowerCase();
   for (const button of buttons.values())
-    button.hidden = !button.textContent
-      .toLowerCase()
-      .includes(e.target.value.trim().toLowerCase());
+    button.hidden = !button.textContent.toLowerCase().includes(query);
+  $("#empty").hidden = Boolean($("#countries button:not([hidden])"));
+}
+search.oninput = filterCountries;
+search.onkeydown = (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  $("#countries button:not([hidden])")?.click();
+};
+$("#find").onclick = $("#destinations").onclick = () => {
+  search.value = "";
+  filterCountries();
+  directory.showModal();
+  directory.scrollTop = 0;
 };
 function move(delta) {
   show(
@@ -270,6 +376,8 @@ function move(delta) {
 $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
 $("#reset").onclick = () => globe?.reset();
+$("#in").onclick = () => globe?.zoom(1.35);
+$("#out").onclick = () => globe?.zoom(1 / 1.35);
 const hash = location.hash === "#lisbon" ? "PT" : location.hash.slice(1);
 // Older links to former activity markers now open the corresponding photo.
 const initial = frames.find(
@@ -282,25 +390,22 @@ show(
   initialPin,
 );
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=sports1");
+  const { createGlobe } = await import("./atlas-globe.js?v=field1");
   globe = await createGlobe(
     $("canvas"),
     countries,
     (code, pin) => {
       if (pin) selectPin(pin);
-      else {
-        show(code);
-        revealStory();
-      }
+      else buttons.get(code).click();
     },
     pins,
+    frames,
+    openPhoto,
   );
   globe.focus(active.code, region);
-  const mode = $("#modes [aria-pressed=true]").dataset.kind;
-  if (mode && mode !== "Photos")
-    globe.setMode($("#activities select")?.value || mode);
+  if (mode) globe.setMode($("#activities select")?.value || mode);
 } catch (error) {
   console.error(error);
   $(".planet").textContent = "Explore destinations using the country list.";
-  $("#reset").hidden = true;
+  $(".controls").hidden = true;
 }

@@ -131,46 +131,48 @@ function layoutBadges(groups, w, h) {
   }
   return placed;
 }
-function activityOverlay(canvas, activities, onSelect) {
-  const stops = activities.map((activity) => ({
+function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
+  const project = (activity) => ({
     activity,
     point: new T.Vector3().setFromSphericalCoords(
       1,
       rad(90 - activity.lat),
       rad(activity.lng),
     ),
-  }));
+  });
+  const stops = activities.map(project);
+  const shots = photos
+    .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng))
+    .map(project);
   const layer = document.createElement("div");
   layer.className = "sport-pins";
-  layer.innerHTML = `<style>
-    .sport-pins{position:absolute;inset:0;pointer-events:none}
-    .sport-pins button{pointer-events:auto;display:flex;align-items:center;gap:6px;color:white;font:600 13px system-ui}
-    .sport-pins .badge{position:absolute;transform:translate(-50%,-50%);background:#082126f5;padding:7px;border:1.5px solid var(--accent);border-radius:32px;box-shadow:0 2px 8px #02171faa}
-    .sport-pins .badge:hover,.sport-pins .badge:focus-visible,.sport-pins .badge[aria-expanded=true]{background:#195052;outline:2px solid #fff;outline-offset:2px;z-index:1}
-    .sport-pins .badge span{padding-right:3px}
-    .sport-pins .leader{position:absolute;width:1.25px;opacity:.78;transform-origin:top;background:var(--accent);filter:drop-shadow(0 0 2px #112b33)}
-    .sport-pins .leader::after{content:"";position:absolute;left:-2px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:var(--accent);outline:1px solid #07252b}
-    .sport-pins .choices{position:absolute;z-index:3;width:max-content;max-width:min(280px,96%);max-height:80%;overflow:auto;pointer-events:auto;background:#051c20fa;color:#fff;border:1px solid #679c96;border-radius:12px;box-shadow:0 6px 20px #00151666;padding:5px}
-    .sport-pins .choices button{text-align:left;width:100%;padding:8px;border-radius:7px}
-    .sport-pins .choices button:hover,.sport-pins .choices button:focus-visible{background:#164446}
-    .sport-pins .choices svg{flex:none}
-  </style>`;
   const menu = document.createElement("div");
   menu.className = "choices";
   menu.hidden = true;
-  layer.append(menu);
+  const peek = document.createElement("div");
+  peek.className = "peek";
+  peek.hidden = true;
+  peek.setAttribute("aria-hidden", "true");
+  layer.append(menu, peek);
   canvas.after(layer);
   let kind = "",
-    expanded;
+    expanded,
+    previewAnchor;
   const badges = new Map();
+  function hidePreview() {
+    previewAnchor = null;
+    peek.hidden = true;
+  }
   function close() {
+    hidePreview();
     menu.hidden = true;
     expanded?.setAttribute("aria-expanded", "false");
     expanded = null;
   }
   function choose(item) {
     close();
-    onSelect(item.code, item);
+    if (kind === "Photos") onPhoto(item);
+    else onSelect(item.code, item);
   }
   function open(b, items) {
     if (expanded === b) {
@@ -187,13 +189,20 @@ function activityOverlay(canvas, activities, onSelect) {
     menu.replaceChildren(
       ...items.map((item) => {
         const option = document.createElement("button");
-        option.innerHTML = icon(item.kind);
-        option.append(item.name);
+        if (kind === "Photos") option.append(thumbnail(item), item.caption);
+        else {
+          option.innerHTML = icon(item.kind);
+          option.append(item.name);
+        }
         option.onclick = () => choose(item);
         return option;
       }),
     );
     menu.hidden = false;
+    positionPopup(menu, b);
+    menu.firstChild.focus({ preventScroll: true });
+  }
+  function positionPopup(menu, b) {
     menu.style.left =
       T.MathUtils.clamp(
         b.offsetLeft - menu.offsetWidth / 2,
@@ -209,7 +218,6 @@ function activityOverlay(canvas, activities, onSelect) {
         0,
         layer.clientHeight - menu.offsetHeight,
       ) + "px";
-    menu.firstChild.focus({ preventScroll: true });
   }
   layer.onkeydown = (e) => {
     if (e.key === "Escape") {
@@ -221,6 +229,38 @@ function activityOverlay(canvas, activities, onSelect) {
   layer.onfocusout = (e) => {
     if (!layer.contains(e.relatedTarget)) close();
   };
+  function thumbnail(photo) {
+    const image = new Image();
+    image.alt = "";
+    image.src = photo.thumb;
+    return image;
+  }
+  function makeDot(items) {
+    const b = document.createElement("button");
+    const label =
+      items[0].caption +
+      (items.length > 1 ? " + " + (items.length - 1) + " more" : "");
+    b.className = "pearl";
+    b.setAttribute("aria-label", label);
+    if (items.length > 1) b.setAttribute("aria-expanded", "false");
+    function preview() {
+      if (expanded) return;
+      previewAnchor = b;
+      peek.replaceChildren(thumbnail(items[0]), label);
+      peek.hidden = false;
+      positionPopup(peek, b);
+    }
+    b.onpointerenter = (e) => {
+      if (e.pointerType !== "touch") preview();
+    };
+    b.onfocus = preview;
+    b.onpointerleave = b.onblur = () => {
+      if (previewAnchor === b) hidePreview();
+    };
+    b.onclick = () => open(b, items);
+    layer.append(b);
+    return { b };
+  }
   function makeBadge(items) {
     const b = document.createElement("button");
     const type = items.every((i) => i.kind === items[0].kind)
@@ -249,33 +289,40 @@ function activityOverlay(canvas, activities, onSelect) {
       h = canvas.clientHeight;
     const scale = (h * camera.zoom) / (2 * camera.top);
     const groups = [];
-    for (const { activity, point } of stops) {
+    const photoMode = kind === "Photos";
+    for (const { activity, point } of photoMode ? shots : stops) {
       if (kind === "More") {
         if (activity.kind === "Ride" || activity.kind === "Hike") continue;
-      } else if (kind && kind !== activity.kind) continue;
+      } else if (!photoMode && kind && kind !== activity.kind) continue;
       const p = point.clone().applyQuaternion(rotation);
       if (p.z < 0.12) continue;
       const x = w / 2 + p.x * scale,
         y = h / 2 - p.y * scale;
-      if (x < 0 || x > w || y < 0 || y > h) continue;
+      const inset = photoMode ? 12 : 4;
+      if (x < inset || x > w - inset || y < inset || y > h - inset) continue;
       // Group by projected distance so nearby trails split apart when zoomed.
-      const group = groups.find(
-        (g) =>
-          g.items[0].kind === activity.kind &&
-          Math.abs(g.x - x) < 56 &&
-          Math.abs(g.y - y) < 43,
+      const group = groups.find((g) =>
+        photoMode
+          ? Math.hypot(g.x - x, g.y - y) < 28
+          : g.items[0].kind === activity.kind &&
+            Math.abs(g.x - x) < 56 &&
+            Math.abs(g.y - y) < 43,
       );
       if (group) group.items.push(activity);
       else groups.push({ x, y, items: [activity] });
     }
     const visible = new Set();
-    for (const { x, y, items, left, top } of layoutBadges(groups, w, h)) {
-      const key = items.map((a) => a.id).join("/");
+    const positioned = photoMode ? groups : layoutBadges(groups, w, h);
+    for (const { x, y, items, left = x, top = y } of positioned) {
+      const key =
+        (photoMode ? "photo:" : "sport:") + items.map((a) => a.id).join("/");
       visible.add(key);
-      if (!badges.has(key)) badges.set(key, makeBadge(items));
+      if (!badges.has(key))
+        badges.set(key, photoMode ? makeDot(items) : makeBadge(items));
       const { b, line } = badges.get(key);
       b.style.left = left + "px";
       b.style.top = top + "px";
+      if (!line) continue;
       line.style.left = b.style.left;
       line.style.top = b.style.top;
       line.style.transform = "rotate(" + Math.atan2(left - x, y - top) + "rad)";
@@ -283,15 +330,25 @@ function activityOverlay(canvas, activities, onSelect) {
     }
     for (const [key, { b, line }] of badges)
       if (!visible.has(key)) {
-        if (expanded === b) close();
+        if (expanded === b || previewAnchor === b) close();
         b.remove();
-        line.remove();
+        line?.remove();
         badges.delete(key);
       }
+    if (previewAnchor) {
+      if (previewAnchor.matches(":hover, :focus-visible"))
+        positionPopup(peek, previewAnchor);
+      else hidePreview();
+    }
+    if (expanded) positionPopup(menu, expanded);
   }
   return {
+    layer,
     draw,
     close,
+    get photoMode() {
+      return kind === "Photos";
+    },
     filter(value) {
       kind = value;
       close();
@@ -304,6 +361,8 @@ export async function createGlobe(
   countries,
   onSelect,
   activities = [],
+  photos = [],
+  onPhoto = (photo) => onSelect(photo.code),
 ) {
   const { texture, pick } = await geography(countries);
   const renderer = new T.WebGLRenderer({
@@ -348,31 +407,33 @@ export async function createGlobe(
   halo.position.z = -1.1;
   scene.add(halo);
 
-  const pins = countries.map((country) => {
-    const anchor = new T.Group();
-    const position = new T.Vector3().setFromSphericalCoords(
-      1.003,
-      rad(90 - country.lat),
-      rad(country.lng),
-    );
-    const dot = new T.Mesh(
-      new T.CircleGeometry(0.012, 24),
-      new T.MeshBasicMaterial({ color: 0xffdc94 }),
-    );
-    const backing = new T.Mesh(
-      new T.CircleGeometry(0.018, 24),
-      new T.MeshBasicMaterial({ color: 0x123536 }),
-    );
-    backing.position.z = -0.001;
-    const ring = new T.Mesh(
-      new T.RingGeometry(0.035, 0.042, 48),
-      new T.MeshBasicMaterial({ color: 0xffffee }),
-    );
-    anchor.add(backing, dot, ring);
-    scene.add(anchor);
-    return { country, anchor, position, ring };
-  });
-  const markers = activityOverlay(canvas, activities, onSelect);
+  // The highlighted country is the only persistent pin. All country shapes
+  // remain independently selectable through the map texture.
+  const anchor = new T.Group();
+  const position = new T.Vector3();
+  const dot = new T.Mesh(
+    new T.CircleGeometry(0.012, 24),
+    new T.MeshBasicMaterial({ color: 0xffdc94 }),
+  );
+  const backing = new T.Mesh(
+    new T.CircleGeometry(0.018, 24),
+    new T.MeshBasicMaterial({ color: 0x123536 }),
+  );
+  backing.position.z = -0.001;
+  const ring = new T.Mesh(
+    new T.RingGeometry(0.035, 0.042, 48),
+    new T.MeshBasicMaterial({ color: 0xffffee }),
+  );
+  anchor.add(backing, dot, ring);
+  scene.add(anchor);
+
+  const markers = activityOverlay(
+    canvas,
+    activities,
+    onSelect,
+    photos,
+    onPhoto,
+  );
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   const home = new T.Vector3(-0.32, 0.54, 1);
   const view = home.clone(),
@@ -384,18 +445,13 @@ export async function createGlobe(
     lastTime = now;
     view.lerp(target, reduced.matches ? 1 : 1 - Math.exp(-6 * dt));
     world.rotation.set(view.y, view.x, 0);
+    canvas.parentElement.classList.toggle("zoomed", view.z > 1.1);
     camera.zoom = view.z;
     camera.updateProjectionMatrix();
-    for (const { country, anchor, position, ring } of pins) {
-      const selected = country.code === active;
-      anchor.position.copy(position).applyQuaternion(world.quaternion);
-      anchor.visible =
-        anchor.position.z > 0.05 &&
-        (selected || country.places?.length > 0 || view.z > 2);
-      anchor.position.z += 0.06;
-      anchor.scale.setScalar((selected ? 1.35 : 0.88) / view.z);
-      ring.visible = selected;
-    }
+    anchor.position.copy(position).applyQuaternion(world.quaternion);
+    anchor.visible = !!active && !markers.photoMode && anchor.position.z > 0.05;
+    anchor.position.z += 0.06;
+    anchor.scale.setScalar(1.35 / view.z);
     markers.draw(world.quaternion, camera);
     renderer.render(scene, camera);
     if (view.distanceTo(target) > 0.0001) invalidate();
@@ -423,13 +479,11 @@ export async function createGlobe(
     const country = location ?? countries.find((c) => c.code === code);
     if (!country) return;
     active = code;
-    pins
-      .find((pin) => pin.country.code === code)
-      .position.setFromSphericalCoords(
-        1.003,
-        rad(90 - country.lat),
-        rad(country.lng),
-      );
+    position.setFromSphericalCoords(
+      1.003,
+      rad(90 - country.lat),
+      rad(country.lng),
+    );
     const yaw = -rad(country.lng);
     const turns = Math.round((view.x - yaw) / (2 * Math.PI));
     target.set(
@@ -446,6 +500,15 @@ export async function createGlobe(
     target.x += 2 * Math.PI * Math.round((view.x - home.x) / (2 * Math.PI));
     invalidate();
   }
+  function zoom(factor) {
+    if (!Number.isFinite(factor) || factor <= 0) return false;
+    const next = T.MathUtils.clamp(target.z * factor, 0.85, 5);
+    if (next === target.z) return false;
+    markers.close();
+    target.z = next;
+    invalidate();
+    return true;
+  }
   const ray = new T.Raycaster();
   function hit(e) {
     const rect = canvas.getBoundingClientRect();
@@ -456,19 +519,16 @@ export async function createGlobe(
     ray.setFromCamera(pointer, camera);
     const contact = ray.intersectObject(sphere)[0];
     if (!contact) return;
-    let nearest,
-      limit = ((12 * 2 * camera.top) / (rect.height * camera.zoom)) ** 2;
-    for (const { country, anchor } of pins) {
-      if (!anchor.visible) continue;
-      const d =
-        (contact.point.x - anchor.position.x) ** 2 +
-        (contact.point.y - anchor.position.y) ** 2;
-      if (d < limit) {
-        limit = d;
-        nearest = country.code;
-      }
-    }
-    return nearest ?? pick(contact.uv);
+    const radius = (12 * 2 * camera.top) / (rect.height * camera.zoom);
+    if (
+      anchor.visible &&
+      Math.hypot(
+        contact.point.x - anchor.position.x,
+        contact.point.y - anchor.position.y,
+      ) < radius
+    )
+      return active;
+    return pick(contact.uv);
   }
   let drag;
   const touches = new Map();
@@ -480,6 +540,8 @@ export async function createGlobe(
       Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
     );
   }
+  // Keep a moving cluster in place while its picker is open.
+  markers.layer.addEventListener("pointerdown", () => target.copy(view));
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, e);
@@ -489,17 +551,19 @@ export async function createGlobe(
     }
     if (!e.isPrimary) return;
     target.copy(view);
-    drag = { x: e.clientX, y: e.clientY, origin: view.clone(), moved: false };
+    drag = {
+      x: e.clientX,
+      y: e.clientY,
+      origin: view.clone(),
+      moved: false,
+      lastMove: e.timeStamp,
+      velocity: 0,
+    };
   };
   canvas.onpointermove = (e) => {
     if (touches.has(e.pointerId)) touches.set(e.pointerId, e);
     if (pinch && touches.size === 2) {
-      target.z = T.MathUtils.clamp(
-        (pinch.zoom * span()) / pinch.start,
-        0.85,
-        5,
-      );
-      invalidate();
+      zoom((pinch.zoom * span()) / (pinch.start * target.z));
       return;
     }
     if (!e.isPrimary) return;
@@ -515,6 +579,13 @@ export async function createGlobe(
     const speed =
       2.6 / Math.min(canvas.clientWidth, canvas.clientHeight) / view.z;
     target.x = drag.origin.x + dx * speed;
+    const elapsed = e.timeStamp - drag.lastMove;
+    drag.velocity = T.MathUtils.lerp(
+      elapsed > 85 ? 0 : drag.velocity,
+      ((target.x - view.x) * 1000) / Math.max(8, elapsed),
+      0.55,
+    );
+    drag.lastMove = e.timeStamp;
     target.y = T.MathUtils.clamp(
       drag.origin.y + dy * speed,
       -Math.PI / 2,
@@ -528,6 +599,14 @@ export async function createGlobe(
     if (!drag.moved) {
       const code = hit(e);
       if (code) onSelect(code);
+    } else if (
+      !reduced.matches &&
+      e.timeStamp - drag.lastMove < 85 &&
+      Math.abs(drag.velocity) > 2
+    ) {
+      // Let the same easing used for fly-to take over after a quick flick.
+      target.x += T.MathUtils.clamp(drag.velocity * 0.42, -9, 9);
+      invalidate();
     }
     drag = null;
     canvas.style.cursor = "grab";
@@ -540,21 +619,14 @@ export async function createGlobe(
   canvas.addEventListener(
     "wheel",
     (e) => {
-      const zoom = T.MathUtils.clamp(
-        target.z * Math.exp(-e.deltaY * 0.0016),
-        0.85,
-        5,
-      );
-      if (zoom === target.z) return;
-      e.preventDefault();
-      target.z = zoom;
-      invalidate();
+      if (zoom(Math.exp(-e.deltaY * 0.0016))) e.preventDefault();
     },
     { passive: false },
   );
   return {
     focus,
     reset,
+    zoom,
     setMode(kind) {
       markers.filter(kind);
       invalidate();
