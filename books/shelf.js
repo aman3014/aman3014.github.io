@@ -3,7 +3,6 @@ const books = [
   {
     title: "“Surely You’re Joking, Mr. Feynman!”",
     author: "Richard P. Feynman",
-    note: "A physicist picks locks, plays the bongos and keeps asking why.",
     slug: "36603020-surely-you-re-joking-mr-feynman",
     binding: [
       "#183f4c",
@@ -16,7 +15,6 @@ const books = [
   {
     title: "L’Étranger",
     author: "Albert Camus",
-    note: "A man goes on trial for murder. The court seems just as interested in how he grieved.",
     slug: "15688.L_tranger",
     ratio: 0.608,
     binding: [
@@ -30,7 +28,6 @@ const books = [
   {
     title: "Sapiens",
     author: "Yuval Noah Harari",
-    note: "How did strangers learn to cooperate on the scale of entire societies?",
     slug: "23692271-sapiens",
     binding: [
       "#263a51",
@@ -43,7 +40,6 @@ const books = [
   {
     title: "Algorithms to Live By",
     author: "Brian Christian & Tom Griffiths",
-    note: "How many flats should you view before you make an offer?",
     slug: "25666050-algorithms-to-live-by",
     binding: [
       "#306363",
@@ -56,7 +52,6 @@ const books = [
   {
     title: "The Great Gatsby",
     author: "F. Scott Fitzgerald",
-    note: "Gatsby wants to repeat the past. Nick gets a front-row seat.",
     slug: "4671.The_Great_Gatsby",
     binding: [
       "#213253",
@@ -69,7 +64,6 @@ const books = [
   {
     title: "The Picture of Dorian Gray",
     author: "Oscar Wilde",
-    note: "A young man stays beautiful while his portrait grows old.",
     slug: "5297.The_Picture_of_Dorian_Gray",
     binding: [
       "#344b3c",
@@ -83,7 +77,6 @@ const books = [
   {
     title: "The Da Vinci Code",
     author: "Dan Brown",
-    note: "A murder at the Louvre sets off a chase through art and cryptography.",
     slug: "968.The_Da_Vinci_Code",
     binding: [
       "#792b2b",
@@ -97,7 +90,6 @@ const books = [
   {
     title: "The Hitchhiker’s Guide to the Galaxy",
     author: "Douglas Adams",
-    note: "Earth is demolished to make way for a bypass. Luckily, Arthur has a towel.",
     slug: "386162.The_Hitchhiker_s_Guide_to_the_Galaxy",
     ratio: 0.669,
     binding: [
@@ -114,7 +106,6 @@ const shelf = document.querySelector("#bookshelf");
 const row = shelf.querySelector(".volumes");
 const title = shelf.querySelector(".book-title");
 const author = shelf.querySelector(".book-author");
-const note = shelf.querySelector(".book-note");
 const [previous, next] = shelf.querySelectorAll(".shelf-caption button");
 let current = 0;
 
@@ -161,7 +152,6 @@ function select(index, reveal = true) {
   title.textContent = book.title;
   title.href = "https://www.goodreads.com/book/show/" + book.slug;
   author.textContent = book.author;
-  note.textContent = book.note;
   const selected = volumes[current];
   selected.querySelector("img").loading = "eager";
   if (reveal) selected.scrollIntoView({ block: "nearest" });
