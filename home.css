@@ -19,6 +19,19 @@ h1 {
   max-width: 35ch;
   margin: 14px 0 28px;
 }
+.contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 figure {
   position: relative;
   margin: 0 8%;
@@ -102,19 +115,6 @@ article h3 {
 .tasks h5 {
   font-weight: 600;
 }
-.demo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin: 14px 0 -8px;
-  padding: 0;
-  color: var(--green);
-  background: none;
-  border: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
 .media {
   display: grid;
   gap: 10px;
@@ -146,8 +146,7 @@ article h3 {
 #floor-segmentation img {
   aspect-ratio: 16/9;
 }
-.media:hover span,
-.demo-link:hover {
+.media:hover span {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -259,121 +258,49 @@ dialog > p {
   min-height: 200px;
   background: var(--ink);
 }
-.quiz {
-  background: var(--tint);
-  padding: 16px 20px;
-  border-radius: 16px 16px 0 0;
+#ideas {
+  margin-bottom: clamp(40px, 5vw, 68px);
 }
-.bars {
-  display: flex;
-  align-items: end;
-  gap: 4%;
-  height: 112px;
-  margin: 12px 0;
-}
-.quiz button {
-  border: none;
-  background: var(--green);
-  color: white;
-  flex: 1;
-  height: var(--value);
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-}
-.quiz button:hover,
-.quiz button:focus-visible {
-  background: var(--accent);
-}
-output {
-  font-size: 14px;
-}
-.grpo {
-  background: #153f34;
-  border-radius: 0 0 16px 16px;
-  color: #fffaf0;
-  padding: 18px 20px;
-}
-.grpo .eyebrow,
-.grpo p {
-  color: #d1e5d9;
-}
-.grpo p {
-  font-size: 15px;
-}
-.grpo button {
-  padding: 10px 14px;
-  color: inherit;
-  font-size: 14px;
-  border: 1px solid #b9d4c6;
-  border-radius: 24px;
-  background: transparent;
-}
-.grpo #play {
-  background: #ffce90;
-  color: #153f34;
-  border-color: transparent;
-}
-.grpo button:hover {
-  outline: 2px solid white;
-}
-.sample {
+.guides {
   display: grid;
-  grid-template-columns: 24% 24% 52%;
-  align-items: center;
-  border-top: 1px solid #ffffff38;
-  padding: 4px 0;
-  font:
-    15px/1.6 ui-monospace,
-    monospace;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 5%;
+  margin-top: clamp(24px, 3vw, 40px);
 }
-.sample:first-child {
-  font: 12px system-ui;
-  color: #c4d9cc;
+.guides a {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
 }
-.signal {
-  position: relative;
-  text-align: right;
+.guides svg {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
 }
-.signal:before {
-  content: "";
-  position: absolute;
-  left: 36%;
-  height: 100%;
-  border-left: 1px solid #fff9;
+.guides h3 {
+  margin-top: 22px;
+  font-size: clamp(30px, 3.4vw, 44px);
 }
-.signal i {
-  position: absolute;
-  top: 28%;
-  height: 44%;
-  width: 33%;
-  border-radius: 2px;
+.guides a:hover h3 {
+  color: var(--accent);
 }
-.positive {
-  left: 36%;
-  background: #8ae2ba;
-  transform-origin: left;
-}
-.negative {
-  right: 64%;
-  background: #ffa881;
-  transform-origin: right;
+.guides p {
+  font-size: 16px;
+  max-width: 48ch;
+  text-wrap: pretty;
+  margin: 8px 0 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .signal i {
-    animation: grow 0.8s ease-out;
+  .guides:is(.seen, :focus-within) .draw {
+    stroke-dasharray: 1;
+    animation: draw 1.6s ease both;
   }
-  .reward {
-    animation: appear 0.5s ease-out;
-  }
-  @keyframes grow {
+  @keyframes draw {
     from {
-      transform: scaleX(0);
+      stroke-dashoffset: 1;
     }
-  }
-  @keyframes appear {
-    from {
-      opacity: 0;
+    to {
+      stroke-dashoffset: 0;
     }
   }
   figure {
@@ -418,6 +345,9 @@ output {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
+  .guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
   #about {
     padding-block: 44px;
   }
@@ -456,17 +386,5 @@ output {
 @media (max-width: 390px) {
   #meta-post iframe {
     height: 660px;
-  }
-}
-@media (max-width: 480px) {
-  .bars button {
-    font-size: 12px;
-    padding: 0;
-    white-space: nowrap;
-  }
-  .quiz,
-  .grpo {
-    padding: 14px;
-    font-size: 15px;
   }
 }

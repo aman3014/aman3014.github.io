@@ -161,4 +161,4 @@ row.onkeydown = (event) => {
 };
 previous.onclick = () => select(current - 1);
 next.onclick = () => select(current + 1);
-select(Math.floor(books.length / 2));
+select(books.findIndex((book) => book.title === "Sapiens"));

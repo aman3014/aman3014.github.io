@@ -121,75 +121,35 @@ img {
 .skip:focus {
   transform: none;
 }
-.site-header,
-.site-nav,
+.mark,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mark {
+  color: var(--ink);
+  font: italic bold 38px/1 var(--serif);
+  letter-spacing: -0.105em;
+  padding: 18px 8px 0 0;
+  min-width: 44px;
+}
+.mark span,
+.mark:hover,
+.site-footer a:hover {
+  color: var(--accent);
+}
 .site-footer,
-.site-social,
-.menu {
+.site-social {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2.4vw, 32px);
 }
-.site-header,
 .site-footer {
-  font-size: 15px;
-  font-weight: 500;
   justify-content: space-between;
-  border-color: var(--line);
-}
-.site-header {
-  position: relative;
-  z-index: 1100;
-  min-height: 80px;
-  border-bottom: 1px solid var(--line);
-}
-.site-header a,
-.site-footer a,
-.menu {
-  color: var(--ink);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  white-space: nowrap;
-}
-.site-header .mark {
-  font: italic bold 41px/1 var(--serif);
-  letter-spacing: -0.105em;
-  padding-right: 6px;
-}
-.mark span,
-.site-header a:hover,
-.site-footer a:hover,
-.site-nav [aria-current] {
-  color: var(--accent);
-}
-.site-nav a {
-  position: relative;
-}
-.site-nav a[aria-current]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 1px;
-  height: 2px;
-  background: currentColor;
-}
-.site-nav a[href="/atlas.html"]::before {
-  content: "";
-  position: absolute;
-  left: calc(clamp(16px, 2.4vw, 32px) / -2);
-  height: 16px;
-  width: 1px;
-  background: var(--line);
-}
-.menu {
-  display: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  gap: 10px;
-}
-.site-footer {
+  font-weight: 500;
   border-top: 1px solid var(--line);
   margin-top: clamp(40px, 6vw, 80px);
   padding: 20px 0 28px;
@@ -203,43 +163,6 @@ img {
   gap: 22px;
 }
 @media (max-width: 720px) {
-  .site-header {
-    min-height: 65px;
-    flex-wrap: wrap;
-    gap: 0;
-    padding: 8px 0;
-  }
-  .site-header .mark {
-    font-size: 36px;
-  }
-  .menu {
-    display: inline-flex;
-  }
-  .menu::after {
-    content: "+";
-    font: normal 24px/1 system-ui;
-    width: 20px;
-  }
-  .menu[aria-expanded="true"]::after {
-    content: "−";
-  }
-  .site-nav {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 18px;
-    padding: 10px 0;
-  }
-  .site-nav a {
-    border-top: 1px solid var(--line);
-  }
-  .site-nav a[aria-current]::after,
-  .site-nav a[href="/atlas.html"]::before {
-    display: none;
-  }
-  .menu[aria-expanded="false"] + .site-nav {
-    display: none;
-  }
   .site-footer {
     flex-wrap: wrap;
     gap: 0 16px;

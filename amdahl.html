@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Amdahl’s law — Aman Bansal</title>
+    <meta
+      name="description"
+      content="An interactive guide to Amdahl’s law and how I use it to think about priorities at work, time at home and money."
+    />
+    <link rel="canonical" href="https://aman3014.github.io/amdahl.html" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css?v=compact1" />
+    <link rel="stylesheet" href="/type.css" />
+    <link rel="stylesheet" href="amdahl.css" />
+    <script type="module" src="/site.js?v=compact1"></script>
+    <script type="module" src="amdahl.js"></script>
+  </head>
+  <body>
+    <a class="mark" href="/" aria-label="Aman Bansal home">ab<span>.</span></a>
+    <main id="main" tabindex="-1">
+      <header>
+        <a class="eyebrow" href="/#ideas">← Ideas I use</a>
+        <h1>Amdahl’s <em>law</em></h1>
+        <p>
+          Before I spend a week making something faster, I ask how much time I’d
+          save if I could make that step <em>instant.</em>
+        </p>
+      </header>
+      <noscript>Turn on JavaScript to try the examples.</noscript>
+      <section class="experiment" aria-labelledby="speed-title">
+        <div>
+          <h2 id="speed-title">The limit of a <em>speedup</em></h2>
+          <p>
+            Amdahl’s law says that the part you leave unchanged limits how much
+            faster the whole job can get. Try it on an hour-long run where we
+            load the data, then train the model.
+          </p>
+          <label for="share"
+            >Time spent loading <output id="portion" for="share"></output
+          ></label>
+          <input id="share" type="range" min="5" max="90" step="5" value="20" />
+          <label for="speed"
+            >Loading speed <output id="factor" for="speed"></output
+          ></label>
+          <input id="speed" type="range" min="1" max="20" value="10" />
+          <div class="runs" aria-hidden="true">
+            <div>
+              Before <span class="track"><i></i><b></b></span>60 min
+            </div>
+            <div>
+              After <span class="track"><i></i><b></b></span
+              ><span id="after"></span>
+            </div>
+            <div class="legend"><span>Loading</span><span>Training</span></div>
+          </div>
+          <p id="takeaway" role="status"></p>
+        </div>
+        <figure>
+          <figcaption>
+            Overall speedup <strong id="overall"></strong>
+          </figcaption>
+          <svg
+            id="curve"
+            viewBox="0 0 468 252"
+            role="img"
+            aria-labelledby="chart-desc"
+          >
+            <title id="chart-desc">
+              Speedup of the whole run as data loading gets faster
+            </title>
+            <defs>
+              <linearGradient id="wash" x2="0" y2="1">
+                <stop stop-color="#95d9b9" stop-opacity=".32" />
+                <stop offset="1" stop-color="#95d9b9" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              class="grid"
+              d="M52 30V210H448M52 120H448M135.37 30V210M239.58 30V210M343.79 30V210M448 30V210"
+            />
+            <path class="ceiling" d="M52 30H448" />
+            <path id="area" fill="url(#wash)" />
+            <path
+              id="line"
+              fill="none"
+              stroke="#e5f5dc"
+              stroke-width="4"
+              pathLength="1"
+            />
+            <path id="guide" class="ceiling" />
+            <circle
+              id="point"
+              r="7"
+              fill="#ffc27a"
+              stroke="#153e33"
+              stroke-width="3"
+            />
+            <g text-anchor="end">
+              <text id="limit" x="448" y="19" fill="#ffcf8b"></text>
+              <text id="middle" x="44" y="125"></text>
+              <text x="44" y="215">1×</text>
+            </g>
+            <g text-anchor="middle">
+              <text x="52" y="235">1×</text>
+              <text x="135.37" y="235">5×</text>
+              <text x="239.58" y="235">10×</text>
+              <text x="343.79" y="235">15×</text>
+              <text x="448" y="235">20×</text>
+            </g>
+          </svg>
+          <div class="axis">Loading speed</div>
+          <p id="ceiling"></p>
+        </figure>
+      </section>
+      <details>
+        <summary>Where the curve comes from</summary>
+        <p>
+          In 1967,
+          <a href="https://doi.org/10.1145/1465482.1465560">Gene Amdahl ↗</a>
+          pointed out a limit to parallel computing. Even with unlimited
+          processors, the part of a program that has to run sequentially still
+          takes time.
+        </p>
+        <p>
+          For a fixed amount of work, let <i>p</i> be the fraction of the
+          original time we can improve. If we make that part <i>s</i> times as
+          fast, it takes <i>p / s</i> of the original time. Everything else
+          still takes <i>1 − p</i>.
+        </p>
+        <div class="formula">Overall speedup = 1 / ((1 − p) + p / s)</div>
+        <p>
+          As <i>s</i> grows, the speedup approaches <i>1 / (1 − p)</i>. This
+          assumes the steps don’t overlap and the improvement adds no overhead.
+        </p>
+      </details>
+      <section class="choices" aria-labelledby="priorities">
+        <div>
+          <span class="eyebrow">Beyond computing</span>
+          <h2 id="priorities">Where I’d <em>start</em></h2>
+          <p>
+            I use the same question when I plan my week or look through my
+            spending. A modest change to something big can beat eliminating
+            something small.
+          </p>
+          <div class="switch" role="group" aria-label="Choose an example">
+            <button aria-pressed="true">Work</button>
+            <button aria-pressed="false">Daily life</button>
+            <button aria-pressed="false">Money</button>
+          </div>
+          <p class="hint">
+            Try changing both percentages. These are illustrative numbers.
+          </p>
+        </div>
+        <div class="comparison">
+          <h3 id="budget"></h3>
+          <div class="option">
+            <label for="first"
+              ><span></span><output for="first"></output
+            ></label>
+            <input type="range" min="0" max="100" step="5" id="first" />
+            <div class="saving">
+              <span><i></i></span><b></b>
+            </div>
+          </div>
+          <div class="option">
+            <label for="second"
+              ><span></span><output for="second"></output
+            ></label>
+            <input type="range" min="0" max="100" step="5" id="second" />
+            <div class="saving">
+              <span><i></i></span><b></b>
+            </div>
+          </div>
+          <p id="verdict" role="status"></p>
+        </div>
+      </section>
+      <aside>
+        <h2>What the numbers <em>miss</em></h2>
+        <p>
+          I might save more time by cutting a long bike ride than by automating
+          a short, tedious task. I’d still automate the task. The ride is what I
+          want the extra time for.
+        </p>
+      </aside>
+    </main>
+    <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>

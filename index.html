@@ -25,9 +25,9 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/site.css?v=unified1" />
+    <link rel="stylesheet" href="/site.css?v=compact1" />
     <link rel="stylesheet" href="/type.css" />
-    <script type="module" src="/site.js?v=lab1"></script>
+    <script type="module" src="/site.js?v=compact1"></script>
     <link
       rel="preload"
       href="/vendor/newsreader/normal.woff2"
@@ -35,16 +35,11 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=mai2" />
+    <link rel="stylesheet" href="home.css?v=compact1" />
     <link rel="stylesheet" href="books/shelf.css?v=2" />
-    <script type="module" src="books/shelf.js?v=2"></script>
+    <script type="module" src="books/shelf.js?v=3"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="mark" href="/" aria-label="Aman Bansal home"
-        >ab<span>.</span></a
-      >
-    </header>
     <main id="main" tabindex="-1">
       <section id="about">
         <div>
@@ -53,9 +48,12 @@
             I’m a Member of Technical Staff at Microsoft AI in London, working
             on reinforcement learning for large language models.
           </p>
-          <a class="button" href="https://linkedin.com/in/aman3014"
-            >Get in touch ↗</a
-          >
+          <div class="contact">
+            <a class="button" href="https://linkedin.com/in/aman3014"
+              >Get in touch ↗</a
+            >
+            <a href="cv.html">View CV →</a>
+          </div>
         </div>
         <figure>
           <img src="portrait.jpg" alt="Aman Bansal" />
@@ -88,26 +86,6 @@
                 screenshot.
               </p>
             </div>
-            <button
-              class="demo-link"
-              data-dialog="grpo-demo"
-              aria-haspopup="dialog"
-              type="button"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                width="20"
-                height="20"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 17v-5m5 5V8m5 9V3m5 14V6"
-                  stroke="currentColor"
-                  stroke-width="3"
-                />
-              </svg>
-              Try the GRPO demo <span aria-hidden="true">↗</span>
-            </button>
           </div>
           <div class="team-photos">
             <a
@@ -206,6 +184,110 @@
           </a>
         </article>
       </section>
+      <section id="ideas">
+        <h2 class="eyebrow">Ideas I use</h2>
+        <div class="guides">
+          <a href="rl.html">
+            <svg viewBox="0 0 640 292" aria-hidden="true">
+              <image href="trails.svg" width="640" height="370" y="-30" />
+              <g
+                transform="translate(0 -30)"
+                fill="none"
+                stroke-linecap="round"
+              >
+                <path
+                  stroke="#664a26"
+                  stroke-width="5"
+                  stroke-dasharray="3 12"
+                  d="M320 339Q302 295 243 307T165 282Q151 264 110 245M320 339C373 293 267 290 310 261S399 231 348 208 294 197 325 173 293 154 309 125L327 54M320 339Q353 288 435 289T511 226"
+                />
+                <path
+                  class="draw"
+                  pathLength="1"
+                  stroke="#b34620"
+                  stroke-width="7"
+                  d="M320 339C373 293 267 290 310 261S399 231 348 208 294 197 325 173 293 154 309 125L327 54"
+                />
+                <g fill="#194635" stroke="#fff5d7" stroke-width="5">
+                  <circle cx="110" cy="245" r="11" />
+                  <circle cx="511" cy="226" r="11" />
+                  <circle cx="327" cy="54" r="11" fill="#b34620" />
+                </g>
+              </g>
+            </svg>
+            <h3>How models <em>learn</em> →</h3>
+            <p>
+              Try reinforcement learning in the mountains. Change the rewards
+              and watch a hiker learn which trail to take.
+            </p>
+          </a>
+          <a href="amdahl.html">
+            <svg viewBox="0 0 640 292" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="grid"
+                  width="36"
+                  height="36"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M36 0H0V36"
+                    fill="none"
+                    stroke="#90bf97"
+                    stroke-opacity=".26"
+                  />
+                </pattern>
+              </defs>
+              <rect width="640" height="292" fill="#153e33" />
+              <rect width="640" height="292" fill="url(#grid)" />
+              <path
+                d="M62 54H590"
+                stroke="#ffcb86"
+                stroke-dasharray="8 7"
+                stroke-width="2"
+              />
+              <path
+                d="M62 25V245H590"
+                fill="none"
+                stroke="#a9ccaa"
+                stroke-width="2"
+              />
+              <path
+                class="draw"
+                pathLength="1"
+                d="M62 245C92 150 126 128 177 107S333 70 590 63"
+                stroke="#e4f3d6"
+                stroke-width="6"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="177"
+                cy="107"
+                r="10"
+                fill="#ffb16b"
+                stroke="#153e33"
+                stroke-width="4"
+              />
+              <text
+                x="590"
+                y="40"
+                fill="#ffda9b"
+                font-family="Georgia,serif"
+                font-size="25"
+                text-anchor="end"
+              >
+                The limit
+              </text>
+            </svg>
+            <h3>Amdahl’s <em>law</em> →</h3>
+            <p>
+              How much can one improvement really change? I use a rule from
+              computing to decide where to spend my time and money.
+            </p>
+          </a>
+        </div>
+      </section>
       <section id="journey">
         <h2 class="eyebrow" id="timeline">About me</h2>
         <div class="split">
@@ -285,41 +367,6 @@
           alt="Microsoft AI colleagues gathered around a table by a whiteboard"
         />
       </dialog>
-      <dialog closedby="any" id="grpo-demo" aria-labelledby="grpo-demo-title">
-        <header>
-          <h2 id="grpo-demo-title">One question, four attempts</h2>
-          <form method="dialog"><button aria-label="Close">×</button></form>
-        </header>
-        <div class="quiz">
-          <strong>Which quarter had the largest increase in sales?</strong>
-          <div class="bars">
-            <button style="--value: 25%" value="0">Q1 · 25</button
-            ><button style="--value: 35%" value="1">Q2 · 35</button
-            ><button style="--value: 75%" value="2">Q3 · 75</button
-            ><button style="--value: 90%" value="3">Q4 · 90</button>
-          </div>
-          <output>Choose a bar to check your answer.</output>
-        </div>
-        <div class="grpo">
-          <span class="eyebrow">Group relative policy optimization</span>
-          <div id="samples" hidden>
-            <div class="sample">
-              <span>Answer</span><span>Reward</span><span>Advantage</span>
-            </div>
-          </div>
-          <p id="explain" role="status">
-            See how four answers to the same question guide the next training
-            step.
-          </p>
-          <button id="play" type="button">▶ Run GRPO example</button>
-          <button id="next" type="button" hidden>Next step →</button>
-        </div>
-        <p>
-          <a href="rl.html"
-            >Explore the algorithms and verifiers in the RL lab →</a
-          >
-        </p>
-      </dialog>
       <dialog closedby="any" id="meta-post" aria-labelledby="meta-post-title">
         <header>
           <h2 id="meta-post-title">Machine Learning @ Meta</h2>
@@ -362,6 +409,6 @@
       </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=lab2"></script>
+    <script type="module" src="home.js?v=ideas1"></script>
   </body>
 </html>
