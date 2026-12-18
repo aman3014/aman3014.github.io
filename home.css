@@ -111,6 +111,17 @@ article h4 {
 #journey {
   padding-bottom: 0;
 }
+#journey .links span {
+  display: flex;
+  gap: inherit;
+}
+#journey iframe {
+  display: block;
+  width: min(100%, 440px);
+  margin-top: 24px;
+  border: 0;
+  border-radius: 12px;
+}
 #education {
   font-size: clamp(39px, 5vw, 62px);
 }
