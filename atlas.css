@@ -376,3 +376,76 @@ dialog button {
     }
   }
 }
+#strip {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: max(56px, calc((100% - 48px) / 9));
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #48756f transparent;
+  padding: 4px;
+}
+#modes,
+.paging {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#modes {
+  padding: 4px;
+  background: #10292c;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+#modes button {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 9px;
+  font-size: 14px;
+}
+#modes [aria-pressed="true"] {
+  background: #9be1ce;
+  color: #061619;
+}
+#activities:not(:empty) ~ #story,
+#activities:not(:empty) ~ .navigation {
+  display: none;
+}
+#activities section {
+  margin-bottom: 26px;
+}
+#activities button,
+.jump {
+  color: #ffce83;
+  padding: 6px 0;
+}
+#activities a {
+  color: #98decb;
+}
+#activities p {
+  font-size: 14px;
+}
+#activities section div,
+.stop {
+  border-top: 1px solid #284042;
+  margin-top: 12px;
+  padding-top: 12px;
+  scroll-margin: 20px;
+}
+#activities h3,
+.stop h3 {
+  margin-top: 4px;
+}
+.paging {
+  justify-content: space-between;
+}
+.paging button {
+  position: static;
+}
+dialog img {
+  margin: auto;
+  max-height: 70svh;
+}
+#story .cover img[src$=".jpg"] {
+  aspect-ratio: auto;
+}

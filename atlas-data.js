@@ -43,12 +43,14 @@ export const countries = [
       },
       {
         name: "Lucerne",
+        kind: "Ride",
         description:
           "My longest ride so far, just over 100 km with 964 m of climbing.",
         href: "https://www.strava.com/activities/15561991548",
       },
       {
         name: "Zürichsee",
+        kind: "Ride",
         description:
           "I rode 67 km by Lake Zurich the day before my Lucerne ride.",
         href: "https://www.strava.com/activities/15548559549",
@@ -65,18 +67,20 @@ export const countries = [
       {
         name: "London",
         description:
-          "Home since 2022. I work on reinforcement learning at Microsoft AI.",
-        href: "index.html#work",
+          "Home since 2022, and the starting point for rides out of the city.",
+        href: "hobbies.html",
       },
       {
         name: "Beaconsfield / Marlow",
+        kind: "Ride",
         description:
-          "A March ride through Buckinghamshire, with 409 m of climbing over 54 km.",
+          "Rolling through Buckinghamshire in March, with 409 m of climbing.",
         href: "https://www.strava.com/activities/13824714059",
       },
       {
         name: "Windsor",
-        description: "I rode 54 km from London to Windsor in August 2026.",
+        kind: "Ride",
+        description: "A 54 km summer ride from London to Windsor.",
         href: "https://www.strava.com/activities/19555776198",
       },
     ],
@@ -90,6 +94,7 @@ export const countries = [
     places: [
       {
         name: "Vorarlberg",
+        kind: "Ride",
         description:
           "I crossed into Austria by bike and stopped for a photo at the border sign.",
         href: "hobbies.html",
@@ -105,8 +110,9 @@ export const countries = [
     places: [
       {
         name: "Rheindamm",
+        kind: "Ride",
         description:
-          "The day after Lucerne, I rode another 66 km through Liechtenstein and along the Rhine.",
+          "Day three on the bike took me along the Rhine, 66 km in all.",
         href: "https://www.strava.com/activities/15570911140",
       },
     ],
@@ -119,26 +125,70 @@ export const countries = [
     lng: -119.56,
     places: [
       {
-        name: "Yosemite",
+        name: "Yosemite · Mist and Panorama Trails",
+        kind: "Hike",
         description:
-          "I hiked the Mist and Panorama Trails. My watch recorded 30 km before it died.",
+          "My watch logged 30 km and 2,171 m of climbing before it died.",
         href: "https://www.strava.com/activities/14228978678",
       },
       {
-        name: "Zion",
-        description:
-          "Two very different hikes in one park, up to Angels Landing and through the Narrows.",
-        href: "national-parks.html#hikes",
-      },
-      {
         name: "Cape Cod",
-        description: "A June ride on the Shining Sea Bikeway, 42.71 km in all.",
+        kind: "Ride",
+        description:
+          "A June ride along the Shining Sea Bikeway, 42.71 km in all.",
         href: "https://www.strava.com/activities/19000926751",
       },
       {
-        name: "National park passport",
+        name: "Acadia · Beehive Trail",
+        kind: "Hike",
+        description: "A short, steep 4.58 km hike on the Maine coast.",
+        href: "https://www.strava.com/activities/19757519997",
+      },
+      {
+        name: "Zion · Angels Landing",
+        kind: "Hike",
         description:
-          "Eight parks visited, with hikes in six of them. I also visited the Everglades and Death Valley.",
+          "I climbed the chained ridge. My watch ran out of power on the way down.",
+        href: "https://www.strava.com/activities/15910628864",
+      },
+      {
+        name: "Zion · The Narrows",
+        kind: "Hike",
+        description:
+          "The Virgin River was the trail. GPS struggled in the canyon, so the 15 km estimate is rough.",
+        href: "https://www.strava.com/activities/15894349490",
+      },
+      {
+        name: "Bryce Canyon",
+        kind: "Hike",
+        description:
+          "I linked Queens Trail, Navajo Loop and Wall Street in one 6.23 km hike.",
+        href: "https://www.strava.com/activities/15882023567",
+      },
+      {
+        name: "Pinnacles",
+        kind: "Hike",
+        description: "A 22 km day among California’s volcanic spires.",
+        href: "https://www.strava.com/activities/20718633039",
+      },
+      {
+        name: "Sequoia · Congress Trail",
+        kind: "Hike",
+        description:
+          "Nearly seven kilometres on foot among the giant sequoias.",
+        href: "https://www.strava.com/activities/20796427984",
+      },
+      {
+        name: "Yosemite · Dead Giant Tunnel Tree",
+        kind: "Hike",
+        description:
+          "A shorter Yosemite outing, 3.4 km with 216 m of climbing.",
+        href: "https://www.strava.com/activities/14236914374",
+      },
+      {
+        name: "Everglades and Death Valley",
+        description:
+          "Two more stamps in my national park passport, both without a hike.",
         href: "national-parks.html#passport",
       },
     ],
