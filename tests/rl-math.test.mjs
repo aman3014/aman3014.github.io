@@ -5,6 +5,7 @@ import {
   reinforce,
   clippedObjective,
   groupAdvantages,
+  preferenceStep,
 } from "../rl-math.js";
 
 test("softmax stays normalized at large positive and negative offsets", () => {
@@ -45,4 +46,17 @@ test("equal rewards provide no relative signal", () => {
     sd: 0,
     advantages: [0, 0, 0],
   });
+});
+
+test("one comparison rewards the chosen photo and nudges the policy symmetrically", () => {
+  assert.deepEqual(preferenceStep(null), {
+    rewards: [0, 0],
+    policy: [0.5, 0.5],
+  });
+  const left = preferenceStep(0);
+  const right = preferenceStep(1);
+  assert.deepEqual(left.rewards, [0.5, -0.5]);
+  assert.deepEqual(right.rewards, [-0.5, 0.5]);
+  assert.ok(Math.abs(left.policy[0] - 0.6224593312) < 1e-9);
+  assert.deepEqual(left.policy, right.policy.reverse());
 });

@@ -6,15 +6,15 @@
     <title>Learning from rewards — Aman Bansal’s RL lab</title>
     <meta
       name="description"
-      content="Explore REINFORCE, PPO, GRPO and verifiable rewards through interactive experiments on a trail map."
+      content="Explore REINFORCE, PPO, GRPO, verifiable rewards and preference learning through interactive hiking experiments."
     />
     <link rel="canonical" href="https://aman3014.github.io/rl.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <link rel="stylesheet" href="/type.css" />
-    <link rel="stylesheet" href="/rl.css?v=4" />
+    <link rel="stylesheet" href="/rl.css?v=5" />
     <script type="module" src="/site.js?v=lab1"></script>
-    <script type="module" src="/rl.js?v=4"></script>
+    <script type="module" src="/rl.js?v=5"></script>
   </head>
   <body>
     <header class="site-header">
@@ -33,7 +33,8 @@
           <a href="#reinforce"><span>01</span> REINFORCE</a>
           <a href="#ppo"><span>02</span> PPO</a>
           <a href="#grpo"><span>03</span> GRPO</a>
-          <a href="#verification"><span>04</span> Verification</a>
+          <a href="#verification"><span>04</span> RLVR</a>
+          <a href="#feedback"><span>05</span> RLHF &amp; RLAIF</a>
         </nav>
       </header>
       <noscript
@@ -443,58 +444,112 @@
       <section id="verification">
         <div class="story">
           <div class="setup">
-            <span class="eyebrow">04 &nbsp; / &nbsp; Verification</span>
-            <h2>Can you fool the verifier?</h2>
+            <span class="eyebrow">04 &nbsp; / &nbsp; RLVR</span>
+            <h2>Verifiable rewards</h2>
+            <h3>Can you fool the verifier?</h3>
             <p>
-              You ask a model to plan a hike from camp to the summit. It must
-              <strong>visit the lake</strong> and cover
-              <strong>at most 8 km</strong>.
+              Plan a hike to the summit. <strong>Visit the lake</strong> and
+              stay within <strong>8&nbsp;km</strong>. The direct route skips the
+              lake. Why does it still earn full marks?
             </p>
-            <p>
-              The model takes a shortcut and skips the lake. It earns the full
-              reward anyway. Why?
+            <p class="try">
+              Turn on the lake check. Watch the same route lose its reward, then
+              find one that passes both checks.
             </p>
           </div>
           <div class="notes">
-            <p class="try">
-              Leave the direct route selected. Turn on the lake check and watch
-              the reward change. Now find a route that passes both checks.
-            </p>
-            <h3>What can we verify?</h3>
             <p>
-              The verifier gives 1 if the route passes every enabled check
-              and 0 otherwise. Training on scores from checks like these is
-              called <strong>reinforcement learning with verifiable rewards</strong>
-              (RLVR). Both PPO and GRPO can use them.
+              The verifier gives 1 if every enabled check passes and 0
+              otherwise. Training on these scores is
+              <strong>reinforcement learning with verifiable rewards</strong>
+              (RLVR). PPO and GRPO can both use them.
             </p>
-            <h3>What can’t we verify?</h3>
+            <h3>Why checking can be easier</h3>
+            <figure
+              class="search"
+              aria-label="Finding a valid route takes up to three tries. Checking the lake route takes one sum."
+            >
+              <svg aria-hidden="true" viewBox="0 0 384 114">
+                <text x="88" y="20">Find a route</text>
+                <text x="287" y="20">Check one route</text>
+                <path stroke="var(--line)" d="M184 10v94" />
+                <g class="paths">
+                  <path
+                    class="miss"
+                    pathLength="1"
+                    d="M18 70C59 70 45 41 92 41H142"
+                  />
+                  <path
+                    class="miss"
+                    pathLength="1"
+                    d="M18 70C59 70 45 98 92 98H142"
+                  />
+                  <path pathLength="1" d="M18 70H142" />
+                  <path pathLength="1" d="M205 70H354" />
+                </g>
+                <g fill="var(--green)">
+                  <circle cx="18" cy="70" r="5" />
+                  <circle cx="205" cy="70" r="5" />
+                  <circle cx="266" cy="70" r="6" fill="#318b89" />
+                </g>
+                <g class="marks">
+                  <text x="155" y="47" class="miss">×</text>
+                  <text x="155" y="104" class="miss">×</text>
+                  <text x="155" y="76">✓</text>
+                  <text x="365" y="76">✓</text>
+                </g>
+                <text x="236" y="57">3 km</text>
+                <text x="311" y="57">5 km</text>
+                <text x="266" y="97">Lake</text>
+              </svg>
+            </figure>
             <p>
-              Now ask the model to <strong>choose the most beautiful route</strong>.
-              That’s unverifiable as stated. Two hikers can agree on every
-              detail of the map and still disagree about which view is best.
+              Trying several routes can take time. Checking the winner takes a
+              glance at the stops and one sum.
+              <a
+                class="reading"
+                href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law"
+                >Jason Wei ↗</a
+              >
+              calls this the <strong>asymmetry of verification</strong>.
             </p>
-            <p>
-              If 100 hikers vote, we can verify which route won. The result
-              tells us what those hikers preferred.
-            </p>
-            <h3 id="feedback">Learning from preferences</h3>
-            <p>
-              Using hikers’ preferences to reward the model’s choices during
-              training is <a href="https://arxiv.org/abs/2203.02155">reinforcement learning from human feedback (RLHF)</a>.
-            </p>
-            <p>
-              Paying people to compare every new pair of routes gets expensive.
-              One way to scale RLHF is to train a <strong>reward model</strong>
-              on past votes. It scores new routes by predicting what hikers
-              would prefer.
-            </p>
-            <p>
-              We can also ask an AI to judge pairs of routes against written
-              criteria. Training with those judgments is <strong>reinforcement
-              learning from AI feedback (RLAIF)</strong>.
-              <a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Anthropic’s Constitutional AI paper</a>
-              shows how AI judgments can train a reward model too.
-            </p>
+            <details id="effort">
+              <summary>Is checking always easier?</summary>
+              <p>
+                Wei’s verifier’s rule suggests that a task becomes easier to
+                train for when we can score it quickly, reliably and at scale.
+                Think of code that takes hours to write and seconds to test.
+              </p>
+              <dl class="effort">
+                <div>
+                  <dt>Easier to check</dt>
+                  <dd>
+                    Finding a route that visits every peak before sunset can
+                    take hours. Checking it takes a list of stops and trail
+                    times.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Similar effort</dt>
+                  <dd>
+                    Verifying the total distance in a hike log can mean doing
+                    the same sum twice.
+                  </dd>
+                </div>
+                <div id="harder-to-check">
+                  <dt>Harder to check</dt>
+                  <dd>
+                    Name <em>any</em> right triangle with whole-number sides.
+                    You might recall 3, 4, 5 instantly. A friend’s 119, 120, 169
+                    also works, but checking it by hand takes more effort.
+                    <details>
+                      <summary>Check the arithmetic</summary>
+                      119² + 120² = 14,161 + 14,400<br />= 28,561 = 169²
+                    </details>
+                  </dd>
+                </div>
+              </dl>
+            </details>
           </div>
         </div>
         <div class="experiment" id="verifier">
@@ -569,68 +624,140 @@
               <strong id="reward"></strong>
               <span id="reason"></span>
             </div>
-            <div class="preference" aria-live="polite">
-              <strong>Is this the most beautiful route?</strong>
-              <p id="opinion"></p>
-            </div>
           </div>
         </div>
       </section>
-      <aside class="closing">
-        <h2>Why checking can be <em>easier</em></h2>
-        <p>
-          To plan the hike, you may need to explore several paths. To check a
-          proposed route, you just need to look for the lake in the list of
-          stops and add up the distances.
-        </p>
-        <p>
-          Jason Wei calls this the <strong>asymmetry of verification</strong>.
-          His verifier’s rule suggests that a task becomes easier to train for
-          when we can score it quickly, reliably and at scale.
-        </p>
-        <dl class="effort">
-          <div>
-            <dt>Easier to check</dt>
-            <dd>
-              Finding a route that visits every peak before sunset can take
-              hours. Given a route and trail times, just check the stops and add
-              up the minutes.
-            </dd>
+      <section id="feedback">
+        <div class="story">
+          <div class="setup">
+            <span class="eyebrow">05 &nbsp; / &nbsp; RLHF &amp; RLAIF</span>
+            <h2>Learning from preferences</h2>
+            <h3>Which hike has the better view?</h3>
+            <p>
+              Ask 100 hikers and you can verify which view won the vote. Beauty
+              is still a matter of taste.
+            </p>
+            <p class="try">
+              Pick a photo from my atlas. Then switch to the simulated AI judge
+              and change what it values.
+            </p>
           </div>
-          <div>
-            <dt>Similar effort</dt>
-            <dd>
-              To verify the total distance in a long hike log, you might end up
-              doing exactly the same sum as the person who calculated it.
-            </dd>
+          <div class="notes">
+            <h3>How feedback guides the policy</h3>
+            <svg
+              class="feedback-flow"
+              viewBox="0 0 360 96"
+              role="img"
+              aria-labelledby="flow-title"
+            >
+              <title id="flow-title">
+                Human or AI comparisons train a reward model. Its scores guide
+                the policy update.
+              </title>
+              <g id="human-path" class="active">
+                <rect x="1" y="5" width="104" height="36" rx="9" />
+                <text x="53" y="28">Human vote</text>
+                <path pathLength="1" d="M105 23C128 23 120 48 146 48" />
+              </g>
+              <g id="judge-path">
+                <rect x="1" y="55" width="104" height="36" rx="9" />
+                <text x="53" y="78">AI judge</text>
+                <path pathLength="1" d="M105 73C128 73 120 48 146 48" />
+              </g>
+              <rect x="151" y="18" width="93" height="60" rx="10" />
+              <text x="197" y="44">Reward</text>
+              <text x="197" y="62">model</text>
+              <path id="policy-path" pathLength="1" d="M244 48H284" />
+              <path d="M139 42l7 6-7 6M277 42l7 6-7 6" />
+              <rect x="289" y="27" width="70" height="42" rx="10" />
+              <text x="324" y="53">Policy</text>
+            </svg>
+            <p>
+              In
+              <a href="https://arxiv.org/abs/2203.02155"
+                >RL from human feedback (RLHF) ↗</a
+              >, a reward model learns from people’s choices. Its scores steer
+              the policy toward answers people prefer.
+            </p>
+            <p>
+              Paying people for every comparison gets expensive. RL from AI
+              feedback (RLAIF) uses an AI judge instead.
+              <a
+                href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback"
+                >Anthropic’s Constitutional AI ↗</a
+              >
+              guides the judge with written principles.
+            </p>
+            <details>
+              <summary>How one vote changes the odds</summary>
+              <p>
+                This tiny model has one score per photo. Each comparison starts
+                from zero. One Bradley–Terry update raises the winner’s score to
+                +0.5 and lowers the other to −0.5.
+              </p>
+              <p>
+                The policy starts at 50/50. One gradient step on expected reward
+                changes its logits to +0.25 and −0.25. A softmax gives the
+                winner about a 62% chance of being recommended. Both steps use a
+                learning rate of 1.
+              </p>
+              <p>
+                This illustration only learns about these two photos. The AI
+                judge follows a fixed rule in your browser. No votes leave this
+                page.
+              </p>
+            </details>
           </div>
-          <div id="harder-to-check">
-            <dt>Harder to check</dt>
-            <dd>
-              Name <em>any</em> right triangle with whole-number sides. You
-              might recall 3, 4, 5 instantly. A friend offers 119, 120, 169.
-              Both answers work, but checking theirs by hand takes a little more
-              effort.
-              <details>
-                <summary>Check the arithmetic</summary>
-                119² + 120² = 14,161 + 14,400<br />
-                = 28,561 = 169²
-              </details>
-            </dd>
+        </div>
+        <div class="experiment controls" id="preferences">
+          <div class="choices" role="group" aria-label="Feedback source">
+            <button id="human" aria-pressed="true">Your vote</button>
+            <button id="judge" aria-pressed="false">
+              AI judge · simulated
+            </button>
           </div>
-        </dl>
-        <p>
-          The same idea applies to code. Writing a program may take hours, but a
-          test suite can check each new version in seconds. A missing test can
-          reward a shortcut just as easily as forgetting to check for the lake.
-        </p>
-        <a
-          class="reading"
-          href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law"
-          >Read Jason Wei’s “Asymmetry of verification and verifier’s rule”
-          ↗</a
-        >
-      </aside>
+          <div class="prompt">
+            <span id="vote-prompt">Choose the view you prefer.</span>
+            <label id="rubric" hidden
+              >Prefer
+              <select id="criterion">
+                <option value="0">Waterfalls</option>
+                <option value="1">High, open views</option>
+              </select>
+            </label>
+            <button class="reset" id="clear-vote">Reset</button>
+          </div>
+          <div class="photos" role="group" aria-label="Compare two views">
+            <button aria-pressed="false">
+              <img
+                src="atlas/plitvice.webp"
+                alt="Turquoise water and waterfalls at Plitvice Lakes"
+                loading="lazy"
+              />
+              <span>Plitvice Lakes</span>
+            </button>
+            <button aria-pressed="false">
+              <img
+                src="atlas/ridge.webp"
+                alt="The sandstone ridge of Angels Landing above Zion Canyon"
+                loading="lazy"
+              />
+              <span>Angels Landing</span>
+            </button>
+          </div>
+          <div class="score-pair">
+            <b>0.00</b><span>Reward scores</span><b>0.00</b>
+          </div>
+          <div class="odds-label">Chance of recommending each hike</div>
+          <div class="odds">
+            <span>Lake <b>50%</b></span
+            ><span>Ridge <b>50%</b></span>
+          </div>
+          <p id="vote-result" class="result" role="status">
+            The model starts with no preference. Both hikes are equally likely.
+          </p>
+        </div>
+      </section>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
   </body>

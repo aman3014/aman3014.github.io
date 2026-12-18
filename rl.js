@@ -3,7 +3,8 @@ import {
   reinforce,
   clippedObjective,
   groupAdvantages,
-} from "./rl-math.js";
+  preferenceStep,
+} from "./rl-math.js?v=2";
 
 const byId = (id) => document.getElementById(id);
 const trails = [
@@ -272,13 +273,6 @@ function verifyRoute() {
     reason =
       "Both requirements met. The route visits the lake and covers exactly 8 km.";
   byId("reason").textContent = reason;
-
-  // Scenery is a preference, so it never changes the route reward.
-  byId("opinion").textContent = stops.includes("ridge")
-    ? "One hiker loves the sweeping views from the ridge. Another prefers the quiet of the lakeshore."
-    : visited
-      ? "One hiker would stop for the reflections on the lake. Another would trade them for the view from the ridge."
-      : "One hiker might love the forest on the direct trail. Another might miss the open views by the lake.";
 }
 
 for (const button of routes) {
@@ -290,3 +284,84 @@ for (const button of routes) {
 }
 lakeCheck.onchange = verifyRoute;
 verifyRoute();
+
+// Run a fresh pairwise comparison on each choice, starting from equal logits.
+const human = byId("human");
+const judge = byId("judge");
+const criterion = byId("criterion");
+const photos = document.querySelectorAll(".photos button");
+const scores = document.querySelectorAll(".score-pair b");
+const odds = document.querySelectorAll(".odds span");
+const voteResult = byId("vote-result");
+const initialMessage = voteResult.textContent;
+let vote = null;
+
+function updatePreference(simulated) {
+  human.setAttribute("aria-pressed", String(!simulated));
+  judge.setAttribute("aria-pressed", String(simulated));
+  byId("rubric").hidden = !simulated;
+  byId("vote-prompt").hidden = simulated;
+  const winner = simulated ? Number(criterion.value) : vote;
+  const { rewards, policy } = preferenceStep(winner);
+  byId("human-path").classList.toggle("active", !simulated);
+  byId("judge-path").classList.toggle("active", simulated);
+  if (!reduced.matches && winner !== null) {
+    const source = document.querySelector(".feedback-flow .active path");
+    [source, byId("policy-path")].forEach((path, i) => {
+      path.animate(
+        { strokeDasharray: ["0 1", "1 1"] },
+        { duration: 300, delay: i * 300, fill: "backwards" },
+      );
+    });
+  }
+  photos.forEach((photo, i) => {
+    photo.disabled = simulated;
+    photo.setAttribute("aria-pressed", String(i === winner));
+    scores[i].textContent = signed(rewards[i], 2);
+    odds[i].querySelector("b").textContent = Math.round(100 * policy[i]) + "%";
+    if (!reduced.matches && winner !== null)
+      scores[i].animate(
+        [
+          { transform: "translateY(-6px)", opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 330, easing: "ease-out" },
+      );
+  });
+  odds[0].style.width = percent(policy[0]);
+  if (winner === null) {
+    voteResult.textContent = initialMessage;
+    return;
+  }
+  const who = simulated ? "The simulated judge chose" : "You chose";
+  const hike = photos[winner].querySelector("span").textContent;
+  voteResult.textContent = `${who} ${hike}. One update raises its recommendation chance from 50% to ${Math.round(policy[winner] * 100)}%.`;
+}
+photos.forEach((photo, i) => {
+  photo.onclick = () => {
+    vote = i;
+    updatePreference(false);
+  };
+});
+human.onclick = () => updatePreference(false);
+judge.onclick = () => updatePreference(true);
+criterion.onchange = () => updatePreference(true);
+byId("clear-vote").onclick = () => {
+  criterion.selectedIndex = 0;
+  vote = null;
+  updatePreference(false);
+};
+updatePreference(false);
+
+// Draw the search once, when the section comes into view.
+const search = document.querySelector(".search");
+if (!reduced.matches) {
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      search.classList.add("drawing");
+      observer.disconnect();
+    },
+    { threshold: 0.5 },
+  ).observe(search);
+}

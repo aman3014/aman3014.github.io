@@ -28,3 +28,15 @@ export function groupAdvantages(rewards) {
   const sd = Math.hypot(...centered) / Math.sqrt(rewards.length);
   return { mean, sd, advantages: centered.map((x) => x / sd) };
 }
+
+// One Bradley–Terry log-likelihood step, then one exact expected-reward step.
+// Both models have two independent logits and start at zero with learning rate 1.
+export function preferenceStep(winner) {
+  const start = [0, 0];
+  const prior = probabilities(start);
+  const rewards =
+    winner === null ? start : prior.map((p, i) => Number(i === winner) - p);
+  const mean = rewards.reduce((total, r, i) => total + prior[i] * r, 0);
+  const logits = prior.map((p, i) => p * (rewards[i] - mean));
+  return { rewards, policy: probabilities(logits) };
+}
