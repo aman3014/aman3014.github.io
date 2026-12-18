@@ -35,7 +35,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=lab1" />
+    <link rel="stylesheet" href="home.css?v=mai2" />
   </head>
   <body>
     <header class="site-header">
@@ -107,19 +107,37 @@
               Try the GRPO demo <span aria-hidden="true">↗</span>
             </button>
           </div>
-          <a
-            class="media"
-            href="https://www.linkedin.com/posts/mustafa-suleyman_great-to-have-our-superintelligence-team-share-7475240916564242432-mucy/"
-          >
-            <img
-              src="mai-team.webp"
-              width="1280"
-              height="960"
-              loading="lazy"
-              alt="The Microsoft AI team around a table"
-            />
-            <span>Team photo · Mustafa Suleyman ↗</span>
-          </a>
+          <div class="team-photos">
+            <a
+              class="media"
+              href="mai-discussion.webp"
+              data-dialog="team-discussion"
+              aria-haspopup="dialog"
+              aria-label="Enlarge the Microsoft AI team discussion photo"
+            >
+              <img
+                src="mai-discussion.webp"
+                width="1024"
+                height="768"
+                loading="lazy"
+                alt="Microsoft AI colleagues gathered around a table by a whiteboard"
+              />
+              <span>Team discussion ↗</span>
+            </a>
+            <a
+              class="media"
+              href="https://www.linkedin.com/posts/mustafa-suleyman_great-to-have-our-superintelligence-team-share-7475240916564242432-mucy/"
+            >
+              <img
+                src="mai-team.webp"
+                width="1280"
+                height="960"
+                loading="lazy"
+                alt="The Microsoft AI team around a table"
+              />
+              <span>Team photo · Mustafa Suleyman ↗</span>
+            </a>
+          </div>
         </article>
         <article id="meta">
           <header>
@@ -220,6 +238,19 @@
           </div>
         </div>
       </section>
+      <dialog closedby="any" id="team-discussion" aria-labelledby="team-title">
+        <header>
+          <h2 id="team-title">Microsoft AI team discussion</h2>
+          <form method="dialog"><button aria-label="Close">×</button></form>
+        </header>
+        <img
+          src="mai-discussion.webp"
+          width="1024"
+          height="768"
+          loading="lazy"
+          alt="Microsoft AI colleagues gathered around a table by a whiteboard"
+        />
+      </dialog>
       <dialog closedby="any" id="grpo-demo" aria-labelledby="grpo-demo-title">
         <header>
           <h2 id="grpo-demo-title">One question, four attempts</h2>
