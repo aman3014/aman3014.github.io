@@ -474,8 +474,26 @@
               detail of the map and still disagree about which view is best.
             </p>
             <p>
-              We could ask 100 hikers to vote and verify which route won.
-              That would measure the preferences of those 100 hikers.
+              If 100 hikers vote, we can verify which route won. The result
+              tells us what those hikers preferred.
+            </p>
+            <h3 id="feedback">Learning from preferences</h3>
+            <p>
+              Using hikers’ preferences to reward the model’s choices during
+              training is <a href="https://arxiv.org/abs/2203.02155">reinforcement learning from human feedback (RLHF)</a>.
+            </p>
+            <p>
+              Paying people to compare every new pair of routes gets expensive.
+              One way to scale RLHF is to train a <strong>reward model</strong>
+              on past votes. It scores new routes by predicting what hikers
+              would prefer.
+            </p>
+            <p>
+              We can also ask an AI to judge pairs of routes against written
+              criteria. Training with those judgments is <strong>reinforcement
+              learning from AI feedback (RLAIF)</strong>.
+              <a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Anthropic’s Constitutional AI paper</a>
+              shows how AI judgments can train a reward model too.
             </p>
           </div>
         </div>
