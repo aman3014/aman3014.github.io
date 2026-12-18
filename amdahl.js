@@ -74,7 +74,7 @@ const examples = [
     period: "month",
     parts: [
       ["Subscriptions", 30, 100],
-      ["Groceries", 500, 10],
+      ["Rent", 1200, 5],
     ],
   },
 ];
