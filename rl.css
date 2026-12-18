@@ -541,3 +541,212 @@ input[type="range"]:active {
     min-height: 4.8em;
   }
 }
+
+/* The comparison mirrors the four model roles in DeepSeekMath. */
+#grpo {
+  row-gap: clamp(28px, 4vw, 52px);
+}
+.models {
+  margin: 0;
+}
+.models table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+.models caption {
+  font: 28px/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.models th,
+.models td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.models thead th,
+.models figcaption {
+  color: var(--muted);
+  font-size: 14px;
+}
+.models figcaption {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+.models .critic {
+  background: var(--tint);
+}
+.models .critic td:last-child {
+  background: var(--green);
+  color: white;
+  font-weight: 650;
+}
+.models tbody tr:nth-child(n + 3) td {
+  color: var(--muted);
+  font-weight: 400;
+}
+#verification h2 {
+  font-size: clamp(36px, 3.8vw, 50px);
+}
+.intro nav {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.submissions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+  margin: 20px 0;
+}
+.submissions b {
+  font:
+    600 14px ui-monospace,
+    monospace;
+}
+.counter {
+  position: relative;
+  padding: 0 0 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+.counter::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1.9;
+  border-radius: 9px 9px 0 0;
+  background: center / cover url("trails.svg");
+  margin-bottom: 12px;
+}
+.counter span {
+  font: 30px/1 var(--serif);
+  vertical-align: middle;
+}
+.counter[data-pass]::after {
+  content: "✓";
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+}
+.counter[data-pass="false"]::after {
+  content: "×";
+  background: var(--accent);
+}
+.readings {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: right;
+}
+.readings th,
+.readings td {
+  font-weight: 550;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.readings th:first-child {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+  width: 34%;
+}
+.readings td {
+  width: 22%;
+}
+.readings .gain {
+  color: var(--green);
+}
+.readings .loss {
+  color: var(--accent);
+}
+#verdict {
+  min-height: 3.2em;
+}
+.effort {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: left;
+  margin: 36px 0;
+  gap: 24px;
+}
+.effort div {
+  padding-top: 18px;
+  border-top: 2px solid var(--green);
+}
+.effort div:nth-child(2) {
+  border-color: #a59461;
+}
+.effort div:last-child {
+  border-color: var(--accent);
+}
+.effort dt {
+  font: 26px/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.effort dd {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.reading {
+  display: inline-block;
+  max-width: 52ch;
+  text-wrap: balance;
+  font-weight: 550;
+  font-size: 16px;
+}
+@media (max-width: 790px) {
+  .effort {
+    grid-template-columns: 1fr;
+  }
+  #grpo .notes {
+    grid-row: 5;
+  }
+  #grpo .story:nth-of-type(2) .setup {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 510px) {
+  .intro nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .models th,
+  .models td {
+    padding: 8px 6px;
+  }
+  .models table,
+  .models thead th,
+  .models figcaption {
+    font-size: 13px;
+  }
+  .models caption {
+    font-size: 24px;
+  }
+  .submissions {
+    gap: 6px;
+  }
+  .counter {
+    font-size: 13px;
+  }
+  .counter span {
+    font-size: 24px;
+  }
+  .readings {
+    font-size: 13px;
+  }
+}

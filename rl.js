@@ -217,3 +217,50 @@ byId("resample").onclick = () =>
 byId("equal").onclick = () => setGroup([0, 0, 0, 0]);
 byId("restore").onclick = () => setGroup(initial);
 setGroup(initial);
+
+// Three pages share the same initial render. Each click exercises a different implementation.
+const counters = Array.from(document.querySelectorAll(".counter"));
+const implementations = [(n) => n, () => 1, (n) => n + 1];
+const readings = document.querySelectorAll(".readings tbody tr");
+const check = byId("check");
+let clicks;
+function runCheck(reset = false) {
+  clicks = reset ? 0 : clicks + 1;
+  const rewards = counters.map((counter, i) => {
+    const number = counter.querySelector("span");
+    const value = reset ? 0 : implementations[i](Number(number.textContent));
+    number.textContent = value;
+    number.nextSibling.textContent = value === 1 ? " hike" : " hikes";
+    const correct = value === clicks;
+    counter.dataset.pass = correct;
+    const passes = reset ? 1 : Number(counter.dataset.passes) + Number(correct);
+    counter.dataset.passes = passes;
+    readings[0].children[i + 1].textContent = passes + "/" + (clicks + 1);
+    return passes / (clicks + 1);
+  });
+  const { advantages } = groupAdvantages(rewards);
+  advantages.forEach((a, i) => {
+    readings[1].children[i + 1].textContent = rewards[i].toFixed(2);
+    const cell = readings[2].children[i + 1];
+    cell.textContent = signed(a, 2);
+    cell.className = a < 0 ? "loss" : a > 0 ? "gain" : "";
+  });
+  byId("check-name").textContent = [
+    "Check 1 · Match the initial screen",
+    "Check 2 · One click should show 1 hike",
+    "Check 3 · Two clicks should show 2 hikes",
+  ][clicks];
+  check.textContent = [
+    "Test the first click",
+    "Test the second click",
+    "Try again",
+  ][clicks];
+  byId("verdict").textContent = [
+    "All three look right. Every reward is 1, so GRPO gets no signal about which version works.",
+    "A is a static picture. B and C both pass the first click. Can a second click tell them apart?",
+    "B always sets the count to 1. C adds one each time. Only C passes all three checks.",
+  ][clicks];
+}
+check.onclick = () => runCheck(clicks === 2);
+byId("restart-checks").onclick = () => runCheck(true);
+runCheck(true);

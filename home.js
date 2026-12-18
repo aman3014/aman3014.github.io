@@ -1,3 +1,5 @@
+import { groupAdvantages } from "./rl-math.js";
+
 for (const trigger of document.querySelectorAll("[data-dialog]")) {
   const dialog = document.getElementById(trigger.dataset.dialog);
   const frame = dialog.querySelector("iframe");
@@ -38,23 +40,20 @@ new IntersectionObserver(
 // Illustrative completions for the chart above, scored by exact answer.
 const answers = ["Q4", "Q3", "Q2", "Q3"];
 const rewards = answers.map((answer) => Number(answer === "Q3"));
-const mean = rewards.reduce((sum, r) => sum + r, 0) / rewards.length;
-const deviation = Math.sqrt(
-  rewards.reduce((sum, r) => sum + (r - mean) ** 2, 0) / rewards.length,
-);
+const { advantages } = groupAdvantages(rewards);
 const demo = document.querySelector("#grpo-demo");
 const samples = document.querySelector("#samples");
 const play = document.querySelector("#play");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const next = document.querySelector("#next");
 const steps = [
-  "1 / 4   Ask the same model the chart question four times.",
+  "1 / 4   Here are four example answers to the same chart question.",
   "2 / 4   Q3 grew the most (+40). Each correct answer earns 1. The others earn 0.",
   "3 / 4   To get each advantage, subtract the mean reward (0.5) and divide by the standard deviation (0.5).",
-  "4 / 4   Positive advantages make those responses more likely. Negative ones make them less likely.",
+  "4 / 4   Positive advantages encourage those answers and negative ones discourage them. No separate value model is needed.",
 ];
 const rows = answers.map((answer, i) => {
-  const advantage = (rewards[i] - mean) / (deviation || 1);
+  const advantage = advantages[i];
   const row = document.createElement("div");
   row.className = "sample";
   row.innerHTML = `<span>${answer}</span><span class="reward">${

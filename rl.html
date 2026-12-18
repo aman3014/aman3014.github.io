@@ -6,15 +6,15 @@
     <title>Learning from rewards — Aman Bansal’s RL lab</title>
     <meta
       name="description"
-      content="Train a hiker, bend a PPO curve and compare groups of trails. An interactive guide to REINFORCE, PPO and GRPO, with the original papers."
+      content="Explore REINFORCE, PPO, GRPO and verifiable rewards through interactive experiments with hiking trails and a coding task."
     />
     <link rel="canonical" href="https://aman3014.github.io/rl.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=unified1" />
     <link rel="stylesheet" href="/type.css" />
-    <link rel="stylesheet" href="/rl.css?v=1" />
+    <link rel="stylesheet" href="/rl.css?v=2" />
     <script type="module" src="/site.js?v=lab1"></script>
-    <script type="module" src="/rl.js?v=1"></script>
+    <script type="module" src="/rl.js?v=2"></script>
   </head>
   <body>
     <header class="site-header">
@@ -29,10 +29,11 @@
         <p>
           Three trails, one decision. How does a hiker learn which way to go?
         </p>
-        <nav aria-label="Jump to an algorithm">
+        <nav aria-label="Jump to an experiment">
           <a href="#reinforce"><span>01</span> REINFORCE</a>
           <a href="#ppo"><span>02</span> PPO</a>
           <a href="#grpo"><span>03</span> GRPO</a>
+          <a href="#verification"><span>04</span> Verification</a>
         </nav>
       </header>
       <noscript
@@ -46,16 +47,17 @@
             <h2>REINFORCE</h2>
             <h3>Which trail should I take?</h3>
             <p>
-              The hiker’s <strong>policy</strong> assigns a probability to each
-              trail. All three start equally likely. Pick one or let the hiker
-              choose.
+              The goal is to earn more reward on average over many hikes. The
+              hiker’s <strong>policy</strong> assigns a probability to each
+              trail. All three start equally likely.
             </p>
           </div>
           <div class="notes">
             <p>
-              REINFORCE makes a sampled trail more likely after a positive
-              reward and less likely after a negative one. For the same choice,
-              a larger absolute reward gives a stronger push.
+              Pick a trail or let the hiker choose. Each hike updates the
+              policy. In this version of REINFORCE, a positive reward makes the
+              chosen trail more likely and a negative reward makes it less
+              likely.
             </p>
             <p class="try">
               Train for 25 hikes, then reset and repeat. Does the hiker always
@@ -158,12 +160,13 @@
           <p>
             It depends on what you expected. A <strong>baseline</strong> is a
             point of comparison. Subtract it from the reward to get the
-            <strong>advantage</strong> for this one-step hike.
+            <strong>advantage</strong> for this one-step hike. A good prediction
+            can make the updates less noisy.
           </p>
         </div>
         <div>
           <label for="baseline"
-            >Expected reward <output for="baseline" id="prediction"></output
+            >Predicted reward <output for="baseline" id="prediction"></output
           ></label>
           <input
             id="baseline"
@@ -183,14 +186,16 @@
             <h2>PPO</h2>
             <h3>How far is too far?</h3>
             <p>
-              Proximal Policy Optimization can reuse the same batch of hikes for
-              several updates. The policy that collected them stays fixed as a
-              reference.
+              Proximal Policy Optimization can reuse one batch of hikes for
+              several updates. In actor-critic PPO, a
+              <strong>value model</strong>
+              (the critic) predicts the return. Here you set its prediction with
+              the slider.
             </p>
             <p>
-              Suppose we took the lake trail. Its
-              <strong>probability ratio</strong> is its new probability divided
-              by its old one. A ratio of 1 means no change.
+              Suppose the old policy chose the lake. Divide the lake’s new
+              probability by its probability under that old policy. This
+              <strong>ratio</strong> starts at 1 before the first update.
             </p>
           </div>
           <div class="notes">
@@ -200,7 +205,7 @@
               band.
             </p>
             <p class="try">
-              Drag the ratio past 1.2. Then raise the expected reward above +1
+              Drag the ratio past 1.2. Then raise the predicted reward above +1
               and try going below 0.8.
             </p>
             <details>
@@ -216,8 +221,9 @@
               </p>
               <p>
                 Here the old probability is ⅓. This plot isolates one sample’s
-                policy objective. A typical actor-critic implementation learns
-                the baseline with a value network and averages over a batch.
+                policy objective. While the new policy changes, the old
+                probabilities stay fixed for the batch. The slider explores
+                possible updates without training the hiker.
               </p>
             </details>
             <a class="paper" href="https://arxiv.org/abs/1707.06347"
@@ -294,10 +300,11 @@
             min="0.4"
             max="1.6"
             step="0.01"
-            value="1.4"
+            value="1"
           />
           <label for="estimate"
-            >Expected reward <output for="estimate" id="estimate-value"></output
+            >Predicted reward
+            <output for="estimate" id="estimate-value"></output
           ></label>
           <input
             id="estimate"
@@ -315,20 +322,74 @@
           <div class="setup">
             <span class="eyebrow">03 &nbsp; / &nbsp; 2024</span>
             <h2>GRPO</h2>
-            <h3>What if we compare hikes?</h3>
+            <h3>Learning without a value model</h3>
             <p>
-              Group Relative Policy Optimization samples several answers to the
-              same prompt. Think of four hikers starting from the same trailhead
-              with the same policy.
+              Group Relative Policy Optimization
+              <strong>removes the need to train a separate critic</strong>. For
+              a large language model, the critic can be as big as the policy
+              itself.
+            </p>
+            <p>
+              GRPO samples several answers to the same prompt and uses their
+              average reward as the baseline. We spend more compute generating
+              answers but save the memory and computation needed to train the
+              critic.
+            </p>
+          </div>
+        </div>
+        <figure class="models">
+          <table>
+            <caption>
+              Which models do we train?
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">PPO</th>
+                <th scope="col">GRPO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Policy</th>
+                <td>Trained</td>
+                <td>Trained</td>
+              </tr>
+              <tr class="critic">
+                <th scope="row">Value (critic)</th>
+                <td>Trained</td>
+                <td>Not needed</td>
+              </tr>
+              <tr>
+                <th scope="row">Reward</th>
+                <td>Frozen</td>
+                <td>Frozen</td>
+              </tr>
+              <tr>
+                <th scope="row">Reference</th>
+                <td>Frozen</td>
+                <td>Frozen</td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption>
+            In the setup shown in
+            <a href="https://arxiv.org/html/2402.03300v2#S4.F4"
+              >DeepSeekMath, Figure 4 ↗</a
+            >, both methods keep the reward and reference models frozen during a
+            policy update. The reward model still scores each answer.
+          </figcaption>
+        </figure>
+        <div class="story">
+          <div class="setup">
+            <h3>Four hikes, one baseline</h3>
+            <p>
+              Each hike represents one answer to the same prompt. To get its
+              advantage, measure how far its reward sits above or below the
+              group mean in standard deviations.
             </p>
           </div>
           <div class="notes">
-            <p>
-              Each hike is scored against its group. The mean reward becomes the
-              baseline, and the spread of rewards sets the scale. That replaces
-              a separate model, called a critic, that would predict the expected
-              reward.
-            </p>
             <p class="try">
               Keep one lake result fixed. Change the other three to summits,
               then to dead ends. Watch the lake’s advantage flip.
@@ -338,14 +399,16 @@
               <div class="equation">Aᵢ = (Rᵢ − mean(R)) / std(R)</div>
               <p>
                 We use the population standard deviation of these four rewards.
-                If all are equal we assign zero advantage. These bars are
-                training weights, not probability changes.
+                With equal rewards we assign zero advantage. The bars show the
+                weight each hike gets in the policy update.
               </p>
               <p>
-                In the original outcome-supervised algorithm, each token of an
-                answer shares that answer’s advantage. GRPO uses a clipped ratio
-                like PPO and adds a penalty for drifting from a reference model.
-                This experiment isolates the advantage calculation.
+                A language model makes a choice at every token. In the original
+                outcome-supervised algorithm, all tokens in an answer share its
+                advantage. GRPO uses a clipped objective like PPO. A separate KL
+                penalty discourages the policy from drifting too far from a
+                reference model, even when every advantage is zero. This
+                experiment isolates the advantages.
               </p>
             </details>
             <a class="paper" href="https://arxiv.org/abs/2402.03300"
@@ -377,18 +440,148 @@
           <p class="result" id="group-result" role="status"></p>
         </div>
       </section>
+      <section id="verification">
+        <div class="story">
+          <div class="setup">
+            <span class="eyebrow">04 &nbsp; / &nbsp; Verification</span>
+            <h2>Who scores the answer?</h2>
+            <p>
+              GRPO tells us how to compare rewards. We still have to decide how
+              to score each answer. When we can check the work directly, a test
+              can supply the reward. This is
+              <strong>reinforcement learning with verifiable rewards</strong>
+              (RLVR). Both PPO and GRPO can use these rewards.
+            </p>
+            <p>
+              Suppose a model gets a screenshot and a request to build a trail
+              counter. It should start at zero and add one hike per click. Three
+              versions match the screenshot. Which one works?
+            </p>
+          </div>
+          <div class="notes">
+            <p class="try">
+              Test the first click, then the second. The programs stay the same.
+              Changing what we check changes what the model learns.
+            </p>
+            <details>
+              <summary>How the verifier scores each version</summary>
+              <p>
+                Each check counts equally. The reward is the fraction of checks
+                passed so far. We then compute advantages across the three
+                rewards using the same formula as for the hikes.
+              </p>
+              <p>
+                These are hand-built examples. They share the same initial
+                screen. The click tests run the three counters and compare their
+                outputs with the expected count. Even two passing clicks leave
+                room for a bug on the third.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div class="experiment controls" id="verifier">
+          <div class="policy-label">
+            <strong>Three submissions</strong>
+            <button class="reset" id="restart-checks">Reset</button>
+          </div>
+          <p id="check-name">Check 1 · Match the initial screen</p>
+          <div class="submissions">
+            <div>
+              <b>A</b>
+              <div class="counter"><span>0</span> hikes</div>
+            </div>
+            <div>
+              <b>B</b>
+              <div class="counter"><span>0</span> hikes</div>
+            </div>
+            <div>
+              <b>C</b>
+              <div class="counter"><span>0</span> hikes</div>
+            </div>
+          </div>
+          <table class="readings" aria-label="Verifier results by submission">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">A</th>
+                <th scope="col">B</th>
+                <th scope="col">C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Passed</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Reward</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Advantage</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="button" id="check">Test the first click</button>
+          <p class="result" id="verdict" role="status"></p>
+        </div>
+      </section>
       <aside class="closing">
-        <h2>From trails to <em>tokens</em></h2>
+        <h2>Why checking can be <em>easier</em></h2>
         <p>
-          A language model makes a choice at every token. A whole answer can
-          receive a single reward, just as a hike gets a score at the end. The
-          hard part is deciding which choices deserve credit.
+          Writing a working page from a screenshot takes many decisions.
+          Checking a counter takes a couple of clicks. Once we’ve written those
+          tests, we can run them on thousands of submissions.
         </p>
         <p>
-          REINFORCE shows how a reward changes a policy. PPO limits the
-          incentive to move too far on one batch. GRPO uses other answers to the
-          same question to estimate advantage.
+          Jason Wei calls this the <strong>asymmetry of verification</strong>.
+          His verifier’s rule suggests that a task becomes easier to train for
+          when we can score it quickly, reliably and at scale.
         </p>
+        <dl class="effort">
+          <div>
+            <dt>Easier to check</dt>
+            <dd>
+              Finding a route that visits every peak before sunset can take
+              hours. Given a route and trail times, just check the stops and add
+              up the minutes.
+            </dd>
+          </div>
+          <div>
+            <dt>Similar effort</dt>
+            <dd>
+              To verify the total distance in a long hike log, you might end up
+              doing exactly the same sum as the person who calculated it.
+            </dd>
+          </div>
+          <div>
+            <dt>Harder to check</dt>
+            <dd>
+              It takes seconds to claim a trail is safe after a storm.
+              Confirming that could mean inspecting every crossing on foot.
+            </dd>
+          </div>
+        </dl>
+        <p>
+          We can change that balance by investing in better checks. A counter
+          has a clear target, and passing two tests out of three gives us a way
+          to reward partial progress. But a fast test is useful only if it
+          measures what we care about. A screenshot alone would give a static
+          picture full marks.
+        </p>
+        <a
+          class="reading"
+          href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law"
+          >Read Jason Wei’s “Asymmetry of verification and verifier’s rule”
+          ↗</a
+        >
       </aside>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
