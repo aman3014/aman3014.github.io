@@ -28,7 +28,7 @@ export const routes = {
       "4M26HRTNZRAEGCHNELCTXZPF343YCEKMELWIHGCUVZDYPREWI3AJQ5KA7HOZNNKXSZ3PQHER7AKWNMDAL4RP5GA=",
   },
   rheindamm: {
-    name: "Rheindamm",
+    name: "Liechtenstein · Rheindamm",
     kind: "Ride",
     lat: 47.24,
     lng: 9.55,

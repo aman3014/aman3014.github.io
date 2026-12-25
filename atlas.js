@@ -1,5 +1,5 @@
-import { photos } from "./atlas-photos.js?v=trips4";
-import { countries, photoNotes } from "./atlas-data.js?v=travel1";
+import { photos } from "./atlas-photos.js?v=travel2";
+import { countries, photoNotes } from "./atlas-data.js?v=travel2";
 
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
@@ -410,7 +410,7 @@ function navigate(kind, id) {
 
 async function loadRoutes() {
   const [module] = await Promise.all([
-    import("./travel-routes.js?v=travel1"),
+    import("./travel-routes.js?v=travel2"),
     import("./vendor/leaflet/leaflet.js").catch(() => null),
   ]);
   return module.mountRoutes(routeView, navigate);

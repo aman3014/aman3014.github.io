@@ -38,7 +38,13 @@ export const photos = [
     "icml-hawaii",
   ],
   ["AT", "messe-wien", "At Messe Wien for ICML", "Jul 2024", "icml-vienna"],
-  ["AT", "ride2", "Crossing into Vorarlberg", null, "vorarlberg"],
+  [
+    "LI",
+    "ride2",
+    "Liechtenstein · At the Austrian border",
+    "Aug 2025",
+    "rheindamm",
+  ],
   ["GB", "ride1", "Group ride near London"],
   [
     "US",

@@ -1,7 +1,7 @@
-import { countries } from "./atlas-data.js?v=travel1";
-import { photos } from "./atlas-photos.js?v=trips4";
-import { routes } from "./route-data.js?v=unified1";
-import { createExplorer } from "./routes.js?v=travel1";
+import { countries } from "./atlas-data.js?v=travel2";
+import { photos } from "./atlas-photos.js?v=travel2";
+import { routes } from "./route-data.js?v=travel2";
+import { createExplorer } from "./routes.js?v=travel2";
 import { mountPassport } from "./passport.js?v=travel1";
 
 const activities = {

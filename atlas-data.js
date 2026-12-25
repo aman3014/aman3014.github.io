@@ -1,5 +1,5 @@
 import { journey } from "./journey.js?v=unified1";
-import { routes } from "./route-data.js?v=unified1";
+import { routes } from "./route-data.js?v=travel2";
 
 // Globe coordinates mark a featured stop in each country, not a GPS track.
 export const countries = [
@@ -21,20 +21,9 @@ export const countries = [
     code: "AT",
     name: "Austria",
     lived: false,
-    lat: 47.35,
-    lng: 9.9,
-    places: [
-      {
-        name: "Vorarlberg",
-        kind: "Ride",
-        id: "vorarlberg",
-        lat: 47.35,
-        lng: 9.9,
-        description:
-          "I crossed into Austria by bike and stopped for a photo at the border sign.",
-        href: "#rides/vorarlberg",
-      },
-    ],
+    lat: 48.22,
+    lng: 16.41,
+    places: [],
   },
   {
     code: "LI",

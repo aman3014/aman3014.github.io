@@ -65,6 +65,8 @@ export function createExplorer(root, kind, stops, onNavigate) {
   const note = root.querySelector("#recording-note");
 
   for (const recorded of [true, false]) {
+    const trips = stops.filter((s) => Boolean(s.strava) === recorded);
+    if (!trips.length) continue;
     const group = document.createElement("optgroup");
     group.label = recorded ? "Recorded routes" : "More " + kind;
     if (!recorded) {
@@ -73,7 +75,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
       heading.textContent = group.label;
       list.append(heading);
     }
-    for (const stop of stops.filter((s) => Boolean(s.strava) === recorded)) {
+    for (const stop of trips) {
       const link = document.createElement("a");
       localLink(link, kind, stop.id);
       link.dataset.route = stop.id;
