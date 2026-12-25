@@ -1,5 +1,5 @@
 import { journey } from "./journey.js?v=unified1";
-import { routes } from "./route-data.js?v=travel2";
+import { routes } from "./route-data.js?v=hikes2";
 
 // Globe coordinates mark a featured stop in each country, not a GPS track.
 export const countries = [
@@ -204,24 +204,6 @@ const outings = [
     23.1,
     72.5,
     "A morning at the driving range, close to where I grew up.",
-  ],
-  [
-    "CH",
-    "lakes",
-    "Hike",
-    "Lakes above Zermatt",
-    46.01,
-    7.8,
-    "The water was still enough to see the whole Matterhorn twice.",
-  ],
-  [
-    "IT",
-    "praiano",
-    "Hike",
-    "Above Praiano",
-    40.62,
-    14.5,
-    "A stretch of the Amalfi Coast on foot, high above the water.",
   ],
   [
     "IT",

@@ -96,6 +96,7 @@ export const routes = {
     code: "US",
     distance: "6.88 km",
     ascent: "148 m",
+    date: "30 Oct 2026",
     preview:
       "ZKCPKNYUR6HN72Q3TXQIXV2CMSESLV5N3XEJ2DXODHLEMF6WN7Z33Q6JJ4NJGD52XHWLVTD57V52I7OHKGCGZOQ=",
   },
@@ -108,6 +109,7 @@ export const routes = {
     code: "US",
     distance: "22.09 km",
     ascent: "682 m",
+    date: "24 Oct 2026",
     preview:
       "DVBI2FUITHIRCSO6C47CBCQI4M7KWGLRWMEFFKZIIW7BESY4QRFWU6IJHWOJRT4U3CAGVCP5HCYFCGRQPEH3IUH4",
   },
@@ -120,6 +122,7 @@ export const routes = {
     code: "US",
     distance: "4.58 km",
     ascent: "173 m",
+    date: "15 Aug 2026",
     preview:
       "DDTPEFEBXATJPBDKKOLFUXVP4XAB3L6D5TRJI4XRJIBQHSMHDP3WEOQTCHX5I3KWG5OU3J7DPTU36TVX3X3B3CA=",
   },
@@ -133,6 +136,7 @@ export const routes = {
     code: "US",
     distance: "6.94 km",
     ascent: "489 m",
+    date: "22 Sep 2025",
     preview:
       "RXQ632JF2LZLKQFVZNWBLTPPRHVJVWAIKLLHWWUXHBW4W7R2TOQD6PTFKAGM7Z6EYMWZG2V4MERB2RK46JFTA===",
   },
@@ -146,6 +150,7 @@ export const routes = {
     code: "US",
     distance: "15.09 km",
     ascent: "154 m",
+    date: "21 Sep 2025",
     preview:
       "KXJSUG5A7DXCU55RZ5PPYOJTHUNG77X6OSED3P65XYPBA2JG4J2PFHASGUC6Y3SO3NZ75ZGY43LVGP6CP2WBI===",
   },
@@ -159,6 +164,7 @@ export const routes = {
     code: "US",
     distance: "6.23 km",
     ascent: "278 m",
+    date: "20 Sep 2025",
     preview:
       "INXBCP4NTK4AOJQQA5Z5PJR3IPM4UHTE7N5FLCA6DTW4Z5YITIPVEAWKGMDYMDXS63UHLBRJ2AYRGMGD4S3F2===",
   },
@@ -171,6 +177,7 @@ export const routes = {
     code: "US",
     distance: "3.40 km",
     ascent: "216 m",
+    date: "20 Apr 2025",
     preview:
       "YC4FWADJIVW5OPAKOTINGZGFVM5JO6SRCTKC4YKOAOIBLR4YWAS35DTXROAOFZ7EVEQKHHBBRPVHTTSVQQRX6===",
   },
@@ -184,7 +191,133 @@ export const routes = {
     code: "US",
     distance: "30 km",
     ascent: "2,171 m",
+    date: "19 Apr 2025",
     preview:
       "N7YN2JY5TVGSSG3ARTEBCVIIQWOODOFDMHLWSLIPJ42UASSWLI6DYZHC6D7SBLHTSYGALWXKU6SF6EUFC6NUC===",
+  },
+  "seven-sisters": {
+    name: "Seven Sisters",
+    kind: "Hike",
+    lat: 50.76,
+    lng: 0.18,
+    description:
+      "From Seaford to Eastbourne along the chalk cliffs, with a detour inland to cross the Cuckmere at Exceat.",
+    code: "GB",
+    distance: "21.52 km",
+    ascent: "609 m",
+    date: "25 Aug 2024",
+    preview:
+      "MAQVVJW6YL33DUMO7L5QKOEXVDBGJ4KPP2VYZVOXUWOLYI2IZ55W262FOYUBEZDPXXDUFER4DT2P3DTWLY23I===",
+  },
+  "franconia-ridge": {
+    name: "Franconia Ridge · Mount Lafayette",
+    kind: "Hike",
+    lat: 44.16,
+    lng: -71.64,
+    description:
+      "The Franconia Ridge Loop in New Hampshire’s White Mountains took me over Mount Lafayette.",
+    code: "US",
+    distance: "18.38 km",
+    ascent: "1,269 m",
+    date: "14 Jun 2026",
+    preview:
+      "6KD4Z5J5GCVJZ4W3NFCIIBMATGM7GYQGXCHA5BJEMU6JSXN62Y4B2N4ZAMHFRFQAHTB5IMONVA7UNLT4WJCVUCY=",
+  },
+  snowdon: {
+    name: "Snowdon (Yr Wyddfa)",
+    kind: "Hike",
+    lat: 53.07,
+    lng: -4.08,
+    description:
+      "The last peak on the itinerary. By the time I got to Wales, I’d stopped watching the clock.",
+    code: "GB",
+    distance: "15.03 km",
+    ascent: "979 m",
+    date: "28 Jul 2025",
+    preview:
+      "RCAOUBITAEYFOMTHYKRT2MISNBCZTBUO2CNZII4MG4WJ6FK7VT77A54TNO6SZRQBVX22YEKX7SDIGSHOAANDI===",
+  },
+  "ben-nevis": {
+    name: "Ben Nevis",
+    kind: "Hike",
+    lat: 56.8,
+    lng: -5,
+    description:
+      "The first climb of my Three Peaks attempt. I twisted my ankle on the way down.",
+    code: "GB",
+    distance: "14.43 km",
+    ascent: "1,116 m",
+    date: "27 Jul 2025",
+    preview:
+      "KRNLFVBJYDL7YNHYY2K42SGUBLJH3NORXMS2CWSKVFBAYYS7JEOUTPMYQUA57BFRDRNEMNAT4MCDYJQNUOFC2===",
+  },
+  "ouse-valley": {
+    name: "Ouse Valley Viaduct",
+    kind: "Hike",
+    lat: 51.03,
+    lng: -0.11,
+    description:
+      "A spring walk through West Sussex to the brick arches of the Ouse Valley Viaduct.",
+    code: "GB",
+    distance: "11.68 km",
+    ascent: "359 m",
+    date: "12 Apr 2025",
+    preview:
+      "LJJXNPMFKU4OPCIQCFZ6NQHUZTJZTR4VYCG6WYF4RNFOG3C3VFMKKP24XPITEOHAN7E23RT4LCPYQWHH3JWYK===",
+  },
+  lakes: {
+    name: "Zermatt · Five Lakes Trail",
+    kind: "Hike",
+    lat: 46.01,
+    lng: 7.8,
+    description:
+      "The water was still enough to see the whole Matterhorn twice.",
+    code: "CH",
+    distance: "11.39 km",
+    ascent: "264 m",
+    date: "28 Sep 2026",
+    preview:
+      "GKVVLNRFQ3WJQQJ4ZJMI4LVNA6COSZBUVOLHKEAQWU4MDX6SP6QMRL4NMBTG5FXZJ3F3YY7X6DIOQA3V3G7QBSY=",
+  },
+  praiano: {
+    name: "Amalfi Coast · Path of the Gods",
+    kind: "Hike",
+    lat: 40.62,
+    lng: 14.5,
+    description: "A stretch of the Amalfi Coast on foot, high above Praiano.",
+    code: "IT",
+    distance: "11.00 km",
+    ascent: "498 m",
+    date: "3 Aug 2024",
+    preview:
+      "IRD5NNOQQCLUMPWQQCN2MP4CK6X2W4KEVGXRWICLBTPSJEJJWLWLV5L5ESG227HLWI5SUZBMGCUQ3MPW27HYU===",
+  },
+  "box-hill": {
+    name: "Box Hill",
+    kind: "Hike",
+    lat: 51.25,
+    lng: -0.31,
+    description:
+      "A February walk in the Surrey Hills, with 432 metres of climbing around Box Hill.",
+    code: "GB",
+    distance: "10.71 km",
+    ascent: "432 m",
+    date: "16 Feb 2025",
+    preview:
+      "U66HK6SBUGCA5KIHIKDPGZR24PEFU27ODHC2Z5SRUXOV7B2BWKHU7IYH4I2J4JDUJTIVWAPRXJSRXG4KHJ5M4===",
+  },
+  "matterhorn-trails": {
+    name: "Zermatt · Below the Matterhorn",
+    kind: "Hike",
+    lat: 46,
+    lng: 7.72,
+    description:
+      "My first of two days hiking above Zermatt, a day before the Five Lakes Trail.",
+    code: "CH",
+    distance: "9.84 km",
+    ascent: "520 m",
+    date: "27 Sep 2026",
+    preview:
+      "PBNKHJX6RBPNEOWOKMQ63AZ5QJN3USMVCX4VXNQULQUCSGQTFCVYFMOMSPUOQOZGP2ZNHIQPC3UCCFPRDDYRH2Y=",
   },
 };

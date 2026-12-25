@@ -1,10 +1,19 @@
-import { countries } from "./atlas-data.js?v=travel2";
+import { countries } from "./atlas-data.js?v=hikes2";
 import { photos } from "./atlas-photos.js?v=travel2";
-import { routes } from "./route-data.js?v=travel2";
+import { routes } from "./route-data.js?v=hikes2";
 import { createExplorer } from "./routes.js?v=hikes1";
 import { mountPassport } from "./passport.js?v=travel1";
 
 const activities = {
+  "seven-sisters": "12241181401",
+  "franconia-ridge": "18920973930",
+  snowdon: "15261595745",
+  "ben-nevis": "15252602375",
+  "ouse-valley": "14157410316",
+  lakes: "20362529995",
+  praiano: "12057947542",
+  "box-hill": "13645265033",
+  "matterhorn-trails": "20350080200",
   windsor: "19555776198",
   "cape-cod": "19000926751",
   rheindamm: "15570911140",
@@ -31,6 +40,8 @@ function outings(kind) {
       strava: "https://www.strava.com/activities/" + activities[id],
       stats: route.distance + " · " + route.ascent + " ascent",
     }));
+  if (kind === "hikes")
+    trips.sort((a, b) => parseFloat(b.distance) - parseFloat(a.distance));
   for (const country of countries) {
     for (const place of country.places) {
       if (place.kind === activity && !routes[place.id])
