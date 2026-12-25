@@ -2,10 +2,11 @@
 (() => {
   const system = matchMedia("(prefers-color-scheme: dark)");
   let preference = "system";
-  let picker;
+  let slider;
+  const modes = ["light", "system", "dark"];
   const icons = {
     system:
-      '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>',
+      '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/>',
     light:
       '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
     dark: '<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>',
@@ -22,11 +23,15 @@
       root.dataset.theme = theme;
       window.dispatchEvent(new Event("themechange"));
     }
-    if (picker) {
-      const select = picker.querySelector("select");
-      select.value = preference;
-      picker.querySelector("span").textContent = select.selectedOptions[0].text;
-      picker.querySelector("svg").innerHTML = icons[preference];
+    if (slider) {
+      const position = modes.indexOf(preference);
+      slider.value = position;
+      slider.setAttribute(
+        "aria-valuetext",
+        preference === "system" ? "System (" + theme + ")" : preference,
+      );
+      slider.parentElement.style.setProperty("--position", position);
+      slider.parentElement.dataset.mode = preference;
     }
   }
   function readTheme() {
@@ -47,18 +52,19 @@
     if (e.persisted) readTheme();
   });
   document.addEventListener("DOMContentLoaded", () => {
-    picker = document.createElement("label");
+    const picker = document.createElement("div");
     picker.className = "theme-picker";
-    picker.title = "Colour theme";
-    picker.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"></svg>
-      <span aria-hidden="true"></span>
-      <select aria-label="Colour theme">
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>`;
-    picker.querySelector("select").onchange = (event) => {
-      preference = event.target.value;
+    picker.innerHTML =
+      modes
+        .map(
+          (mode) =>
+            `<svg class="${mode}" viewBox="0 0 24 24" aria-hidden="true">${icons[mode]}</svg>`,
+        )
+        .join("") +
+      `<input type="range" min="0" max="2" step="1" aria-label="Colour theme" title="Light · System · Dark">`;
+    slider = picker.querySelector("input");
+    slider.oninput = () => {
+      preference = modes[slider.valueAsNumber];
       try {
         if (preference === "system") localStorage.removeItem("theme");
         else localStorage.setItem("theme", preference);

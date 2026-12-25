@@ -942,27 +942,32 @@ dialog::backdrop {
 :root[data-theme="dark"] .legend span + span::before {
   background: #ffce83;
 }
-@media (max-width: 760px) {
-  .atlas-header .theme-picker span {
-    display: none;
-  }
+@media (max-width: 580px) {
   .atlas-header .theme-picker {
-    gap: 3px;
+    --step: 32px;
+  }
+  .atlas-header .theme-picker svg {
+    width: 16px;
+    height: 16px;
   }
 }
-@media (max-width: 440px) {
+@media (max-width: 480px) {
   .atlas-header h1 {
     font-size: 22px;
   }
-  .atlas-header .theme-picker {
-    min-width: 36px;
-  }
-}
-@media (max-width: 374px) {
   .atlas-header h1 span {
     display: none;
   }
   .atlas-header em {
     text-transform: capitalize;
+  }
+}
+@media (max-width: 370px) {
+  .atlas-header h1 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .atlas-header nav {
+    margin-right: auto;
   }
 }
