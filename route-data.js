@@ -2,6 +2,7 @@
 // map markers. The preview keys refer to the public recordings on Strava.
 export const routes = {
   windsor: {
+    activityId: "19555776198",
     name: "Windsor",
     kind: "Ride",
     lat: 51.48,
@@ -15,6 +16,7 @@ export const routes = {
       "QY53DN5DVON2LFENCZHV3W6QRLPNHKTZDT4W4GZL23ACBCTCCKBD6JD3C6WINNYC7IKZKUEFSNWS3VN7MY7BUKQ=",
   },
   "cape-cod": {
+    activityId: "19000926751",
     name: "Cape Cod",
     kind: "Ride",
     lat: 41.58,
@@ -28,6 +30,7 @@ export const routes = {
       "4M26HRTNZRAEGCHNELCTXZPF343YCEKMELWIHGCUVZDYPREWI3AJQ5KA7HOZNNKXSZ3PQHER7AKWNMDAL4RP5GA=",
   },
   rheindamm: {
+    activityId: "15570911140",
     name: "Liechtenstein · Rheindamm",
     kind: "Ride",
     lat: 47.24,
@@ -42,6 +45,7 @@ export const routes = {
     interactive: true,
   },
   lucerne: {
+    activityId: "15561991548",
     name: "Lucerne",
     kind: "Ride",
     lat: 47.05,
@@ -57,6 +61,7 @@ export const routes = {
     interactive: true,
   },
   zurichsee: {
+    activityId: "15548559549",
     name: "Zürichsee",
     kind: "Ride",
     lat: 47.24,
@@ -71,6 +76,7 @@ export const routes = {
     interactive: true,
   },
   "beaconsfield-marlow": {
+    activityId: "13824714059",
     name: "Beaconsfield / Marlow",
     kind: "Ride",
     lat: 51.59,
@@ -88,6 +94,7 @@ export const routes = {
     interactive: true,
   },
   "congress-trail": {
+    activityId: "20796427984",
     name: "Sequoia · Congress Trail",
     kind: "Hike",
     lat: 36.58,
@@ -101,6 +108,7 @@ export const routes = {
       "ZKCPKNYUR6HN72Q3TXQIXV2CMSESLV5N3XEJ2DXODHLEMF6WN7Z33Q6JJ4NJGD52XHWLVTD57V52I7OHKGCGZOQ=",
   },
   pinnacles: {
+    activityId: "20718633039",
     name: "Pinnacles",
     kind: "Hike",
     lat: 36.4906,
@@ -114,6 +122,7 @@ export const routes = {
       "DVBI2FUITHIRCSO6C47CBCQI4M7KWGLRWMEFFKZIIW7BESY4QRFWU6IJHWOJRT4U3CAGVCP5HCYFCGRQPEH3IUH4",
   },
   beehive: {
+    activityId: "19757519997",
     name: "Acadia · Beehive Trail",
     kind: "Hike",
     lat: 44.33,
@@ -127,6 +136,7 @@ export const routes = {
       "DDTPEFEBXATJPBDKKOLFUXVP4XAB3L6D5TRJI4XRJIBQHSMHDP3WEOQTCHX5I3KWG5OU3J7DPTU36TVX3X3B3CA=",
   },
   "angels-landing": {
+    activityId: "15910628864",
     name: "Zion · Angels Landing",
     kind: "Hike",
     lat: 37.2692,
@@ -141,6 +151,7 @@ export const routes = {
       "RXQ632JF2LZLKQFVZNWBLTPPRHVJVWAIKLLHWWUXHBW4W7R2TOQD6PTFKAGM7Z6EYMWZG2V4MERB2RK46JFTA===",
   },
   "the-narrows": {
+    activityId: "15894349490",
     name: "Zion · The Narrows",
     kind: "Hike",
     lat: 37.3119,
@@ -155,6 +166,7 @@ export const routes = {
       "KXJSUG5A7DXCU55RZ5PPYOJTHUNG77X6OSED3P65XYPBA2JG4J2PFHASGUC6Y3SO3NZ75ZGY43LVGP6CP2WBI===",
   },
   "bryce-canyon": {
+    activityId: "15882023567",
     name: "Bryce Canyon",
     kind: "Hike",
     lat: 37.593,
@@ -169,6 +181,7 @@ export const routes = {
       "INXBCP4NTK4AOJQQA5Z5PJR3IPM4UHTE7N5FLCA6DTW4Z5YITIPVEAWKGMDYMDXS63UHLBRJ2AYRGMGD4S3F2===",
   },
   "dead-giant": {
+    activityId: "14236914374",
     name: "Yosemite · Dead Giant Tunnel Tree",
     kind: "Hike",
     lat: 37.76,
@@ -182,6 +195,7 @@ export const routes = {
       "YC4FWADJIVW5OPAKOTINGZGFVM5JO6SRCTKC4YKOAOIBLR4YWAS35DTXROAOFZ7EVEQKHHBBRPVHTTSVQQRX6===",
   },
   "mist-panorama": {
+    activityId: "14228978678",
     name: "Yosemite · Mist and Panorama Trails",
     kind: "Hike",
     lat: 37.73,
@@ -196,6 +210,7 @@ export const routes = {
       "N7YN2JY5TVGSSG3ARTEBCVIIQWOODOFDMHLWSLIPJ42UASSWLI6DYZHC6D7SBLHTSYGALWXKU6SF6EUFC6NUC===",
   },
   "seven-sisters": {
+    activityId: "12241181401",
     name: "Seven Sisters",
     kind: "Hike",
     lat: 50.76,
@@ -210,6 +225,7 @@ export const routes = {
       "MAQVVJW6YL33DUMO7L5QKOEXVDBGJ4KPP2VYZVOXUWOLYI2IZ55W262FOYUBEZDPXXDUFER4DT2P3DTWLY23I===",
   },
   "franconia-ridge": {
+    activityId: "18920973930",
     name: "Franconia Ridge · Mount Lafayette",
     kind: "Hike",
     lat: 44.16,
@@ -224,6 +240,7 @@ export const routes = {
       "6KD4Z5J5GCVJZ4W3NFCIIBMATGM7GYQGXCHA5BJEMU6JSXN62Y4B2N4ZAMHFRFQAHTB5IMONVA7UNLT4WJCVUCY=",
   },
   snowdon: {
+    activityId: "15261595745",
     name: "Snowdon (Yr Wyddfa)",
     kind: "Hike",
     lat: 53.07,
@@ -238,6 +255,7 @@ export const routes = {
       "RCAOUBITAEYFOMTHYKRT2MISNBCZTBUO2CNZII4MG4WJ6FK7VT77A54TNO6SZRQBVX22YEKX7SDIGSHOAANDI===",
   },
   "ben-nevis": {
+    activityId: "15252602375",
     name: "Ben Nevis",
     kind: "Hike",
     lat: 56.8,
@@ -252,6 +270,7 @@ export const routes = {
       "KRNLFVBJYDL7YNHYY2K42SGUBLJH3NORXMS2CWSKVFBAYYS7JEOUTPMYQUA57BFRDRNEMNAT4MCDYJQNUOFC2===",
   },
   "ouse-valley": {
+    activityId: "14157410316",
     name: "Ouse Valley Viaduct",
     kind: "Hike",
     lat: 51.03,
@@ -266,6 +285,7 @@ export const routes = {
       "LJJXNPMFKU4OPCIQCFZ6NQHUZTJZTR4VYCG6WYF4RNFOG3C3VFMKKP24XPITEOHAN7E23RT4LCPYQWHH3JWYK===",
   },
   lakes: {
+    activityId: "20362529995",
     name: "Zermatt · Five Lakes Trail",
     kind: "Hike",
     lat: 46.01,
@@ -280,6 +300,7 @@ export const routes = {
       "GKVVLNRFQ3WJQQJ4ZJMI4LVNA6COSZBUVOLHKEAQWU4MDX6SP6QMRL4NMBTG5FXZJ3F3YY7X6DIOQA3V3G7QBSY=",
   },
   praiano: {
+    activityId: "12057947542",
     name: "Amalfi Coast · Path of the Gods",
     kind: "Hike",
     lat: 40.62,
@@ -293,6 +314,7 @@ export const routes = {
       "IRD5NNOQQCLUMPWQQCN2MP4CK6X2W4KEVGXRWICLBTPSJEJJWLWLV5L5ESG227HLWI5SUZBMGCUQ3MPW27HYU===",
   },
   "box-hill": {
+    activityId: "13645265033",
     name: "Box Hill",
     kind: "Hike",
     lat: 51.25,
@@ -307,6 +329,7 @@ export const routes = {
       "U66HK6SBUGCA5KIHIKDPGZR24PEFU27ODHC2Z5SRUXOV7B2BWKHU7IYH4I2J4JDUJTIVWAPRXJSRXG4KHJ5M4===",
   },
   "matterhorn-trails": {
+    activityId: "20350080200",
     name: "Zermatt · Below the Matterhorn",
     kind: "Hike",
     lat: 46,

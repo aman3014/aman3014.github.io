@@ -1,34 +1,8 @@
-import { countries } from "./atlas-data.js?v=hikes2";
+import { countries } from "./atlas-data.js?v=routes3";
 import { photos } from "./atlas-photos.js?v=travel2";
-import { routes } from "./route-data.js?v=hikes2";
+import { routes } from "./route-data.js?v=routes3";
 import { createExplorer } from "./routes.js?v=peaks1";
 import { mountPassport } from "./passport.js?v=travel1";
-
-const activities = {
-  "seven-sisters": "12241181401",
-  "franconia-ridge": "18920973930",
-  snowdon: "15261595745",
-  "ben-nevis": "15252602375",
-  "ouse-valley": "14157410316",
-  lakes: "20362529995",
-  praiano: "12057947542",
-  "box-hill": "13645265033",
-  "matterhorn-trails": "20350080200",
-  windsor: "19555776198",
-  "cape-cod": "19000926751",
-  rheindamm: "15570911140",
-  lucerne: "15561991548",
-  zurichsee: "15548559549",
-  "beaconsfield-marlow": "13824714059",
-  "congress-trail": "20796427984",
-  pinnacles: "20718633039",
-  beehive: "19757519997",
-  "angels-landing": "15910628864",
-  "the-narrows": "15894349490",
-  "bryce-canyon": "15882023567",
-  "dead-giant": "14236914374",
-  "mist-panorama": "14228978678",
-};
 
 function outings(kind) {
   const activity = kind === "rides" ? "Ride" : "Hike";
@@ -37,7 +11,7 @@ function outings(kind) {
     .map(([id, route]) => ({
       ...route,
       id,
-      strava: "https://www.strava.com/activities/" + activities[id],
+      strava: "https://www.strava.com/activities/" + route.activityId,
       stats: route.distance + " · " + route.ascent + " ascent",
     }));
   if (kind === "hikes")
@@ -67,7 +41,7 @@ const threePeaks = `<section class="three-peaks" aria-labelledby="peaks-title">
   <div>
     <span class="eyebrow">National Three Peaks Challenge · July 2025</span>
     <h2 id="peaks-title">Two out of <em>three</em></h2>
-    <p>The plan was to climb the highest mountains in Scotland, England and Wales in 24 hours. I twisted my ankle on the way down from Ben Nevis and sat out Scafell Pike. That was the end of the challenge. The next day I climbed Snowdon at my usual pace.</p>
+    <p>The plan was to climb the highest mountains in Scotland, England and Wales in 24 hours. I twisted my ankle on the way down from Ben Nevis and sat out Scafell Pike. That was the end of the challenge. The next day I climbed Snowdon without rushing.</p>
   </div>
   <div class="peaks">
     <a href="#hikes/ben-nevis">
