@@ -1,4 +1,4 @@
-import { photos } from "./atlas-photos.js?v=trips3";
+import { photos } from "./atlas-photos.js?v=trips4";
 import { countries, photoNotes } from "./atlas-data.js?v=trips3";
 
 const $ = (selector) => document.querySelector(selector);
@@ -326,6 +326,7 @@ const redirects = new Map([
   ["#dunvegan", "GB"],
   ["#loch", "GB"],
   ["#furore", "IT"],
+  ["#sequoia", "congress-trail"],
 ]);
 const hash = redirects.get(location.hash) ?? location.hash.slice(1);
 // Older links to former activity markers now open the corresponding photo.

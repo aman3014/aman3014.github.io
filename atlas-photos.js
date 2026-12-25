@@ -64,7 +64,6 @@ export const photos = [
   ["US", "lookout", "Above Zion Canyon", "Sep 2025", "angels-landing"],
   ["US", "ridge", "Along the ridge, Zion", "Sep 2025", "angels-landing"],
   ["US", "mist", "A rainbow in Yosemite", "Apr 2025", "mist-panorama"],
-  ["US", "sequoia", "Among the giant sequoias", "Oct 2026", "congress-trail"],
   [
     "US",
     "death-valley",
