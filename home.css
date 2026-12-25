@@ -69,7 +69,7 @@ section > .eyebrow::after {
 }
 article {
   display: grid;
-  grid-template-columns: 21% minmax(0, 1fr) 24%;
+  grid-template-columns: 21% minmax(0, 1fr) var(--media-width, 24%);
   align-items: start;
   column-gap: 5%;
   padding: clamp(36px, 4vw, 58px) 0;
@@ -133,19 +133,23 @@ article h3 {
   object-fit: cover;
   border-radius: 10px;
 }
+#mai {
+  --media-width: 30%;
+}
 .team-photos {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   align-items: start;
 }
+.team-photos .media {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  cursor: zoom-in;
+}
 .team-photos img {
   aspect-ratio: 4/3;
-}
-@media (min-width: 741px) {
-  .team-photos .media:last-child {
-    grid-template-columns: 34% 1fr;
-    align-items: center;
-  }
 }
 #floor-segmentation img {
   aspect-ratio: 16/9;
@@ -280,14 +284,18 @@ dialog > p {
 #meta-post {
   width: min(560px, 96vw);
 }
-#team-discussion {
+.photo-viewer {
   width: min(1080px, 94vw);
 }
-#team-discussion img {
+.photo-viewer img {
   width: 100%;
   height: auto;
-  max-height: calc(92dvh - 124px);
+  max-height: calc(92dvh - 158px);
   object-fit: contain;
+}
+.photo-viewer a {
+  display: inline-block;
+  margin-top: 10px;
 }
 #biped-video {
   width: min(880px, 94vw);
@@ -372,8 +380,11 @@ dialog > p {
   }
 }
 @media (max-width: 980px) {
+  #mai {
+    --media-width: 38%;
+  }
   article {
-    grid-template-columns: 1fr 31%;
+    grid-template-columns: 1fr var(--media-width, 31%);
     row-gap: 22px;
   }
   article header {
@@ -431,14 +442,6 @@ dialog > p {
     align-items: center;
     gap: 16px;
     font-size: 14px;
-  }
-  .team-photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .team-photos .media {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    font-size: 13px;
   }
   .split {
     margin-top: 24px;
