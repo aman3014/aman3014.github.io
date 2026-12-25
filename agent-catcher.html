@@ -58,17 +58,22 @@ nothing is required of you — <a href="/">return to the homepage</a>.</p>
     return;
   }
   try { localStorage.setItem("agent_catcher_last_email", String(Date.now())); } catch (e) {}
-  fetch("https://formsubmit.co/ajax/amanbansal3014@gmail.com", {
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+  fetch("https://formsubmit.co/ajax/63473789dd0c6e066c3a78c679fe07ed", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify(data),
-    keepalive: true
+    keepalive: true,
+    signal: ctrl ? ctrl.signal : undefined
   }).then(function (r) {
+    clearTimeout(timer);
     document.getElementById("status").textContent =
       r.ok ? "Visit logged and emailed to the site owner." :
              "Visit logged locally; email endpoint returned " + r.status + ".";
   }).catch(function () {
-    document.getElementById("status").textContent = "Visit logged locally; email send failed.";
+    clearTimeout(timer);
+    document.getElementById("status").textContent = "Visit logged locally; email send failed or timed out.";
   });
 })();
 </script>
