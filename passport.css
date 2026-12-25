@@ -64,12 +64,17 @@
 }
 .passport-tools button[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--paper);
 }
 .passport-tools input {
-  border-color: #a9b4a8;
+  border-color: color-mix(in srgb, var(--line) 65%, var(--muted));
+  color: var(--ink);
   max-width: 100%;
   width: 16rem;
+}
+.passport-tools input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .passport-results {
@@ -99,7 +104,7 @@
 }
 .passport-list li:not(.visited)::before {
   content: "";
-  border: 1.5px dashed #919e8f;
+  border: 1.5px dashed color-mix(in srgb, var(--muted) 60%, var(--line));
   width: 14px;
   height: 14px;
   flex-shrink: 0;
@@ -129,6 +134,14 @@
   width: 100%;
   max-width: 155px;
   transform: rotate(-6deg);
+}
+/* Each stamp has its own ink color, so keep a light paper disk beneath it. */
+:root[data-theme="dark"] .passport-list {
+  --stamp-paper: var(--ink);
+}
+:root[data-theme="dark"] .passport-list .visited svg {
+  background: var(--stamp-paper);
+  border-radius: 50%;
 }
 .passport-list .visited:nth-child(even) svg {
   transform: rotate(5deg);

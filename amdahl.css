@@ -1,87 +1,137 @@
 main header {
   padding: clamp(32px, 4vw, 56px) 0;
-}
-main header a {
-  text-decoration: none;
+  border-bottom: 1px solid var(--line);
 }
 h1 {
-  margin: 20px 0 14px;
+  margin: 22px 0 16px;
+  max-width: 18ch;
 }
 main header p,
-aside p {
+.closing {
   font: clamp(22px, 2.3vw, 29px) / 1.35 var(--serif);
   max-width: 58ch;
   text-wrap: pretty;
   letter-spacing: -0.02em;
   margin: 0;
 }
-h2 {
-  font-size: clamp(34px, 3.6vw, 48px);
-}
-section {
+.essay {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: 7%;
-  align-items: start;
-  padding: clamp(32px, 4vw, 56px) 0;
+  grid-template-columns: 200px minmax(0, 760px);
+  gap: clamp(40px, 6vw, 90px);
+  padding-top: clamp(32px, 4vw, 56px);
+}
+.essay nav {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+.essay nav a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+}
+.essay nav span {
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.essay nav [aria-current] {
+  font-weight: 600;
+  color: var(--green);
+}
+.essay nav [aria-current] span,
+.essay nav a:hover {
+  color: var(--accent);
+}
+article section {
+  scroll-margin-top: 32px;
+}
+article section + section {
   border-top: 1px solid var(--line);
-  font-size: 16px;
+  margin-top: clamp(36px, 5vw, 68px);
+  padding-top: clamp(36px, 5vw, 68px);
+}
+article h2 {
+  margin-bottom: 20px;
+}
+article section > p {
+  max-width: 68ch;
+  text-wrap: pretty;
+  margin: 16px 0;
+}
+article strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.experiment,
+.journey-example,
+.runs-example,
+.bike-pair,
+#profile,
+#time-budget {
+  margin: 28px 0;
   font-variant-numeric: tabular-nums;
 }
-section p {
-  text-wrap: pretty;
-}
-label,
-figcaption,
-.switch,
-.legend,
-.saving {
-  display: flex;
-  justify-content: space-between;
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 24px;
   align-items: center;
-  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 15px;
 }
-label {
-  margin-top: 22px;
+.experiment label,
+.experiment figcaption,
+.journey-example figcaption,
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-weight: 550;
 }
-output {
+.experiment output {
   color: var(--green);
   font-weight: 650;
 }
-input[type="range"] {
+.experiment input {
   display: block;
-  margin: 0;
-  height: 32px;
+  margin: 0 0 12px;
   width: 100%;
+  height: 38px;
   accent-color: var(--green);
   cursor: pointer;
 }
 .runs {
-  margin-top: 20px;
-  font-size: 14px;
+  margin-top: 18px;
+  font-size: 13px;
 }
 .runs > div:not(.legend) {
   display: grid;
-  grid-template-columns: 3.4em 1fr 5.3em;
+  grid-template-columns: 3.4em 1fr 5.6em;
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
 }
-.track,
-.saving span {
+.track {
   display: flex;
-  background: #e5e6da;
-  height: 20px;
-  border-radius: 5px;
+  background: var(--tint);
+  height: 18px;
+  border-radius: 4px;
   overflow: hidden;
 }
 .track i,
-.legend span:first-child::before {
+.legend span:first-child::before,
+.segments i:first-child {
   background: var(--accent);
 }
 .track b,
-.legend span:last-child::before {
+.legend span:last-child::before,
+.segments i:last-child {
   background: var(--green);
 }
 .track i {
@@ -96,8 +146,8 @@ input[type="range"] {
 .legend {
   justify-content: center;
   gap: 18px;
-  font-size: 13px;
   color: var(--muted);
+  font-weight: 400;
 }
 .legend span::before {
   content: "";
@@ -107,37 +157,31 @@ input[type="range"] {
   border-radius: 2px;
   margin-right: 6px;
 }
-#takeaway,
-#verdict {
+#takeaway {
   margin: 18px 0 0;
   padding-left: 14px;
   border-left: 2px solid #cf7146;
   color: var(--ink);
 }
-figure,
-.comparison {
+.experiment figure {
   margin: 0;
-  padding: clamp(20px, 3vw, 36px);
+  padding: clamp(16px, 2vw, 24px);
   border-radius: 18px;
-}
-figure {
   background: #153e33;
   color: #fff7df;
 }
-figcaption {
-  font-weight: 550;
-}
-figcaption strong {
+#overall {
   color: #ffcf8b;
-  font: clamp(34px, 3.9vw, 48px) / 1 var(--serif);
+  font: 36px/1 var(--serif);
   letter-spacing: -0.03em;
 }
 #curve {
   width: 100%;
   display: block;
-  margin-top: 14px;
+  margin: 14px auto 0;
   fill: #d5eadd;
-  font: 15px system-ui;
+  font: 18px system-ui;
+  max-width: 460px;
 }
 .grid {
   fill: none;
@@ -150,22 +194,20 @@ figcaption strong {
 }
 .axis {
   text-align: center;
-  font-size: 14px;
+  font-size: 13px;
   color: #d5eadd;
 }
 #ceiling {
   color: inherit;
   border-top: 1px solid #ffffff38;
-  margin: 18px 0 0;
-  padding-top: 18px;
+  margin: 14px 0 0;
+  padding-top: 14px;
 }
 details {
-  margin: -16px 0 40px;
-  max-width: 72ch;
+  margin-bottom: 28px;
   font-size: 16px;
 }
 summary {
-  display: list-item;
   cursor: pointer;
   padding: 10px 0;
   font-weight: 600;
@@ -176,71 +218,86 @@ summary {
   background: var(--tint);
   border-radius: 10px;
   font:
-    21px Georgia,
+    20px Georgia,
     serif;
 }
-.switch {
-  background: var(--tint);
-  border-radius: 13px;
-  padding: 4px;
-  gap: 3px;
-  margin-top: 24px;
-}
-.switch button {
-  flex: 1;
-  min-height: 44px;
-  padding: 6px;
-  background: none;
-  border: none;
-  border-radius: 10px;
-  color: var(--green);
+.journey-example,
+.runs-example {
   font-size: 15px;
-  font-weight: 600;
 }
-.switch button[aria-pressed="true"] {
-  background: var(--green);
-  color: white;
+.segments {
+  display: grid;
+  grid-template-columns: 2fr 3fr 4fr;
+  gap: 3px;
 }
-.hint {
-  font-size: 14px;
+.segments i {
+  height: 22px;
+  border-radius: 3px;
+  margin: 10px 0 6px;
+  background: var(--bar-muted);
 }
-.comparison {
-  background: #fffef9;
-  border: 1px solid var(--line);
+.segments b {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
 }
-h3 {
-  font-size: clamp(26px, 2.7vw, 34px);
+.runs-example > div {
+  display: grid;
+  grid-template-columns: 9em 1fr 2.5em;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
 }
-.saving {
-  font-size: 14px;
-}
-.saving span {
-  flex: 1;
-  height: 10px;
-}
-.saving i {
-  background: var(--accent);
-  border-radius: inherit;
-}
-.option + .option .saving i {
-  background: var(--green);
-}
-.saving b {
-  min-width: 8em;
-  font-weight: 550;
+.runs-example b {
   text-align: right;
+  font-weight: 550;
 }
-aside {
-  border-top: 1px solid var(--line);
-  padding-top: clamp(32px, 4vw, 56px);
+.runs-example i {
+  height: 20px;
+  background: linear-gradient(
+    to right,
+    var(--bar, var(--bar-muted)) var(--duration, 100%),
+    var(--tint) 0
+  );
+  mask: repeating-linear-gradient(
+    to right,
+    black 0 calc(10% - 3px),
+    transparent 0 10%
+  );
 }
-aside p {
-  margin-top: 18px;
+.runs-example div:nth-child(2) {
+  --bar: var(--accent);
+  --duration: 90%;
+}
+.runs-example div:last-child {
+  --bar: var(--green);
+  --duration: 60%;
+}
+.bike-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.bike-pair a {
+  font-size: 14px;
+  text-decoration: none;
+}
+.bike-pair img {
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+article .closing {
+  color: var(--ink);
+  margin-top: 32px;
+}
+.closing em {
+  display: block;
+  margin-top: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .saving i {
-    transition: width 0.22s ease;
-  }
   #line {
     stroke-dasharray: 1;
     animation: plot 1s ease-out;
@@ -254,37 +311,41 @@ aside p {
     }
   }
 }
-@media (max-width: 800px) {
-  section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+@media (max-width: 1000px) {
+  main {
+    max-width: 760px;
+    margin: auto;
   }
-  #curve {
-    max-height: 285px;
+  .essay {
+    display: block;
   }
-  .hint {
-    margin-bottom: 0;
+  .essay nav {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .experiment {
+    grid-template-columns: 1fr;
+  }
+  .bike-pair {
+    gap: 10px;
   }
 }
 @media (max-width: 500px) {
-  .switch button {
-    font-size: 14px;
-  }
   #curve {
-    font-size: 20px;
+    font-size: 21px;
   }
   #middle {
     display: none;
   }
-  .runs {
+  .journey-example,
+  .runs-example {
     font-size: 13px;
   }
-  figure,
-  .comparison {
-    padding: 16px;
+  .runs-example > div {
+    gap: 6px;
   }
-  #ceiling,
-  .comparison {
-    font-size: 15px;
+  .bike-pair img {
+    aspect-ratio: 1;
   }
 }

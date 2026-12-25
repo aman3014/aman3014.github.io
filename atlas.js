@@ -362,7 +362,7 @@ browse.onclick = () => {
 };
 async function loadGlobe() {
   try {
-    const { createGlobe } = await import("./atlas-globe.js?v=picker1");
+    const { createGlobe } = await import("./atlas-globe.js?v=paper1");
     globe = await createGlobe(
       $("canvas"),
       countries,
@@ -423,7 +423,6 @@ async function renderView() {
   const switching = view !== next;
   view = next;
   const onGlobe = view === "globe";
-  document.documentElement.classList.toggle("route-mode", !onGlobe);
   globeView.hidden = !onGlobe;
   routeView.hidden = onGlobe;
   for (const link of nav.children) {

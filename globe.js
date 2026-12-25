@@ -73,15 +73,13 @@ stops.forEach((position, i) => {
 });
 globe.rotation.order = "XYZ";
 globe.rotation.set(0.72, -0.46, 0);
-const endpoints = [
-  [stops[0], document.querySelector(".city.start")],
-  [stops.at(-1), document.querySelector(".city.end")],
-];
+const labels = [...document.querySelectorAll(".journey-globe .city")];
+const locations = stops.map((stop, index) => [stop, labels[index]]);
 const projected = new T.Vector3();
 function render() {
   if (renderer.getContext().isContextLost()) return;
   renderer.render(scene, camera);
-  for (const [stop, label] of endpoints) {
+  for (const [stop, label] of locations) {
     projected.copy(stop).applyMatrix4(globe.matrixWorld);
     const behind = projected.z <= 0;
     projected.project(camera);
@@ -90,13 +88,19 @@ function render() {
     if (label.hidden) continue;
     label.style.left = (projected.x + 1) * 50 + "%";
     label.style.top = (1 - projected.y) * 50 + "%";
-    label.style.translate = projected.x < -0.28 ? "50% 0" : "none";
+    if (label.classList.contains("start"))
+      label.style.translate = projected.x < -0.28 ? "50% 0" : "none";
+    // The two nearby European labels sit on opposite sides of their pins.
+    if (label.classList.contains("manosque") && projected.x < -0.4)
+      label.hidden = true;
+    if (label.classList.contains("lausanne") && projected.x > 0.4)
+      label.hidden = true;
   }
 }
 const container = canvas.parentElement;
 canvas.addEventListener("webglcontextlost", () => {
   container.classList.remove("ready");
-  for (const [, label] of endpoints) {
+  for (const [, label] of locations) {
     label.hidden = false;
     label.removeAttribute("style");
   }

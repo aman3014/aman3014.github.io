@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Amdahl’s law — Aman Bansal</title>
+    <title>The art of knowing what to optimise — Aman Bansal</title>
     <meta
       name="description"
-      content="An interactive guide to Amdahl’s law and how I use it to think about priorities at work, time at home and money."
+      content="How I use Amdahl’s law to decide what’s worth my time. Try a training run, profile a budget and put a price on a cheaper flight."
     />
-    <link rel="canonical" href="https://aman3014.github.io/amdahl.html" />
+    <link rel="canonical" href="https://www.amanbansal.uk/amdahl.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/site.css?v=mobile1" />
+    <script src="/site.js?v=theme1"></script>
+    <link rel="stylesheet" href="/site.css?v=theme1" />
     <link rel="stylesheet" href="/type.css" />
-    <link rel="stylesheet" href="amdahl.css" />
-    <script type="module" src="/site.js?v=compact1"></script>
-    <script type="module" src="amdahl.js?v=2"></script>
+    <link rel="stylesheet" href="amdahl.css?v=essay1" />
+    <link rel="stylesheet" href="amdahl-profile.css?v=essay1" />
+    <link rel="stylesheet" href="amdahl-time.css?v=essay1" />
+    <script type="module" src="amdahl.js?v=essay1"></script>
   </head>
   <body>
     <a class="mark" href="/" aria-label="Aman Bansal home">ab<span>.</span></a>
@@ -24,168 +26,315 @@
           <a href="/#ideas">← Random blogs</a>
           <time datetime="2026-12-18">18 Dec 2026</time>
         </div>
-        <h1>Amdahl’s <em>law</em></h1>
+        <h1>The art of knowing <em>what to optimise</em></h1>
         <p>
-          Before I spend a week making something faster, I ask how much time I’d
-          save if I could make that step <em>instant.</em>
+          How a 1967 observation about parallel computing changed the way I
+          think about money, work and time.
         </p>
       </header>
-      <noscript>Turn on JavaScript to try the examples.</noscript>
-      <section class="experiment" aria-labelledby="speed-title">
-        <div>
-          <h2 id="speed-title">The limit of a <em>speedup</em></h2>
-          <p>
-            Amdahl’s law says that the part you leave unchanged limits how much
-            faster the whole job can get. Try it on an hour-long run where we
-            load the data, then train the model.
-          </p>
-          <label for="share"
-            >Time spent loading <output id="portion" for="share"></output
-          ></label>
-          <input id="share" type="range" min="5" max="90" step="5" value="20" />
-          <label for="speed"
-            >Loading speed <output id="factor" for="speed"></output
-          ></label>
-          <input id="speed" type="range" min="1" max="20" value="10" />
-          <div class="runs" aria-hidden="true">
-            <div>
-              Before <span class="track"><i></i><b></b></span>60 min
-            </div>
-            <div>
-              After <span class="track"><i></i><b></b></span
-              ><span id="after"></span>
-            </div>
-            <div class="legend"><span>Loading</span><span>Training</span></div>
-          </div>
-          <p id="takeaway" role="status"></p>
-        </div>
-        <figure>
-          <figcaption>
-            Overall speedup <strong id="overall"></strong>
-          </figcaption>
-          <svg
-            id="curve"
-            viewBox="0 0 468 252"
-            role="img"
-            aria-labelledby="chart-desc"
+      <div class="essay">
+        <nav aria-label="In this essay">
+          <a href="#ceiling-example"><span>01</span>The ceiling</a>
+          <a href="#profiling"><span>02</span>Profiling</a>
+          <a href="#effort"><span>03</span>The cost of time</a>
+          <a href="#rethink"><span>04</span>Changing the task</a>
+          <a href="#objective"><span>05</span>The long way home</a>
+        </nav>
+        <article>
+          <noscript
+            >The examples below use illustrative figures. Enable JavaScript to
+            try your own.</noscript
           >
-            <title id="chart-desc">
-              Speedup of the whole run as data loading gets faster
-            </title>
-            <defs>
-              <linearGradient id="wash" x2="0" y2="1">
-                <stop stop-color="#95d9b9" stop-opacity=".32" />
-                <stop offset="1" stop-color="#95d9b9" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              class="grid"
-              d="M52 30V210H448M52 120H448M135.37 30V210M239.58 30V210M343.79 30V210M448 30V210"
-            />
-            <path class="ceiling" d="M52 30H448" />
-            <path id="area" fill="url(#wash)" />
-            <path
-              id="line"
-              fill="none"
-              stroke="#e5f5dc"
-              stroke-width="4"
-              pathLength="1"
-            />
-            <path id="guide" class="ceiling" />
-            <circle
-              id="point"
-              r="7"
-              fill="#ffc27a"
-              stroke="#153e33"
-              stroke-width="3"
-            />
-            <g text-anchor="end">
-              <text id="limit" x="448" y="19" fill="#ffcf8b"></text>
-              <text id="middle" x="44" y="125"></text>
-              <text x="44" y="215">1×</text>
-            </g>
-            <g text-anchor="middle">
-              <text x="52" y="235">1×</text>
-              <text x="135.37" y="235">5×</text>
-              <text x="239.58" y="235">10×</text>
-              <text x="343.79" y="235">15×</text>
-              <text x="448" y="235">20×</text>
-            </g>
-          </svg>
-          <div class="axis">Loading speed</div>
-          <p id="ceiling"></p>
-        </figure>
-      </section>
-      <details>
-        <summary>Where the curve comes from</summary>
-        <p>
-          In 1967,
-          <a href="https://doi.org/10.1145/1465482.1465560">Gene Amdahl ↗</a>
-          pointed out a limit to parallel computing. Even with unlimited
-          processors, the part of a program that has to run sequentially still
-          takes time.
-        </p>
-        <p>
-          For a fixed amount of work, let <i>p</i> be the fraction of the
-          original time we can improve. If we make that part <i>s</i> times as
-          fast, it takes <i>p / s</i> of the original time. Everything else
-          still takes <i>1 − p</i>.
-        </p>
-        <div class="formula">Overall speedup = 1 / ((1 − p) + p / s)</div>
-        <p>
-          As <i>s</i> grows, the speedup approaches <i>1 / (1 − p)</i>. This
-          assumes the steps don’t overlap and the improvement adds no overhead.
-        </p>
-      </details>
-      <section class="choices" aria-labelledby="priorities">
-        <div>
-          <span class="eyebrow">Beyond computing</span>
-          <h2 id="priorities">Where I’d <em>start</em></h2>
-          <p>
-            I use the same question when I plan my week or look through my
-            spending. A modest change to something big can beat eliminating
-            something small.
-          </p>
-          <div class="switch" role="group" aria-label="Choose an example">
-            <button aria-pressed="true">Work</button>
-            <button aria-pressed="false">Daily life</button>
-            <button aria-pressed="false">Money</button>
-          </div>
-          <p class="hint">
-            Try changing both percentages. These are illustrative numbers.
-          </p>
-        </div>
-        <div class="comparison">
-          <h3 id="budget"></h3>
-          <div class="option">
-            <label for="first"
-              ><span></span><output for="first"></output
-            ></label>
-            <input type="range" min="0" max="100" step="5" id="first" />
-            <div class="saving">
-              <span><i></i></span><b></b>
+          <section id="ceiling-example">
+            <h2>How much could I <em>possibly</em> save?</h2>
+            <p>
+              Before I spend a week making a piece of code faster, I like to ask
+              a slightly ridiculous question. What if I could make it take
+              <em>zero</em> seconds?
+            </p>
+            <p>
+              Say I’m training a model. The first 12 minutes go into loading
+              data and the next 48 into training. I could write the world’s
+              fastest data loader and I’d still have 48 minutes to wait.
+            </p>
+            <p>
+              That’s the intuition behind <strong>Amdahl’s law</strong>. The
+              part I leave alone sets a limit on how much faster the whole thing
+              can get.
+            </p>
+            <div class="experiment">
+              <div>
+                <label for="share"
+                  >Time spent loading <output id="portion" for="share"></output
+                ></label>
+                <input
+                  id="share"
+                  type="range"
+                  min="5"
+                  max="90"
+                  step="5"
+                  value="20"
+                />
+                <label for="speed"
+                  >Loading speed <output id="factor" for="speed"></output
+                ></label>
+                <input id="speed" type="range" min="1" max="20" value="10" />
+                <div class="runs" aria-hidden="true">
+                  <div>
+                    Before <span class="track"><i></i><b></b></span>60 min
+                  </div>
+                  <div>
+                    After <span class="track"><i></i><b></b></span
+                    ><span id="after"></span>
+                  </div>
+                  <div class="legend">
+                    <span>Loading</span><span>Training</span>
+                  </div>
+                </div>
+                <p id="takeaway" role="status"></p>
+              </div>
+              <figure>
+                <figcaption>
+                  Overall speedup <strong id="overall"></strong>
+                </figcaption>
+                <svg
+                  id="curve"
+                  viewBox="0 0 468 252"
+                  role="img"
+                  aria-labelledby="chart-desc"
+                >
+                  <title id="chart-desc">
+                    Speedup of the whole run as data loading gets faster
+                  </title>
+                  <defs>
+                    <linearGradient id="wash" x2="0" y2="1">
+                      <stop stop-color="#95d9b9" stop-opacity=".32" />
+                      <stop offset="1" stop-color="#95d9b9" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    class="grid"
+                    d="M52 30V210H448M52 120H448M135.37 30V210M239.58 30V210M343.79 30V210M448 30V210"
+                  />
+                  <path class="ceiling" d="M52 30H448" />
+                  <path id="area" fill="url(#wash)" />
+                  <path
+                    id="line"
+                    fill="none"
+                    stroke="#e5f5dc"
+                    stroke-width="4"
+                    pathLength="1"
+                  />
+                  <path id="guide" class="ceiling" />
+                  <circle
+                    id="point"
+                    r="7"
+                    fill="#ffc27a"
+                    stroke="#153e33"
+                    stroke-width="3"
+                  />
+                  <g text-anchor="end">
+                    <text id="limit" x="448" y="19" fill="#ffcf8b"></text>
+                    <text id="middle" x="44" y="125"></text>
+                    <text x="44" y="215">1×</text>
+                  </g>
+                  <g text-anchor="middle">
+                    <text x="52" y="235">1×</text>
+                    <text x="135.37" y="235">5×</text>
+                    <text x="239.58" y="235">10×</text>
+                    <text x="343.79" y="235">15×</text>
+                    <text x="448" y="235">20×</text>
+                  </g>
+                </svg>
+                <div class="axis">Loading speed</div>
+                <p id="ceiling"></p>
+              </figure>
             </div>
-          </div>
-          <div class="option">
-            <label for="second"
-              ><span></span><output for="second"></output
-            ></label>
-            <input type="range" min="0" max="100" step="5" id="second" />
-            <div class="saving">
-              <span><i></i></span><b></b>
+            <details>
+              <summary>Where the curve comes from</summary>
+              <p>
+                In 1967,
+                <a href="https://doi.org/10.1145/1465482.1465560"
+                  >Gene Amdahl ↗</a
+                >
+                pointed out a limit to parallel computing. Even with unlimited
+                processors, the part of a program that has to run sequentially
+                still takes time.
+              </p>
+              <p>
+                For a fixed amount of work, let <i>p</i> be the fraction of the
+                original time we can improve. If we make that part
+                <i>s</i> times as fast, it takes <i>p / s</i> of the original
+                time. Everything else still takes <i>1 − p</i>.
+              </p>
+              <div class="formula">Overall speedup = 1 / ((1 − p) + p / s)</div>
+              <p>
+                As <i>s</i> grows, the speedup approaches <i>1 / (1 − p)</i>.
+                This assumes the steps don’t overlap and the improvement adds no
+                overhead.
+              </p>
+            </details>
+            <p>
+              The same arithmetic works on the way to Heathrow. Suppose I allow
+              an hour for the train, 90 minutes at the airport and two hours in
+              the air.
+            </p>
+            <figure class="journey-example">
+              <figcaption>
+                Time from home to landing <strong>4 h 30 min</strong>
+              </figcaption>
+              <div class="segments" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="segments labels">
+                <span>Train <b>60 min</b></span
+                ><span>Airport <b>90 min</b></span
+                ><span>Flight <b>120 min</b></span>
+              </div>
+            </figure>
+            <p>
+              A train twice as fast lets me leave home 30 minutes later. A 50%
+              cut to the train journey buys me just
+              <strong>11% of the trip</strong>. I can do that calculation
+              because I know where the four and a half hours go. I’m much less
+              likely to know where last month’s pay went.
+            </p>
+          </section>
+          <section id="profiling">
+            <h2>Where does it <em>all go?</em></h2>
+            <p>
+              When a program is slow, I run a profiler. It tells me which bits
+              of code actually take time. For my spending, the closest thing to
+              a profiler is the category breakdown in a banking app like Monzo.
+            </p>
+            <p>
+              I’d start with a year of transactions, leave out transfers between
+              my own accounts and divide by twelve. Otherwise the month I booked
+              a holiday looks like a financial emergency.
+            </p>
+            <p>
+              Here’s an example. Try cutting rent by 5%, then getting rid of
+              every subscription. You can do the same exercise with a work
+              calendar or the time it takes to get a training result.
+            </p>
+            <div id="profile"></div>
+            <p>
+              In this budget, 5% off rent saves £60 a month. Cancelling every
+              subscription saves £30. I’d look at rent, eating out, travel and
+              shopping first, then ask which of those I could realistically
+              change.
+            </p>
+            <p>
+              But if I spot a £5 subscription I’ve forgotten about, I’ll still
+              cancel it. That sounds inconsistent until I count how long it
+              takes.
+            </p>
+          </section>
+          <section id="effort">
+            <h2>How much time is <em>£5 worth?</em></h2>
+            <p>
+              I can save £5 a month by cancelling a subscription, or £5 a week
+              by shopping at a second supermarket. Cancelling takes five minutes
+              and saves £60 over a year. The detour saves £260, but at twenty
+              minutes a week it costs more than 17 hours.
+            </p>
+            <p>
+              To decide when to stop looking for a better deal, I divide annual
+              take-home pay by roughly 2,000 working hours. At £60,000 that’s
+              £30 an hour, so I’d give a one-off £5 saving about ten minutes. If
+              five minutes of work saves me £5 every month, I count the whole
+              year’s savings.
+            </p>
+            <div id="time-budget"></div>
+            <p>
+              That hourly rate is just a rule of thumb. I can’t usually sell a
+              spare twenty minutes to my employer. I might enjoy the walk to the
+              other shop, or really need the £5. And if cheaper rent means
+              moving, I’d subtract the cost of the move before working out how
+              many hours to spend looking.
+            </p>
+            <p>
+              Sometimes I can do better by questioning the task itself. Take the
+              cheaper flight.
+            </p>
+          </section>
+          <section id="rethink">
+            <h2>Do I need to <em>do this at all?</em></h2>
+            <p>
+              I could spend 45 minutes trying to shave £12 off a fare. Before I
+              do, I’d check what happens if I change airports. A direct flight
+              might give me back a whole afternoon that I’d otherwise spend
+              waiting for a connection.
+            </p>
+            <p>
+              I ask a similar question at work. Which experiments could actually
+              change my mind? Suppose I’ve lined up ten one-hour runs, but the
+              results of the first two will tell me which four of the remaining
+              eight are worth doing.
+            </p>
+            <div
+              class="runs-example"
+              role="img"
+              aria-label="Ten sequential one-hour runs take ten hours. Loading data twice as fast saves one hour. Skipping four unnecessary runs saves four hours."
+            >
+              <div><span>Original plan</span><i></i><b>10 h</b></div>
+              <div><span>2× faster loading</span><i></i><b>9 h</b></div>
+              <div><span>Skip four runs</span><i></i><b>6 h</b></div>
             </div>
-          </div>
-          <p id="verdict" role="status"></p>
-        </div>
-      </section>
-      <aside>
-        <h2>What the numbers <em>miss</em></h2>
-        <p>
-          I might save more time by cutting a long bike ride than by automating
-          a short, tedious task. I’d still automate the task. The ride is what I
-          want the extra time for.
-        </p>
-      </aside>
+            <p>
+              With the original 12-minute load, doubling the loader’s speed
+              saves six minutes per run. Skipping four runs saves four hours.
+              Amdahl’s law assumes a fixed amount of work. Here I’ve changed how
+              much work I’m doing.
+            </p>
+            <p>
+              There’s a version of this in personal finance too. Even if I
+              somehow got all my groceries for free, I’d only be £300 a month
+              better off on this budget. If the goal is to have more money left
+              each month, preparing for a pay review belongs on the same list as
+              cutting expenses.
+            </p>
+          </section>
+          <section id="objective">
+            <h2>What am I <em>optimising for?</em></h2>
+            <p>
+              There’s one obvious way I could get a lot of time back every week.
+              I could spend less of it on my bike.
+            </p>
+            <p>
+              Imagine two rides. One takes two hours through busy streets. The
+              other takes three and a half along a lake in Switzerland. Which
+              one would you pick?
+            </p>
+            <div class="bike-pair">
+              <a href="atlas.html#ride1"
+                ><img
+                  loading="lazy"
+                  src="ride1.jpg"
+                  alt="Cycling with friends near London"
+                /><span>Near London ↗</span></a
+              >
+              <a href="atlas.html#rides/zurichsee"
+                ><img
+                  loading="lazy"
+                  src="atlas/lakeside.webp"
+                  alt="A stop with my bike on the shore of Lake Zurich"
+                /><span>Lake Zurich ↗</span></a
+              >
+            </div>
+            <p>
+              If I’m trying to get somewhere, I’ll take the shorter ride. If
+              it’s Saturday morning and I’ve got the day to myself, the extra
+              hour and a half is a selling point.
+            </p>
+            <p class="closing">
+              I might save more time by cutting a long bike ride than by
+              automating a short, tedious task. I’d still automate the task.
+              <em>The ride is what I want the extra time for.</em>
+            </p>
+          </section>
+        </article>
+      </div>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
   </body>

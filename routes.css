@@ -58,12 +58,13 @@
 .routes #interactive,
 .routes #overview[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--paper);
   border-color: var(--green);
 }
 .routes #interactive:hover,
 .routes #overview[aria-pressed="true"]:hover {
-  background: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .explorer {
   grid-column: 1/-1;
@@ -108,11 +109,11 @@
 }
 .route-list a[aria-current] {
   background: var(--green);
-  color: #fff;
+  color: var(--paper);
   border-radius: 10px;
 }
 .route-list [aria-current] :is(span, small) {
-  color: #deeee4;
+  color: var(--tint);
 }
 .route-picker {
   display: none;
@@ -136,7 +137,7 @@
 #recording .outing-photo {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--paper);
 }
 #recording .outing-photo::before {
   content: "";
@@ -144,7 +145,7 @@
   inset: 0;
   background: var(--photo) center/cover;
   filter: blur(16px);
-  opacity: 0.5;
+  opacity: 0.3;
 }
 #recording .outing-photo img {
   position: relative;
@@ -217,16 +218,41 @@
 #map {
   height: clamp(330px, 36vw, 450px);
   z-index: 0;
+  background: var(--tint);
+}
+#map .leaflet-popup-content-wrapper,
+#map .leaflet-popup-tip,
+#map .leaflet-bar a,
+#map .leaflet-control-attribution {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+#map .leaflet-popup-close-button,
+#map .leaflet-control-attribution a {
+  color: var(--green);
+}
+#map .leaflet-bar a:hover {
+  background: var(--tint);
+}
+#map .leaflet-bar .leaflet-disabled {
+  color: var(--muted);
+  background: var(--tint);
+}
+/* Dim the map imagery without recoloring the trip photos or markers. */
+:root[data-theme="dark"] #map .leaflet-tile-pane,
+:root[data-theme="dark"] #recording a:not(.outing-photo) {
+  filter: brightness(0.82);
 }
 .route-pin {
   display: grid;
   place-items: center;
   background: var(--green);
-  color: white;
-  border: 2px solid white;
+  color: var(--paper);
+  border: 2px solid var(--paper);
   font: bold 12px system-ui;
   border-radius: 50%;
-  box-shadow: 0 2px 6px #18251e55;
+  box-shadow: 0 2px 6px #0003;
 }
 .route-pin.upcoming {
   background: var(--accent);

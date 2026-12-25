@@ -90,9 +90,9 @@ details p {
   font-size: 14px;
 }
 .experiment {
-  border: 1px solid #d8dfd4;
+  border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fffef9;
+  background: var(--surface);
   box-shadow: 0 8px 32px #29341e08;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
@@ -114,7 +114,7 @@ details p {
   padding: 5px 10px;
   border-radius: 24px;
   border: 1px solid #fff9;
-  background: #fffbee;
+  background: var(--surface);
   box-shadow: 0 1px 6px #18261933;
   white-space: nowrap;
   font-size: clamp(12px, 1.15vw, 14px);
@@ -141,7 +141,7 @@ details p {
   color: var(--accent);
 }
 .landscape button:is(:hover, :focus-visible, .picked) {
-  background: var(--ink);
+  background: #192d26;
   color: white;
 }
 .landscape button:is(:hover, :focus-visible, .picked) b {
@@ -200,7 +200,7 @@ label,
   text-align: right;
 }
 .rail {
-  background: #e9ede5;
+  background: var(--tint);
   height: 10px;
   border-radius: 8px;
 }
@@ -238,7 +238,7 @@ label,
   color: var(--green);
 }
 .secondary:hover {
-  background: #dce7dc;
+  background: color-mix(in srgb, var(--green) 10%, var(--tint));
 }
 .reset {
   padding: 0 2px;
@@ -307,7 +307,7 @@ input[type="range"] {
 input[type="range"]:active {
   cursor: grabbing;
 }
-.bridge input {
+.bridge input[type="range"] {
   accent-color: #ffce90;
 }
 .legend {
@@ -385,7 +385,7 @@ input[type="range"]:active {
   top: 0;
   bottom: 0;
   left: 50%;
-  border-left: 1px solid #a6b9a9;
+  border-left: 1px solid var(--bar-muted);
 }
 .signal i {
   position: absolute;
@@ -568,7 +568,7 @@ input[type="range"]:active {
 }
 .models .critic td:last-child {
   background: var(--green);
-  color: white;
+  color: var(--paper);
   font-weight: 650;
 }
 .models tbody tr:nth-child(n + 3) td {
@@ -633,11 +633,11 @@ input[type="range"]:active {
   color: var(--green);
 }
 .choices button:hover {
-  background: #d8e2d6;
+  background: color-mix(in srgb, var(--green) 12%, var(--tint));
 }
 .choices button[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--paper);
 }
 #itinerary {
   font-size: 15px;
@@ -813,7 +813,7 @@ label.rule {
   fill: var(--green);
 }
 .feedback-flow .active text {
-  fill: white;
+  fill: var(--paper);
 }
 .prompt,
 .odds {
@@ -883,6 +883,7 @@ label.rule {
 }
 .photos button[aria-pressed="true"]::after {
   content: "✓";
+  color: var(--paper);
   background: var(--green);
 }
 .photos button:disabled {
@@ -912,7 +913,7 @@ label.rule {
   margin-top: 10px;
   overflow: hidden;
   border-radius: 8px;
-  color: white;
+  color: var(--paper);
   text-align: center;
   font-weight: 600;
 }
@@ -928,7 +929,42 @@ label.rule {
 }
 .odds span + span {
   flex: 1;
-  background: #a84b2b;
+  background: var(--accent);
+}
+@media screen {
+  :root[data-theme="dark"] .landscape,
+  :root[data-theme="dark"] .trail-map {
+    background-color: #7e98ad;
+    background-blend-mode: multiply;
+  }
+  :root[data-theme="dark"]
+    .landscape
+    button:is(:hover, :focus-visible, .picked) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  :root[data-theme="dark"]
+    .landscape
+    button:is(:hover, :focus-visible, .picked)
+    b {
+    color: #9f431b;
+  }
+  :root[data-theme="dark"] #legs path {
+    stroke: #dde8dc;
+  }
+  :root[data-theme="dark"] #legs .on-route {
+    stroke: #ffad72;
+  }
+  :root[data-theme="dark"] .rail i {
+    background: #69bec5;
+  }
+  :root[data-theme="dark"] .chance:nth-child(2) i {
+    background: var(--green);
+  }
+  :root[data-theme="dark"] .chance:last-child i,
+  :root[data-theme="dark"] .signal .negative {
+    background: var(--accent);
+  }
 }
 #vote-result {
   min-height: 3em;

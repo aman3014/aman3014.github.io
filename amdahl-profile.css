@@ -1,0 +1,145 @@
+.amdahl-profile {
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: clamp(16px, 3vw, 32px);
+  font:
+    15px/1.4 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.profile-head,
+.profile-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.profile-head strong,
+.profile-result strong {
+  font: normal 26px/1.15 var(--serif);
+  letter-spacing: -0.035em;
+}
+.profile-tabs {
+  display: flex;
+  background: var(--tint);
+  border-radius: 13px;
+  padding: 4px;
+}
+.profile-tabs button {
+  flex: 1;
+  padding: 0 16px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--green);
+  font-weight: 550;
+}
+.profile-tabs button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--paper);
+}
+.profile-rows {
+  margin: 16px 0;
+}
+.profile-rows label {
+  display: grid;
+  grid-template-columns: 16px 7.5em 1fr 4.5em 4em;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.profile-rows label:hover,
+.profile-rows label:has(:checked) {
+  color: var(--green);
+  font-weight: 600;
+}
+.profile-rows input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  margin: 0;
+  cursor: pointer;
+}
+.profile-track {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.profile-track i {
+  display: block;
+  height: 100%;
+  background: var(--bar-muted);
+  border-radius: inherit;
+}
+.profile-rows :checked ~ .profile-track i {
+  background: linear-gradient(
+    to left,
+    var(--accent) var(--profile-cut),
+    var(--green) 0
+  );
+}
+.profile-rows label span:nth-last-child(-n + 2) {
+  text-align: right;
+}
+.profile-control {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-weight: 550;
+}
+.profile-control output {
+  color: var(--accent);
+}
+#profile-cut {
+  grid-column: 1 / -1;
+  accent-color: var(--accent);
+  cursor: pointer;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+}
+.profile-result {
+  margin-top: 12px;
+  color: var(--green);
+}
+@container (max-width: 490px) {
+  .profile-tabs {
+    width: 100%;
+  }
+  .profile-tabs button {
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  .profile-head {
+    gap: 20px;
+  }
+  .profile-result {
+    gap: 3px 12px;
+  }
+  .profile-head strong,
+  .profile-result strong {
+    font-size: 23px;
+  }
+  .profile-rows {
+    margin: 8px 0 12px;
+  }
+  .profile-rows label {
+    font-size: 13px;
+    grid-template-columns: 16px 1fr auto 3.7em;
+    gap: 4px 7px;
+    padding: 5px 0;
+  }
+  .profile-track {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    height: 8px;
+  }
+}

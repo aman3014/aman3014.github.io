@@ -1,3 +1,5 @@
+import { mountProfile } from "./amdahl-profile.js?v=essay1";
+import { mountTimeBudget } from "./amdahl-time.js?v=essay1";
 import { impact } from "./amdahl-math.js";
 
 const byId = (id) => document.getElementById(id);
@@ -48,84 +50,21 @@ function updateRun() {
 share.oninput = speed.oninput = updateRun;
 updateRun();
 
-const examples = [
-  {
-    title: "A 40-hour workweek",
-    total: 40,
-    period: "week",
-    parts: [
-      ["Reports", 2, 100],
-      ["Meetings", 12, 25],
-    ],
-  },
-  {
-    title: "10 hours of weekly chores",
-    total: 10,
-    period: "week",
-    parts: [
-      ["Laundry", 1, 50],
-      ["Cooking", 5, 15],
-    ],
-  },
-  {
-    title: "A £2,000 monthly budget",
-    total: 2000,
-    currency: "£",
-    period: "month",
-    parts: [
-      ["Subscriptions", 30, 100],
-      ["Rent", 1200, 5],
-    ],
-  },
-];
-const tabs = document.querySelectorAll(".switch button");
-const options = Array.from(document.querySelectorAll(".option"));
-function choose(example) {
-  const { title, total, period, parts } = example;
-  const money = example.currency;
-  const amount = (n) =>
-    money
-      ? money + format(n)
-      : n < 1
-        ? format(n * 60) + " min"
-        : format(n) + " h";
-  byId("budget").textContent = title;
-  tabs.forEach((tab, i) =>
-    tab.setAttribute("aria-pressed", String(examples[i] === example)),
-  );
+mountProfile(byId("profile"));
+mountTimeBudget(byId("time-budget"));
 
-  function compare() {
-    const savings = options.map((box, i) => {
-      const cut = box.querySelector("input").valueAsNumber;
-      const { saved } = impact(parts[i][1] / total, cut / 100);
-      const value = saved * total;
-      box.querySelector("output").value = cut + "% cut";
-      box
-        .querySelector("input")
-        .setAttribute("aria-valuetext", cut + "% reduction");
-      box.querySelector("b").textContent = amount(value) + " saved";
-      return value;
-    });
-    // Use one scale for the two alternatives, including when both are zero.
-    const scale = Math.max(...savings) || 1;
-    options.forEach((box, i) => {
-      box.querySelector("i").style.width = (100 * savings[i]) / scale + "%";
-    });
-    const winner = savings[0] > savings[1] ? 0 : 1;
-    const diff = Math.abs(savings[0] - savings[1]);
-    byId("verdict").textContent =
-      diff < 1e-8
-        ? "Both changes save the same amount."
-        : `Cutting ${parts[winner][0].toLowerCase()} saves ${amount(diff)} more per ${period}. That change alone frees up ${format((100 * savings[winner]) / total)}% of the total.`;
+const links = [...document.querySelectorAll(".essay nav a")];
+const sections = links.map((link) => byId(link.hash.slice(1)));
+function markSection() {
+  const current = sections.findLastIndex(
+    (section) =>
+      section.getBoundingClientRect().top <= window.innerHeight * 0.28,
+  );
+  for (const [index, link] of links.entries()) {
+    if (index === Math.max(current, 0))
+      link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
-  options.forEach((box, i) => {
-    const [name, base, cut] = parts[i];
-    box.querySelector("label span").textContent = name + " · " + amount(base);
-    const slider = box.querySelector("input");
-    slider.value = cut;
-    slider.oninput = compare;
-  });
-  compare();
 }
-tabs.forEach((tab, i) => (tab.onclick = () => choose(examples[i])));
-choose(examples[0]);
+window.addEventListener("scroll", markSection, { passive: true });
+markSection();

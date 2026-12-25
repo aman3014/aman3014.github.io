@@ -25,7 +25,7 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    import("./globe.js?v=mobile1").catch((error) => {
+    import("./globe.js?v=journey2").catch((error) => {
       console.warn("Using the static journey map", error);
     });
   },

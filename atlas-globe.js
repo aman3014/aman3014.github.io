@@ -14,41 +14,47 @@ async function geography(countries, width) {
   surface.height = width / 2;
   const ctx = surface.getContext("2d");
   ctx.scale(width / 8192, width / 8192);
-  ctx.fillStyle = "#082838";
-  ctx.fillRect(0, 0, 8192, 4096);
   const shapes = new Map(
     Object.entries(paths).map(([code, path]) => [code, new Path2D(path)]),
   );
-  for (const [code, path] of shapes) {
-    const entry = countries.find((c) => c.code === code);
-    ctx.fillStyle = entry ? (entry.lived ? "#ffce83" : "#49d6bd") : "#28505a";
-    ctx.fill(path, "evenodd");
-  }
-  ctx.globalCompositeOperation = "multiply";
-  ctx.drawImage(relief, 0, 0, 8192, 4096);
-  ctx.globalCompositeOperation = "source-over";
-  ctx.strokeStyle = "#aad6ce77";
-  ctx.lineWidth = 1.6;
-  for (const path of shapes.values()) ctx.stroke(path);
-  ctx.strokeStyle = "#0d464b";
-  ctx.lineWidth = 2.5;
-  for (const { code } of countries)
-    if (shapes.has(code)) ctx.stroke(shapes.get(code));
-  ctx.beginPath();
-  for (let i = 1; i < 24; i++) {
-    const v = (i * 8192) / 24;
-    ctx.moveTo(v, 0);
-    ctx.lineTo(v, 4096);
-    if (i < 12) {
-      ctx.moveTo(0, v);
-      ctx.lineTo(8192, v);
-    }
-  }
-  ctx.strokeStyle = "#9ac9cf32";
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
   const texture = new T.CanvasTexture(surface);
   texture.anisotropy = 4;
+  function paint(dark) {
+    const land = dark ? "#28505a" : "#eee4cb";
+    const visited = dark ? "#49d6bd" : "#54956e";
+    const lived = dark ? "#ffce83" : "#e6a45c";
+    ctx.fillStyle = dark ? "#082838" : "#bfdfdf";
+    ctx.fillRect(0, 0, 8192, 4096);
+    for (const [code, path] of shapes) {
+      const entry = countries.find((c) => c.code === code);
+      ctx.fillStyle = entry ? (entry.lived ? lived : visited) : land;
+      ctx.fill(path, "evenodd");
+    }
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(relief, 0, 0, 8192, 4096);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = dark ? "#aad6ce77" : "#7c806f99";
+    ctx.lineWidth = 1.6;
+    for (const path of shapes.values()) ctx.stroke(path);
+    ctx.strokeStyle = dark ? "#0d464b" : "#275a46";
+    ctx.lineWidth = 2.5;
+    for (const { code } of countries)
+      if (shapes.has(code)) ctx.stroke(shapes.get(code));
+    ctx.beginPath();
+    for (let i = 1; i < 24; i++) {
+      const v = (i * 8192) / 24;
+      ctx.moveTo(v, 0);
+      ctx.lineTo(v, 4096);
+      if (i < 12) {
+        ctx.moveTo(0, v);
+        ctx.lineTo(8192, v);
+      }
+    }
+    ctx.strokeStyle = dark ? "#9ac9cf32" : "#345c613b";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    texture.needsUpdate = true;
+  }
   const pick = (uv) =>
     countries.find(
       (c) =>
@@ -60,7 +66,7 @@ async function geography(countries, width) {
           "evenodd",
         ),
     )?.code;
-  return { texture, pick };
+  return { texture, paint, pick };
 }
 
 const rad = T.MathUtils.degToRad;
@@ -81,18 +87,18 @@ const symbols = {
     '<circle cx="9" cy="4" r="2"/><path d="m8 8 3 5h5l3 5M5 13l11 5M3 16l14 5q5 1 5-3M7 15l-1 2m7 0-1 2"/>',
 };
 const accents = {
-  Cluster: "#ddf6ef",
-  Golf: "#c3e987",
-  Kayaking: "#79dfff",
-  Surf: "#58e4fc",
-  Ride: "#ffcd87",
-  Hike: "#70efce",
-  Sledding: "#b8daff",
-  Skydiving: "#ffab9c",
-  Sandboarding: "#ffcf59",
+  Cluster: ["#283e36", "#ddf6ef"],
+  Golf: ["#506725", "#c3e987"],
+  Kayaking: ["#145f7c", "#79dfff"],
+  Surf: ["#00676d", "#58e4fc"],
+  Ride: ["#984421", "#ffcd87"],
+  Hike: ["#20563f", "#70efce"],
+  Sledding: ["#35558c", "#b8daff"],
+  Skydiving: ["#a33332", "#ffab9c"],
+  Sandboarding: ["#88570b", "#ffcf59"],
 };
 function icon(kind) {
-  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${accents[kind]}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">${symbols[kind]}</svg>`;
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pin-${kind})" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">${symbols[kind]}</svg>`;
 }
 
 // Try short leaders first. Dense destinations share a picker when all nearby
@@ -276,7 +282,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
       ? items[0].kind
       : "Cluster";
     b.className = "badge";
-    b.style.setProperty("--accent", accents[type]);
+    b.style.setProperty("--accent", `var(--pin-${type})`);
     b.innerHTML =
       icon(type) + (items.length > 1 ? `<span>${items.length}</span>` : "");
     b.title = items.map((item) => item.name).join(" · ");
@@ -288,7 +294,7 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
     b.onclick = () => open(b, items);
     const line = document.createElement("span");
     line.className = "leader";
-    line.style.setProperty("--accent", accents[type]);
+    line.style.setProperty("--accent", `var(--pin-${type})`);
     layer.prepend(line);
     layer.append(b);
     return { b, line };
@@ -375,7 +381,7 @@ export async function createGlobe(
     antialias: true,
   });
   const width = canvas.clientWidth <= 620 ? 2048 : 4096;
-  const { texture, pick } = await geography(
+  const { texture, paint, pick } = await geography(
     countries,
     Math.min(width, renderer.capabilities.maxTextureSize),
   );
@@ -385,21 +391,29 @@ export async function createGlobe(
   const scene = new T.Scene();
   const world = new T.Group();
   scene.add(world);
-  // The texture palette is already sRGB. Shade it in display space to retain
-  // contrast in the dark ocean while keeping the far coastline legible.
+  const dark = { value: false };
   const sphere = new T.Mesh(
     new T.SphereGeometry(1, 160, 96).rotateY(-Math.PI / 2),
     new T.ShaderMaterial({
-      uniforms: { atlas: { value: texture } },
+      uniforms: { atlas: { value: texture }, dark },
       vertexShader: `varying vec2 coord; varying vec3 n;
        void main(){coord=uv;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `uniform sampler2D atlas; varying vec2 coord; varying vec3 n;
+      fragmentShader: `uniform bool dark; uniform sampler2D atlas; varying vec2 coord; varying vec3 n;
        void main(){
          vec3 normal=normalize(n);
-         float light=clamp(dot(normal,normalize(vec3(-.55,.65,.8))),0.,1.);
-         vec3 color=texture2D(atlas,coord).rgb*(.60+.55*light);
          float rim=pow(1.-max(normal.z,0.),3.0);
-         gl_FragColor=vec4(color+vec3(.19,.55,.58)*rim,1.);
+         vec3 color=texture2D(atlas,coord).rgb;
+         if (dark) {
+           float light=clamp(dot(normal,normalize(vec3(-.55,.65,.8))),0.,1.);
+           color=color*(.60+.55*light)+vec3(.19,.55,.58)*rim;
+         } else {
+           // Flat areas of the relief are 80% gray. Restore the light palette.
+           float light=dot(normal,normalize(vec3(-.35,.4,1.)));
+           float shade=smoothstep(-.55,1.,light);
+           color*=mix(vec3(.73,.82,.82),vec3(1.02),shade)/.8;
+           color=mix(color,vec3(.23,.47,.46),.45*rim);
+         }
+         gl_FragColor=vec4(color,1.);
        }`,
     }),
   );
@@ -407,13 +421,18 @@ export async function createGlobe(
   const halo = new T.Mesh(
     new T.PlaneGeometry(2.4, 2.4),
     new T.ShaderMaterial({
+      uniforms: { dark },
       transparent: true,
       depthWrite: false,
       vertexShader: `varying vec2 p; void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 p;void main(){float d=max(0.,length(p)-1.);gl_FragColor=vec4(.22,.86,.88,.30*exp(-d*30.));}`,
+      fragmentShader: `uniform bool dark; varying vec2 p;
+       void main(){
+         float d=max(0.,length(p)-1.);
+         gl_FragColor=dark ? vec4(.22,.86,.88,.30*exp(-d*30.))
+                           : vec4(.08,.24,.21,.19*exp(-d*24.));
+       }`,
     }),
   );
-  halo.position.z = -1.1;
   scene.add(halo);
 
   // The highlighted country is the only persistent pin. All country shapes
@@ -422,16 +441,16 @@ export async function createGlobe(
   const position = new T.Vector3();
   const dot = new T.Mesh(
     new T.CircleGeometry(0.012, 24),
-    new T.MeshBasicMaterial({ color: 0xffdc94 }),
+    new T.MeshBasicMaterial(),
   );
   const backing = new T.Mesh(
     new T.CircleGeometry(0.018, 24),
-    new T.MeshBasicMaterial({ color: 0x123536 }),
+    new T.MeshBasicMaterial(),
   );
   backing.position.z = -0.001;
   const ring = new T.Mesh(
     new T.RingGeometry(0.035, 0.042, 48),
-    new T.MeshBasicMaterial({ color: 0xffffee }),
+    new T.MeshBasicMaterial(),
   );
   anchor.add(backing, dot, ring);
   scene.add(anchor);
@@ -480,6 +499,23 @@ export async function createGlobe(
     cancelAnimationFrame(frame);
     render(performance.now());
   }
+  function applyTheme() {
+    const night = document.documentElement.dataset.theme === "dark";
+    dark.value = night;
+    paint(night);
+    halo.position.set(night ? 0 : 0.01, night ? 0 : -0.02, -1.1);
+    dot.material.color.set(night ? 0xffdc94 : 0xb34824);
+    backing.material.color.set(night ? 0x123536 : 0xfffdf5);
+    ring.material.color.set(night ? 0xffffee : 0x192d26);
+    for (const [kind, [dayColor, nightColor]] of Object.entries(accents))
+      markers.layer.style.setProperty(
+        `--pin-${kind}`,
+        night ? nightColor : dayColor,
+      );
+    invalidate();
+  }
+  applyTheme();
+  window.addEventListener("themechange", applyTheme);
   resize();
   new ResizeObserver(resize).observe(canvas);
 
