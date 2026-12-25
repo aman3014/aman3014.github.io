@@ -68,6 +68,8 @@ const rad = T.MathUtils.degToRad;
 const symbols = {
   Cluster: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
   Golf: '<path d="M8 18V2l12 4-12 4M5 15c-5 1-4 6 3 6 3 0 5-.5 6-1"/><circle cx="19" cy="17" r="2.5"/>',
+  Kayaking:
+    '<circle cx="12" cy="5" r="2"/><path d="m8 13 3-4 5 2 3-2M3 6l4 2m0 0 10 7m0 0 4 3M2 14q10 3 20 0l-4 5H6z"/>',
   Surf: '<path d="M2 19c8 0 6-14 15-14 3 0 5 2 5 5-4-3-8 0-7 4 1 3 4 5 7 5H2Zm3 3h14"/><path d="m5 13 4-7 4-3-1 5"/>',
   Ride: '<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l5-8 4 8H5m9 0 3-9m-9 0h4m3-3h3l1 12"/>',
   Hike: '<path d="m2 19 8-15 5 9 3-5 5 11ZM7 10l3 2 2-3m1 10 2-6"/>',
@@ -81,6 +83,7 @@ const symbols = {
 const accents = {
   Cluster: "#ddf6ef",
   Golf: "#c3e987",
+  Kayaking: "#79dfff",
   Surf: "#58e4fc",
   Ride: "#ffcd87",
   Hike: "#70efce",
@@ -226,6 +229,12 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
     }
   };
   canvas.addEventListener("pointerdown", close);
+  // Safari moves focus outside the picker on mouse down, dismissing it
+  // before the button receives its click. Keep focus until selection.
+  layer.onmousedown = (e) => {
+    if (expanded && e.button === 0 && e.target.closest("button"))
+      e.preventDefault();
+  };
   layer.onfocusout = (e) => {
     if (!layer.contains(e.relatedTarget)) close();
   };

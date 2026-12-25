@@ -1,5 +1,5 @@
-import { photos } from "./atlas-photos.js?v=unified1";
-import { countries, photoNotes } from "./atlas-data.js?v=unified1";
+import { photos } from "./atlas-photos.js?v=trips2";
+import { countries, photoNotes } from "./atlas-data.js?v=trips2";
 
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
@@ -320,7 +320,8 @@ $("#find").onclick = () => {
 $("#reset").onclick = () => globe?.reset();
 $("#in").onclick = () => globe?.zoom(1.35);
 $("#out").onclick = () => globe?.zoom(1 / 1.35);
-const hash = location.hash === "#lisbon" ? "PT" : location.hash.slice(1);
+const redirects = new Map([["#lisbon", "PT"], ["#ao-nang", "krabi"]]);
+const hash = redirects.get(location.hash) ?? location.hash.slice(1);
 // Older links to former activity markers now open the corresponding photo.
 const initial = frames.find(
   (f) => f.id === hash || (photoNotes.has(hash) && f.placeId === hash),
@@ -340,7 +341,7 @@ browse.onclick = () => {
   revealStory();
 };
 try {
-  const { createGlobe } = await import("./atlas-globe.js?v=arrival2");
+  const { createGlobe } = await import("./atlas-globe.js?v=picker1");
   globe = await createGlobe(
     $("canvas"),
     countries,
