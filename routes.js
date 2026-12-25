@@ -64,28 +64,15 @@ export function createExplorer(root, kind, stops, onNavigate) {
   const atlasLink = root.querySelector("#atlas-link");
   const note = root.querySelector("#recording-note");
 
-  for (const recorded of [true, false]) {
-    const trips = stops.filter((s) => Boolean(s.strava) === recorded);
-    if (!trips.length) continue;
-    const group = document.createElement("optgroup");
-    group.label = recorded ? "Recorded routes" : "More " + kind;
-    if (!recorded) {
-      const heading = document.createElement("h3");
-      heading.className = "eyebrow";
-      heading.textContent = group.label;
-      list.append(heading);
-    }
-    for (const stop of trips) {
-      const link = document.createElement("a");
-      localLink(link, kind, stop.id);
-      link.dataset.route = stop.id;
-      link.innerHTML = `<span>${String(stops.indexOf(stop) + 1).padStart(2, "0")}</span>
+  for (const [index, stop] of stops.entries()) {
+    const link = document.createElement("a");
+    localLink(link, kind, stop.id);
+    link.dataset.route = stop.id;
+    link.innerHTML = `<span>${String(index + 1).padStart(2, "0")}</span>
     <div><strong>${stop.name}</strong><small>${stop.stats}</small></div>`;
-      list.append(link);
-      stop.link = link;
-      group.append(new Option(stop.name, stop.id));
-    }
-    picker.append(group);
+    list.append(link);
+    stop.link = link;
+    picker.append(new Option(stop.name, stop.id));
   }
   picker.onchange = () => select(picker.value);
   for (const [index, button] of explorer

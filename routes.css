@@ -76,9 +76,6 @@
 .route-list {
   grid-column: 2;
 }
-.route-list h3 {
-  margin: 24px 0 10px 14px;
-}
 .route-list a {
   display: flex;
   align-items: center;
