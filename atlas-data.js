@@ -191,15 +191,6 @@ const outings = [
   ],
   [
     "GB",
-    "loch",
-    null,
-    "Loch Dunvegan",
-    57.45,
-    -6.6,
-    "Out on the water the day after the Storr hike.",
-  ],
-  [
-    "GB",
     "studio",
     null,
     "Leavesden studio tour",

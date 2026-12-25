@@ -50,7 +50,6 @@ export const photos = [
   ["GB", "gb", "St Paul’s at night, London"],
   ["NO", "no", "Aurora through the trees"],
   ["NO", "team", "Out with the huskies", "Mar 2025", "husky"],
-  ["GB", "dunvegan", "On the water at Dunvegan", "Sep 2022", "loch"],
   ["GB", "highlands", "Scottish Highlands", "Sep 2022", "56.2,-4.6"],
   ["GB", "studios", "On the platform, Leavesden", "Mar 2025", "studio"],
   ["GB", "hampton", "Hampton Court Palace", "May 2024", "51.4,-0.34"],
@@ -93,7 +92,6 @@ export const photos = [
   ["ES", "granada", "The Alhambra from San Nicolás", "Mar 2024", "mirador"],
   ["ES", "tenerife", "Surf school in Tenerife", "May 2025", "tenerife"],
   ["IT", "trail", "Above Praiano, Amalfi Coast", "Aug 2024", "praiano"],
-  ["IT", "furore", "The bridge at Fiordo di Furore", "Aug 2024", "40.61,14.55"],
 ].map(([code, id, caption, date, target]) => {
   const [lat, lng] = target?.includes(",") ? target.split(",").map(Number) : [];
   return {
