@@ -1,5 +1,11 @@
-/* The atlas uses the same layout and typography in a dark palette. */
 :root {
+  --width: 1640px;
+  --gutter: 4vw;
+  --gap: clamp(24px, 3.3vw, 66px);
+  --header-height: 84px;
+  scroll-padding-top: var(--header-height);
+}
+:root:not(.route-mode) {
   color-scheme: dark;
   --paper: #06171c;
   --ink: #f4f6ec;
@@ -7,31 +13,73 @@
   --accent: #ffd08d;
   --muted: #a6c0c1;
   --line: #234047;
-  --width: 1640px;
-  --gutter: 4vw;
-  --gap: clamp(24px, 3.3vw, 66px);
 }
-main,
+.atlas-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.atlas-header .mark {
+  padding: 0 20px 0 0;
+  border-right: 1px solid var(--line);
+  font-size: 34px;
+  min-height: 36px;
+}
+.atlas-header h1 {
+  font-size: clamp(32px, 3vw, 44px);
+  white-space: nowrap;
+}
+.atlas-header nav {
+  display: flex;
+  margin-left: auto;
+  gap: clamp(20px, 2.5vw, 42px);
+}
+.atlas-header nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.atlas-header nav a:hover,
+.atlas-header nav [aria-current] {
+  color: var(--green);
+  border-color: currentColor;
+}
+#route-view {
+  margin: auto;
+  max-width: 1120px;
+}
+#globe-view,
 dialog {
   font:
     16px/1.5 system-ui,
     sans-serif;
 }
-main a,
-button {
+:where(#globe-view, dialog) a,
+:where(#globe-view, dialog) button {
   color: inherit;
   text-decoration: none;
 }
-button,
-input {
+:where(#globe-view, dialog) button,
+dialog input {
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
   color: inherit;
 }
-button:hover,
-main a:hover,
+:where(#globe-view, dialog) button:hover,
+#globe-view a:hover,
 #story a:hover {
   color: var(--accent);
 }
@@ -78,7 +126,7 @@ main a:hover,
 #find svg {
   color: var(--green);
 }
-main {
+#globe-view {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(335px, 33vw, 525px);
   column-gap: var(--gap);
@@ -88,9 +136,9 @@ main {
   --thumb: clamp(54px, 8.5svh, 88px);
   --film: calc(var(--thumb) + 64px);
   position: sticky;
-  top: 18px;
+  top: calc(var(--header-height) + 16px);
   align-self: start;
-  height: clamp(510px, calc(100svh - 130px), 1150px);
+  height: clamp(510px, calc(100svh - var(--header-height) - 48px), 1150px);
   background: radial-gradient(ellipse at 50% 46%, #16555e77, transparent 68%);
 }
 .stage::before {
@@ -111,8 +159,7 @@ main {
   z-index: 1;
   pointer-events: none;
 }
-h1,
-h2 {
+:where(#globe-view, dialog) h2 {
   font:
     normal clamp(49px, 4.9vw, 86px) / 1.05 Georgia,
     serif;
@@ -128,18 +175,23 @@ em,
 #return {
   color: var(--green);
 }
-p {
+:where(#globe-view, dialog) p {
   color: #b8cdce;
   margin: 8px 0;
 }
 .intro p {
-  font-size: 14px;
-  margin: 5px 0;
-  letter-spacing: 0.01em;
+  font-size: 16px;
+  margin: 0;
+  line-height: 52px;
+  color: var(--muted);
+}
+.intro strong {
+  font-weight: 500;
+  color: var(--ink);
 }
 .planet {
   position: absolute;
-  inset: clamp(90px, 7.7vw, 125px) 0 var(--film);
+  inset: 62px 0 var(--film);
   overflow: hidden;
   border-radius: 16px;
 }
@@ -194,7 +246,7 @@ canvas:active {
   background: #17353b;
   border-color: var(--green);
 }
-small,
+:where(#globe-view, dialog) small,
 .legend {
   color: var(--muted);
   font:
@@ -295,11 +347,11 @@ small,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-h2 {
+:where(#globe-view, dialog) h2 {
   font-size: clamp(42px, 3.6vw, 62px);
   margin-bottom: 20px;
 }
-h3 {
+:where(#globe-view) h3 {
   font-family: system-ui, sans-serif;
   font-size: 18px;
   font-weight: 550;
@@ -423,7 +475,7 @@ h3 {
   object-fit: cover;
   border-radius: 8px;
 }
-input {
+dialog input {
   width: 100%;
   padding: 12px 14px;
   margin: 18px 0 0;
@@ -431,10 +483,10 @@ input {
   border-radius: 9px;
   background: #10292c;
 }
-input {
+dialog input {
   cursor: text;
 }
-input::placeholder {
+dialog input::placeholder {
   color: var(--muted);
 }
 body:has(dialog[open]) {
@@ -666,8 +718,9 @@ dialog::backdrop {
 @media (max-width: 850px) {
   :root {
     --gutter: 4.5vw;
+    --header-height: 68px;
   }
-  main {
+  #globe-view {
     display: block;
     padding-top: 0;
   }
@@ -681,18 +734,15 @@ dialog::backdrop {
     --thumb: 60px;
     position: relative;
     top: 0;
-    height: calc(min(91vw, 58svh) + 242px);
-    margin: 20px auto;
+    height: calc(min(91vw, 58svh) + 218px);
+    margin: 12px auto 20px;
     max-width: 620px;
   }
   .planet {
-    inset: clamp(80px, 12vw, 98px) 0 calc(var(--film) + 37px);
-  }
-  h1 {
-    font-size: clamp(42px, 8vw, 56px);
+    inset: 57px 0 calc(var(--film) + 37px);
   }
   .intro p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .legend {
     font-size: 10px;
@@ -727,6 +777,23 @@ dialog::backdrop {
   }
 }
 @media (max-width: 580px) {
+  .atlas-header {
+    gap: 10px;
+  }
+  .atlas-header .mark {
+    padding-right: 10px;
+    font-size: 26px;
+    min-width: 0;
+  }
+  .atlas-header h1 {
+    font-size: clamp(22px, 6.4vw, 30px);
+  }
+  .atlas-header nav {
+    gap: clamp(10px, 3vw, 18px);
+  }
+  .atlas-header nav a {
+    font-size: 14px;
+  }
   #find {
     padding: 12px;
   }
@@ -745,12 +812,26 @@ dialog::backdrop {
   }
 }
 @media (max-width: 395px) {
+  .atlas-header {
+    gap: 7px;
+  }
+  .atlas-header .mark {
+    padding-right: 7px;
+  }
   .legend {
     gap: 9px;
     font-size: 9px;
   }
   .controls {
     gap: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .atlas-header h1 {
+    font-size: 19px;
+  }
+  .atlas-header nav a {
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -819,4 +900,57 @@ dialog::backdrop {
 }
 .stage.offline ~ .panel .locate {
   display: none;
+}
+
+.trip-stats {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.view-route,
+#photo-route {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-right: 22px;
+  color: var(--green);
+}
+#photo-route {
+  margin: 0 0 0 16px;
+}
+.view-route:hover,
+#photo-route:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.feature:has(.view-route) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.feature p {
+  grid-column: 1 / -1;
+}
+.feature .view-route {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: var(--green);
+  border-radius: 24px;
+  padding: 0 16px;
+  margin: 0;
+}
+#story .feature .view-route {
+  color: var(--paper);
+}
+#story .feature .view-route:hover {
+  background: var(--accent);
+}
+@media (min-width: 851px) {
+  #story:has(.feature .view-route) .cover img {
+    max-height: clamp(240px, calc(100svh - 390px), 54svh);
+  }
 }

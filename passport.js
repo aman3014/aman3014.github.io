@@ -106,60 +106,161 @@ function passportStamp(name) {
   </svg>`;
 }
 
-const passport = document.querySelector("#passport");
-const parkList = passport.querySelector("ul");
-const entries = [...parkList.children].map((item) => {
-  const name = item.textContent.trim();
-  const visited = item.classList.contains("visited");
-  if (visited) item.insertAdjacentHTML("afterbegin", passportStamp(name));
-  const state = document.createElement("small");
-  state.textContent = item.dataset.state;
-  item.append(state);
-  const status = document.createElement("span");
-  status.className = "passport-status";
-  status.textContent = visited ? "Visited" : "Not yet visited";
-  item.append(status);
-  return { item, name, visited };
-});
-// Keep the stamp collection together, then list the remaining parks alphabetically.
-const visits = entries.filter((entry) => entry.visited);
-parkList.prepend(...visits.map((entry) => entry.item));
-const progress = passport.querySelector("progress");
-progress.max = entries.length;
-progress.value = visits.length;
-progress.nextElementSibling.textContent = `${visits.length} of ${entries.length} visited`;
-document.querySelector("#park-count").textContent = visits.length;
-document.querySelector("#hike-count").textContent =
-  document.querySelectorAll("[data-route]").length;
-const controls = passport.querySelector(".passport-tools");
-const buttons = controls.querySelectorAll("button");
-const search = controls.querySelector("input");
-const results = passport.querySelector(".passport-results");
-let filter = "all";
-function showParks() {
-  let count = 0;
-  const query = search.value.trim().toLowerCase();
-  for (const { item, name, visited } of entries) {
-    const matches = filter === "all" || (filter === "visited") === visited;
-    item.hidden = !matches || !name.toLowerCase().includes(query);
-    if (!item.hidden) count++;
-  }
-  results.textContent =
-    !query && filter === "all"
-      ? ""
-      : count === 0
-        ? "No parks found. Try another name or filter."
-        : count + (count === 1 ? " park" : " parks");
-}
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    filter = button.dataset.filter;
-    buttons.forEach((other) =>
-      other.setAttribute("aria-pressed", String(other === button)),
-    );
-    showParks();
+export function mountPassport(root) {
+  root.insertAdjacentHTML(
+    "beforeend",
+    `<section id="passport" aria-labelledby="passport-title">
+  <h2 id="passport-title">US national park passport</h2>
+  <p>
+    I hiked in six parks across three states and visited Everglades and Death Valley without hiking.
+  </p>
+  <div class="passport-progress">
+    <progress
+      max="63"
+      value="8"
+      aria-label="National parks visited"
+    ></progress>
+    <span>8 of 63 visited</span>
+  </div>
+  <div class="passport-tools" hidden>
+    <div role="group" aria-label="Filter parks">
+      <button type="button" data-filter="all" aria-pressed="true">
+        All
+      </button>
+      <button type="button" data-filter="visited" aria-pressed="false">
+        Visited
+      </button>
+      <button type="button" data-filter="remaining" aria-pressed="false">
+        To go
+      </button>
+    </div>
+    <input
+      type="search"
+      placeholder="Find a park"
+      aria-label="Find a park"
+    />
+  </div>
+  <p class="passport-results" role="status"></p>
+  <ul class="passport-list">
+    <li data-state="ME" class="visited">Acadia</li>
+    <li data-state="AS">American Samoa</li>
+    <li data-state="UT">Arches</li>
+    <li data-state="SD">Badlands</li>
+    <li data-state="TX">Big Bend</li>
+    <li data-state="FL">Biscayne</li>
+    <li data-state="CO">Black Canyon of the Gunnison</li>
+    <li data-state="UT" class="visited">Bryce Canyon</li>
+    <li data-state="UT">Canyonlands</li>
+    <li data-state="UT">Capitol Reef</li>
+    <li data-state="NM">Carlsbad Caverns</li>
+    <li data-state="CA">Channel Islands</li>
+    <li data-state="SC">Congaree</li>
+    <li data-state="OR">Crater Lake</li>
+    <li data-state="OH">Cuyahoga Valley</li>
+    <li data-state="CA" class="visited">Death Valley</li>
+    <li data-state="AK">Denali</li>
+    <li data-state="FL">Dry Tortugas</li>
+    <li data-state="FL" class="visited">Everglades</li>
+    <li data-state="AK">Gates of the Arctic</li>
+    <li data-state="MO">Gateway Arch</li>
+    <li data-state="MT">Glacier</li>
+    <li data-state="AK">Glacier Bay</li>
+    <li data-state="AZ">Grand Canyon</li>
+    <li data-state="WY">Grand Teton</li>
+    <li data-state="NV">Great Basin</li>
+    <li data-state="CO">Great Sand Dunes</li>
+    <li data-state="TN · NC">Great Smoky Mountains</li>
+    <li data-state="TX">Guadalupe Mountains</li>
+    <li data-state="HI">Haleakalā</li>
+    <li data-state="HI">Hawaiʻi Volcanoes</li>
+    <li data-state="AR">Hot Springs</li>
+    <li data-state="IN">Indiana Dunes</li>
+    <li data-state="MI">Isle Royale</li>
+    <li data-state="CA">Joshua Tree</li>
+    <li data-state="AK">Katmai</li>
+    <li data-state="AK">Kenai Fjords</li>
+    <li data-state="CA">Kings Canyon</li>
+    <li data-state="AK">Kobuk Valley</li>
+    <li data-state="AK">Lake Clark</li>
+    <li data-state="CA">Lassen Volcanic</li>
+    <li data-state="KY">Mammoth Cave</li>
+    <li data-state="CO">Mesa Verde</li>
+    <li data-state="WA">Mount Rainier</li>
+    <li data-state="WV">New River Gorge</li>
+    <li data-state="WA">North Cascades</li>
+    <li data-state="WA">Olympic</li>
+    <li data-state="AZ">Petrified Forest</li>
+    <li data-state="CA" class="visited">Pinnacles</li>
+    <li data-state="CA">Redwood</li>
+    <li data-state="CO">Rocky Mountain</li>
+    <li data-state="AZ">Saguaro</li>
+    <li data-state="CA" class="visited">Sequoia</li>
+    <li data-state="VA">Shenandoah</li>
+    <li data-state="ND">Theodore Roosevelt</li>
+    <li data-state="VI">Virgin Islands</li>
+    <li data-state="MN">Voyageurs</li>
+    <li data-state="NM">White Sands</li>
+    <li data-state="SD">Wind Cave</li>
+    <li data-state="AK">Wrangell–St. Elias</li>
+    <li data-state="WY · MT · ID">Yellowstone</li>
+    <li data-state="CA" class="visited">Yosemite</li>
+    <li data-state="UT" class="visited">Zion</li>
+  </ul>
+</section>`,
+  );
+  const passport = root.querySelector("#passport");
+  const parkList = passport.querySelector("ul");
+  const entries = [...parkList.children].map((item) => {
+    const name = item.textContent.trim();
+    const visited = item.classList.contains("visited");
+    if (visited) item.insertAdjacentHTML("afterbegin", passportStamp(name));
+    const state = document.createElement("small");
+    state.textContent = item.dataset.state;
+    item.append(state);
+    const status = document.createElement("span");
+    status.className = "passport-status";
+    status.textContent = visited ? "Visited" : "Not yet visited";
+    item.append(status);
+    return { item, name, visited };
   });
+  // Keep the stamp collection together, then list the remaining parks alphabetically.
+  const visits = entries.filter((entry) => entry.visited);
+  parkList.prepend(...visits.map((entry) => entry.item));
+  const progress = passport.querySelector("progress");
+  progress.max = entries.length;
+  progress.value = visits.length;
+  progress.nextElementSibling.textContent = `${visits.length} of ${entries.length} visited`;
+  root.querySelector("#park-count").textContent = visits.length;
+  const controls = passport.querySelector(".passport-tools");
+  const buttons = controls.querySelectorAll("button");
+  const search = controls.querySelector("input");
+  const results = passport.querySelector(".passport-results");
+  let filter = "all";
+  function showParks() {
+    let count = 0;
+    const query = search.value.trim().toLowerCase();
+    for (const { item, name, visited } of entries) {
+      const matches = filter === "all" || (filter === "visited") === visited;
+      item.hidden = !matches || !name.toLowerCase().includes(query);
+      if (!item.hidden) count++;
+    }
+    results.textContent =
+      !query && filter === "all"
+        ? ""
+        : count === 0
+          ? "No parks found. Try another name or filter."
+          : count + (count === 1 ? " park" : " parks");
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      filter = button.dataset.filter;
+      buttons.forEach((other) =>
+        other.setAttribute("aria-pressed", String(other === button)),
+      );
+      showParks();
+    });
+  }
+  search.addEventListener("input", showParks);
+  controls.hidden = false;
+  showParks();
 }
-search.addEventListener("input", showParks);
-controls.hidden = false;
-showParks();

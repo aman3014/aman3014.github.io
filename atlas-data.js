@@ -13,7 +13,7 @@ export const countries = [
       {
         name: city,
         description,
-        href: code === "GB" ? "hobbies.html" : "/#journey",
+        href: code === "GB" ? "#rides" : "/#journey",
       },
     ],
   })),
@@ -32,7 +32,7 @@ export const countries = [
         lng: 9.9,
         description:
           "I crossed into Austria by bike and stopped for a photo at the border sign.",
-        href: "hobbies.html",
+        href: "#rides/vorarlberg",
       },
     ],
   },
@@ -55,7 +55,7 @@ export const countries = [
         name: "Everglades and Death Valley",
         description:
           "Two more stamps in my national park passport, both without a hike.",
-        href: "national-parks.html#passport",
+        href: "#hikes/passport",
       },
     ],
   },
@@ -114,10 +114,8 @@ for (const [code, name, lat, lng] of [
 ])
   countries.push({ code, name, lat, lng, lived: false, places: [] });
 
-for (const [id, { code, kind, name, lat, lng, description }] of Object.entries(
-  routes,
-)) {
-  const page = kind === "Ride" ? "hobbies.html" : "national-parks.html";
+for (const [id, route] of Object.entries(routes)) {
+  const { code, kind, name, lat, lng, description, distance, ascent } = route;
   countries
     .find((c) => c.code === code)
     .places.push({
@@ -127,7 +125,9 @@ for (const [id, { code, kind, name, lat, lng, description }] of Object.entries(
       lat,
       lng,
       description,
-      href: page + "#" + id,
+      distance,
+      ascent,
+      href: (kind === "Ride" ? "#rides/" : "#hikes/") + id,
     });
 }
 
@@ -315,5 +315,13 @@ for (const [code, id, kind, name, lat, lng, description, href] of outings) {
   }
   countries
     .find((country) => country.code === code)
-    .places.push({ id, kind, name, lat, lng, description, href });
+    .places.push({
+      id,
+      kind,
+      name,
+      lat,
+      lng,
+      description,
+      href: kind === "Hike" ? "#hikes/" + id : href,
+    });
 }

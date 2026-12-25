@@ -6,82 +6,102 @@
     <title>Travel atlas — Aman Bansal</title>
     <meta
       name="description"
-      content="Aman Bansal’s travel photos, hikes, rides and adventures on an interactive globe."
+      content="Explore Aman Bansal’s travel photos, cycling routes, hikes and US national park passport on one interactive atlas."
     />
     <link rel="canonical" href="https://aman3014.github.io/atlas.html" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css?v=compact1" />
     <script type="module" src="/site.js?v=compact1"></script>
-    <link rel="stylesheet" href="atlas.css?v=arrival2" />
-    <script type="module" src="atlas.js?v=trips4"></script>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="routes.css?v=travel1" />
+    <link rel="stylesheet" href="passport.css?v=travel1" />
+    <link rel="stylesheet" href="atlas.css?v=travel1" />
+    <script type="module" src="atlas.js?v=travel1"></script>
   </head>
   <body>
-    <a class="mark" href="/" aria-label="Aman Bansal home">ab<span>.</span></a>
+    <header class="atlas-header">
+      <a class="mark" href="/" aria-label="Aman Bansal home"
+        >ab<span>.</span></a
+      >
+      <h1>Travel <em>atlas</em></h1>
+      <nav aria-label="Travel atlas">
+        <a href="#globe" data-view="globe" aria-current="page">Globe</a>
+        <a href="#rides" data-view="rides">Rides</a>
+        <a href="#hikes" data-view="hikes">Hikes</a>
+      </nav>
+    </header>
     <main id="main" tabindex="-1">
-      <section class="stage" aria-label="Travel globe">
-        <div class="intro">
-          <button id="find" aria-label="Find a country" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10" cy="10" r="6.8" />
-              <path d="m15 15 6 6" />
-            </svg>
-            <span>Find a country</span>
-          </button>
-          <h1>World <em>atlas</em></h1>
-          <p id="count"></p>
-        </div>
-        <div class="planet">
-          <div class="atlas-preview">
-            <img src="atlas/aurora.webp" alt="" fetchpriority="high" />
-            <span role="status">Loading globe…</span>
-            <button hidden>Browse photos →</button>
+      <div id="globe-view">
+        <section class="stage" aria-label="Travel globe">
+          <div class="intro">
+            <button
+              id="find"
+              aria-label="Find a country"
+              aria-haspopup="dialog"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <span>Find a country</span>
+            </button>
+            <p id="count"></p>
           </div>
-          <canvas
-            aria-label="Interactive globe of places I've visited"
-          ></canvas>
-        </div>
-        <div class="controls" hidden>
-          <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
-          <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
-          <button id="reset" aria-label="Center globe" title="Center globe">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="7.5" />
-              <circle cx="12" cy="12" r="2" />
-              <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
-            </svg>
-          </button>
-        </div>
-        <div class="legend" hidden>
-          <span>Visited</span><span>Lived in</span>
-        </div>
-        <div class="film">
-          <button id="memory" aria-label="View selected place"></button>
-          <button
-            id="all-photos"
-            aria-controls="albums"
-            aria-pressed="false"
-          ></button>
-          <button class="circle" id="back" aria-label="Previous photograph">
-            ←
-          </button>
-          <button class="circle" id="forward" aria-label="Next photograph">
-            →
-          </button>
-        </div>
-        <div id="strip" role="group" aria-label="Travel photographs"></div>
-      </section>
-      <section class="panel" aria-label="Explore the atlas">
-        <button id="return">↑ Back to globe</button>
-        <div id="albums" hidden></div>
-        <div id="story" aria-live="polite"></div>
-      </section>
+          <div class="planet">
+            <div class="atlas-preview">
+              <img src="atlas/aurora.webp" alt="" fetchpriority="high" />
+              <span role="status">Loading globe…</span>
+              <button hidden>Browse photos →</button>
+            </div>
+            <canvas
+              aria-label="Interactive globe of places I've visited"
+            ></canvas>
+          </div>
+          <div class="controls" hidden>
+            <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="reset" aria-label="Center globe" title="Center globe">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7.5" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
+              </svg>
+            </button>
+          </div>
+          <div class="legend" hidden>
+            <span>Visited</span><span>Lived in</span>
+          </div>
+          <div class="film">
+            <button id="memory" aria-label="View selected place"></button>
+            <button
+              id="all-photos"
+              aria-controls="albums"
+              aria-pressed="false"
+            ></button>
+            <button class="circle" id="back" aria-label="Previous photograph">
+              ←
+            </button>
+            <button class="circle" id="forward" aria-label="Next photograph">
+              →
+            </button>
+          </div>
+          <div id="strip" role="group" aria-label="Travel photographs"></div>
+        </section>
+        <section class="panel" aria-label="Explore the atlas">
+          <button id="return">↑ Back to globe</button>
+          <div id="albums" hidden></div>
+          <div id="story" aria-live="polite"></div>
+        </section>
+        <p class="credit">Geography by Natural Earth</p>
+      </div>
+      <div id="route-view" hidden></div>
     </main>
-    <p class="credit">Geography by Natural Earth</p>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
     <dialog id="lightbox" aria-label="Travel photograph">
       <button aria-label="Close photo" class="close">×</button><img alt="" />
       <p></p>
       <button id="photo-place"></button>
+      <a id="photo-route" hidden></a>
       <div class="paging">
         <button aria-label="Previous photo">←</button><small></small
         ><button aria-label="Next photo">→</button>

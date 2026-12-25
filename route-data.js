@@ -133,7 +133,6 @@ export const routes = {
     code: "US",
     distance: "6.94 km",
     ascent: "489 m",
-    note: "My watch died on the way back, so the recording ends early.",
     preview:
       "RXQ632JF2LZLKQFVZNWBLTPPRHVJVWAIKLLHWWUXHBW4W7R2TOQD6PTFKAGM7Z6EYMWZG2V4MERB2RK46JFTA===",
   },
@@ -147,7 +146,6 @@ export const routes = {
     code: "US",
     distance: "15.09 km",
     ascent: "154 m",
-    note: "GPS reception was unreliable in the canyon. The recorded route and distance are approximate.",
     preview:
       "KXJSUG5A7DXCU55RZ5PPYOJTHUNG77X6OSED3P65XYPBA2JG4J2PFHASGUC6Y3SO3NZ75ZGY43LVGP6CP2WBI===",
   },
@@ -186,7 +184,6 @@ export const routes = {
     code: "US",
     distance: "30 km",
     ascent: "2,171 m",
-    note: "My watch died during this hike, so the recording is incomplete.",
     preview:
       "N7YN2JY5TVGSSG3ARTEBCVIIQWOODOFDMHLWSLIPJ42UASSWLI6DYZHC6D7SBLHTSYGALWXKU6SF6EUFC6NUC===",
   },

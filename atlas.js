@@ -1,5 +1,5 @@
 import { photos } from "./atlas-photos.js?v=trips4";
-import { countries, photoNotes } from "./atlas-data.js?v=trips3";
+import { countries, photoNotes } from "./atlas-data.js?v=travel1";
 
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
@@ -26,21 +26,22 @@ const directory = $("#directory");
 const albums = $("#albums");
 const allPhotos = $("#all-photos");
 const mobile = matchMedia("(max-width: 850px)");
+const globeView = $("#globe-view");
+const routeView = $("#route-view");
+const nav = $(".atlas-header nav");
 let globe, active, region, activeFrame, currentPhoto;
 
-$("#count").textContent =
-  countries.length +
-  " countries visited · " +
+$("#count").innerHTML =
+  `<strong>${countries.length} countries visited</strong> · ` +
   countries.filter((c) => c.lived).length +
   " lived in";
 
 function revealStory() {
   if (mobile.matches) $(".panel").scrollIntoView({ block: "start" });
-  else if ($("main").getBoundingClientRect().top < 0)
-    $("main").scrollIntoView({ block: "start" });
+  else revealGlobe();
 }
 function revealGlobe() {
-  $("main").scrollIntoView({ block: "start" });
+  window.scrollTo({ top: 0 });
 }
 $("#return").onclick = revealGlobe;
 
@@ -70,6 +71,17 @@ function openPhoto(frame) {
     .join(" · ");
   $("#photo-place").textContent =
     "Explore " + byCode.get(frame.code).name + " →";
+  const pin = byId.get(frame.placeId);
+  const route = $("#photo-route");
+  route.hidden = !pin?.href;
+  if (pin?.href) {
+    route.href = pin.href;
+    route.textContent = routeLabel(pin);
+    route.onclick = () => {
+      modal.close();
+      selectFrame(frame, false);
+    };
+  }
   if (!modal.open) modal.showModal();
 }
 $("#photo-place").onclick = () => {
@@ -126,12 +138,31 @@ function showAlbums(open) {
   allPhotos.setAttribute("aria-pressed", open);
   globe?.showPhotos(open);
 }
+function routeLabel(place) {
+  return place.kind === "Ride" ? "View ride →" : "View hike →";
+}
 function placeCard(place, locate = false) {
   const block = document.createElement("div");
-  const heading = place.href
-    ? `<a href="${place.href}">${place.name} →</a>`
-    : place.name;
-  block.innerHTML = `<h3>${heading}</h3><p>${place.description}</p>`;
+  const route = place.kind && place.href;
+  const heading =
+    place.href && !route
+      ? `<a href="${place.href}">${place.name} →</a>`
+      : place.name;
+  const stats = place.distance
+    ? `<div class="trip-stats">${place.distance} · ${place.ascent} ascent</div>`
+    : "";
+  block.innerHTML = `<h3>${heading}</h3>${stats}<p>${place.description}</p>`;
+  if (route) {
+    const link = document.createElement("a");
+    link.href = route;
+    link.textContent = routeLabel(place);
+    link.className = "view-route";
+    link.setAttribute(
+      "aria-label",
+      link.textContent.slice(0, -2) + " · " + place.name,
+    );
+    block.append(link);
+  }
   if (locate) {
     const go = document.createElement("button");
     go.textContent = "Show on globe →";
@@ -226,8 +257,10 @@ function show(code, frame, pin, updateHash = true) {
     ? code
     : pin && (!frame || frame === photoFor(pin))
       ? pin.id
-      : frame?.id ?? code;
+      : (frame?.id ?? code);
   if (updateHash) history.replaceState(null, "", "#" + key);
+  nav.querySelector('[data-view="globe"]').hash = key;
+  if (pin?.href) rememberRoute(pin.href);
   region = pin ?? (frame && { lat: frame.lat, lng: frame.lng });
   $("#memory").textContent = pin?.name ?? country.name;
   globe?.focus(code, region);
@@ -320,26 +353,6 @@ $("#find").onclick = () => {
 $("#reset").onclick = () => globe?.reset();
 $("#in").onclick = () => globe?.zoom(1.35);
 $("#out").onclick = () => globe?.zoom(1 / 1.35);
-const redirects = new Map([
-  ["#lisbon", "PT"],
-  ["#ao-nang", "krabi"],
-  ["#dunvegan", "GB"],
-  ["#loch", "GB"],
-  ["#furore", "IT"],
-  ["#sequoia", "congress-trail"],
-]);
-const hash = redirects.get(location.hash) ?? location.hash.slice(1);
-// Older links to former activity markers now open the corresponding photo.
-const initial = frames.find(
-  (f) => f.id === hash || (photoNotes.has(hash) && f.placeId === hash),
-);
-const initialPin = byId.get(hash) ?? byId.get(initial?.placeId);
-show(
-  initialPin?.code ?? initial?.code ?? (buttons.has(hash) ? hash : "NO"),
-  initial,
-  initialPin,
-  false,
-);
 const preview = $(".atlas-preview");
 const browse = preview.querySelector("button");
 browse.hidden = false;
@@ -347,27 +360,130 @@ browse.onclick = () => {
   showAlbums(true);
   revealStory();
 };
-try {
-  const { createGlobe } = await import("./atlas-globe.js?v=picker1");
-  globe = await createGlobe(
-    $("canvas"),
-    countries,
-    (code, pin) => {
-      if (pin) selectPin(pin);
-      else buttons.get(code).click();
-    },
-    pins,
-    frames,
-    openPhoto,
-  );
-  globe.focus(active.code, region);
-  if (!albums.hidden) globe.showPhotos(true);
-  preview.hidden = true;
-  $(".controls").hidden = $(".legend").hidden = false;
-} catch (error) {
-  console.warn("Interactive globe unavailable", error);
-  preview.querySelector("span").textContent = "Northern lights · Norway";
-  $("#return").textContent = "↑ Back to atlas";
-  $(".stage").classList.add("offline");
-  $(".planet").replaceChildren(preview);
+async function loadGlobe() {
+  try {
+    const { createGlobe } = await import("./atlas-globe.js?v=picker1");
+    globe = await createGlobe(
+      $("canvas"),
+      countries,
+      (code, pin) => {
+        if (pin) selectPin(pin);
+        else buttons.get(code).click();
+      },
+      pins,
+      frames,
+      openPhoto,
+    );
+    globe.focus(active.code, region);
+    if (!albums.hidden) globe.showPhotos(true);
+    preview.hidden = true;
+    $(".controls").hidden = $(".legend").hidden = false;
+  } catch (error) {
+    console.warn("Interactive globe unavailable", error);
+    preview.querySelector("span").textContent = "Northern lights · Norway";
+    $("#return").textContent = "↑ Back to atlas";
+    $(".stage").classList.add("offline");
+    $(".planet").replaceChildren(preview);
+  }
 }
+
+let view, globeReady, routeModule, routeBrowser;
+
+function rememberRoute(hash) {
+  const kind = hash.slice(1).split("/")[0];
+  nav.querySelector('[data-view="' + kind + '"]').hash = hash;
+}
+
+// A hike can have several photographs. Keep the one that opened the route.
+function globeTarget(id) {
+  return activeFrame?.placeId === id && id ? activeFrame.id : id;
+}
+
+function navigate(kind, id) {
+  if (kind === "globe") {
+    location.hash = globeTarget(id);
+    return;
+  }
+  history.replaceState(null, "", "#" + kind + "/" + id);
+  renderView();
+}
+
+async function loadRoutes() {
+  const [module] = await Promise.all([
+    import("./travel-routes.js?v=travel1"),
+    import("./vendor/leaflet/leaflet.js").catch(() => null),
+  ]);
+  return module.mountRoutes(routeView, navigate);
+}
+
+async function renderView() {
+  const hash = location.hash;
+  const [key, id] = hash.slice(1).split("/");
+  const next = key === "rides" || key === "hikes" ? key : "globe";
+  const switching = view !== next;
+  view = next;
+  const onGlobe = view === "globe";
+  document.documentElement.classList.toggle("route-mode", !onGlobe);
+  globeView.hidden = !onGlobe;
+  routeView.hidden = onGlobe;
+  for (const link of nav.children) {
+    if (link.dataset.view === view) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (switching) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (modal.open) modal.close();
+    if (directory.open) directory.close();
+  }
+  if (onGlobe) {
+    routeBrowser?.destroy();
+    const frame = frames.find((f) => f.id === key);
+    const pin = byId.get(key) ?? byId.get(frame?.placeId);
+    show(
+      pin?.code ?? frame?.code ?? (byCode.has(key) ? key : "NO"),
+      frame,
+      pin,
+      false,
+    );
+    globeReady ??= loadGlobe();
+    return;
+  }
+
+  if (!routeBrowser) {
+    routeView.textContent = "Loading routes…";
+    try {
+      routeModule ??= loadRoutes();
+      routeBrowser = await routeModule;
+    } catch (error) {
+      routeModule = null;
+      routeView.textContent = "Routes couldn’t load. Refresh to try again.";
+      console.warn(error);
+      return;
+    }
+    if (location.hash !== hash) return;
+  }
+  const selected = routeBrowser.show(view, id);
+  if (selected) {
+    nav.querySelector('[data-view="globe"]').hash = globeTarget(selected);
+    rememberRoute("#" + view + "/" + selected);
+  }
+}
+nav.addEventListener("click", (event) => {
+  if (
+    event.target.getAttribute("aria-current") &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  ) {
+    event.preventDefault();
+    if (
+      location.hash === "#hikes/passport" ||
+      location.hash === "#rides/upcoming"
+    )
+      history.replaceState(null, "", event.target.hash);
+    window.scrollTo({ top: 0 });
+  }
+});
+window.addEventListener("hashchange", renderView);
+renderView();
