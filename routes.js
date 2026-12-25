@@ -226,10 +226,9 @@ export function createExplorer(root, kind, stops, onNavigate) {
       id === "all" && window.L
         ? null
         : (stops.find((stop) => stop.id === id) ??
-          stops.find(
-            (stop) =>
-              stop.id === (kind === "rides" ? "lucerne" : "angels-landing"),
-          ));
+          (kind === "rides"
+            ? stops.find((stop) => stop.id === "lucerne")
+            : stops[0]));
     if (shown === current) return;
     shown = current;
     for (const stop of stops) {

@@ -1,7 +1,7 @@
 import { countries } from "./atlas-data.js?v=hikes2";
 import { photos } from "./atlas-photos.js?v=travel2";
 import { routes } from "./route-data.js?v=hikes2";
-import { createExplorer } from "./routes.js?v=hikes1";
+import { createExplorer } from "./routes.js?v=peaks1";
 import { mountPassport } from "./passport.js?v=travel1";
 
 const activities = {
@@ -63,6 +63,38 @@ function summary(rides, trips) {
        <div><b id="park-count"></b><span><a href="#hikes/passport">US parks visited ↓</a></span></div>`;
 }
 
+const threePeaks = `<section class="three-peaks" aria-labelledby="peaks-title">
+  <div>
+    <span class="eyebrow">National Three Peaks Challenge · July 2025</span>
+    <h2 id="peaks-title">Two out of <em>three</em></h2>
+    <p>The plan was to climb the highest mountains in Scotland, England and Wales in 24 hours. I twisted my ankle on the way down from Ben Nevis and sat out Scafell Pike. That was the end of the challenge. The next day I climbed Snowdon at my usual pace.</p>
+  </div>
+  <div class="peaks">
+    <a href="#hikes/ben-nevis">
+      <svg viewBox="0 0 160 90" aria-hidden="true">
+        <path d="M1 84 21 72 31 58 43 52 51 37 58 35 65 19 77 17 85 13 98 16 103 24 115 37 120 50 133 57 145 75 159 84Z"/>
+        <path class="ridge" d="M9 84 42 61 53 42 61 39 68 22 83 17 73 29 76 34 64 58 68 46 55 55 40 76 45 65ZM65 84 85 57 89 38 96 29 98 41 94 39 91 60Z"/>
+        <circle cx="85" cy="6" r="4"/>
+      </svg>
+      Ben Nevis ↘<small>27 July</small>
+    </a>
+    <div>
+      <svg viewBox="0 0 160 90" aria-hidden="true">
+        <path d="M1 84 24 71 32 58 43 60 55 49 62 38 75 34 81 29 93 32 108 48 113 47 121 60 130 63 138 75 159 84Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+      </svg>
+      Scafell Pike<small>Sat out</small>
+    </div>
+    <a href="#hikes/snowdon">
+      <svg viewBox="0 0 160 90" aria-hidden="true">
+        <path d="M1 84 18 76 33 60 39 61 52 47 64 43 76 29 82 24 91 35 101 39 112 54 120 57 132 72 149 79 159 84Z"/>
+        <path class="ridge" d="M12 84 35 65 42 65 56 50 65 47 81 29 75 46 68 51 56 72 59 59 43 70 38 77ZM79 84 90 60 89 41 95 54 97 52 112 75 98 61Z"/>
+        <circle cx="82" cy="17" r="4"/>
+      </svg>
+      Snowdon ↘<small>28 July</small>
+    </a>
+  </div>
+</section>`;
+
 const upcoming = `<aside id="upcoming">
   <div>
     <small class="eyebrow">Next ride · 25 April 2027</small>
@@ -86,6 +118,7 @@ export function mountRoutes(root, onNavigate) {
       const trips = outings(kind);
       root.innerHTML = `
         <div class="stats">${summary(rides, trips)}</div>
+        ${rides ? "" : threePeaks}
         <section class="routes" aria-labelledby="route-title">
           <h2 id="route-title">${rides ? "Selected rides" : "Hikes"}</h2>
           <div class="explorer">
@@ -93,7 +126,23 @@ export function mountRoutes(root, onNavigate) {
           </div>
         </section>
         ${rides ? upcoming : ""}`;
-      if (!rides) mountPassport(root);
+      if (!rides) {
+        mountPassport(root);
+        for (const link of root.querySelectorAll(".peaks a")) {
+          link.onclick = (event) => {
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            onNavigate("hikes", link.hash.split("/")[1]);
+            root.querySelector(".routes").scrollIntoView({ block: "start" });
+          };
+        }
+      }
       explorer = createExplorer(root, kind, trips, onNavigate);
     }
     explorer.show(id);

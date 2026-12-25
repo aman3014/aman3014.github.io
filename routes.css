@@ -351,3 +351,71 @@
 .routes .leaflet-popup-close-button {
   z-index: 1;
 }
+
+.three-peaks {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(26px, 3vw, 42px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.three-peaks p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.peaks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  color: var(--muted);
+  font: 21px/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+.peaks a {
+  text-decoration: none;
+}
+.peaks a:hover {
+  text-decoration: underline;
+}
+.peaks svg {
+  display: block;
+  width: 100%;
+  margin: 0 auto 12px;
+  fill: currentColor;
+}
+.peaks .ridge {
+  fill: var(--paper);
+  opacity: 0.45;
+}
+.peaks circle {
+  fill: var(--accent);
+}
+.peaks small {
+  display: block;
+  margin-top: 5px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+@media (max-width: 850px) {
+  .three-peaks {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .peaks {
+    width: min(100%, 420px);
+    margin: auto;
+    font-size: clamp(15px, 4.6vw, 20px);
+  }
+  .three-peaks .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+  }
+  .three-peaks p {
+    font-size: 15px;
+  }
+}
