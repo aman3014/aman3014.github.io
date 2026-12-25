@@ -410,7 +410,7 @@ function navigate(kind, id) {
 
 async function loadRoutes() {
   const [module] = await Promise.all([
-    import("./travel-routes.js?v=routes3"),
+    import("./travel-routes.js?v=walks1"),
     import("./vendor/leaflet/leaflet.js").catch(() => null),
   ]);
   return module.mountRoutes(routeView, navigate);
@@ -461,11 +461,10 @@ async function renderView() {
     }
     if (location.hash !== hash) return;
   }
-  const selected = routeBrowser.show(view, id);
-  if (selected) {
+  const { selected, viewingSection } = routeBrowser.show(view, id, activeFrame);
+  rememberRoute("#" + view + "/" + (selected ?? "all"));
+  if (selected && !viewingSection)
     nav.querySelector('[data-view="globe"]').hash = globeTarget(selected);
-    rememberRoute("#" + view + "/" + selected);
-  }
 }
 nav.addEventListener("click", (event) => {
   if (
@@ -478,6 +477,7 @@ nav.addEventListener("click", (event) => {
     event.preventDefault();
     if (
       location.hash === "#hikes/passport" ||
+      location.hash === "#hikes/three-peaks" ||
       location.hash === "#rides/upcoming"
     )
       history.replaceState(null, "", event.target.hash);

@@ -1,30 +1,18 @@
-#passport {
-  margin-top: 72px;
-  border-top: 1px solid var(--line);
-  padding-top: 40px;
-  scroll-margin-top: 24px;
-}
-#passport h2 {
-  margin: 0 0 20px;
-}
 .passport-progress,
 .passport-tools:not([hidden]) {
   display: flex;
-  gap: 20px;
+  gap: 12px;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-}
-.passport-progress {
-  font-size: 0.95rem;
+  margin-top: 16px;
   color: var(--green);
-  font-weight: 600;
+  font-size: 14px;
 }
 .passport-progress progress {
   flex: 1;
   min-width: 80px;
-  width: auto;
-  height: 9px;
+  height: 7px;
   border: 0;
   border-radius: 5px;
   overflow: hidden;
@@ -38,26 +26,19 @@
   background: var(--green);
   border-radius: 5px;
 }
-.passport-tools {
-  margin: 32px 0 0;
-}
 .passport-tools [role="group"] {
   display: flex;
-  gap: 4px;
+  gap: 3px;
 }
 .passport-tools button,
 .passport-tools input {
   background: transparent;
-  color: var(--green);
+  color: inherit;
   border: 1px solid transparent;
   border-radius: 22px;
   font: inherit;
-  font-size: 0.91rem;
-  padding: 10px 16px;
-  min-height: 44px;
-}
-.passport-tools button {
-  cursor: pointer;
+  padding: 8px 12px;
+  min-height: 40px;
 }
 .passport-tools button:hover {
   background: var(--tint);
@@ -67,53 +48,49 @@
   color: var(--paper);
 }
 .passport-tools input {
-  border-color: color-mix(in srgb, var(--line) 65%, var(--muted));
+  border-color: var(--line);
   color: var(--ink);
+  min-width: 115px;
+  width: 35%;
+  flex: 1;
   max-width: 100%;
-  width: 16rem;
 }
 .passport-tools input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
-
-.passport-results {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 14px 0 0;
+.passport-results:empty {
+  display: none;
 }
 .passport-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 20px;
+  gap: 0 12px;
+  margin: 16px 0 0;
   padding: 0;
-  margin: 12px 0;
   list-style: none;
+}
+.passport-list:has(li:not(.visited):not([hidden])) {
+  max-height: 345px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .passport-list li:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 .passport-list li:not(.visited) {
   grid-column: span 2;
   border-top: 1px solid var(--line);
-  padding: 13px 0;
-  font-size: 0.94rem;
+  padding: 10px 0;
+  font-size: 14px;
   line-height: 1.4;
-}
-.passport-list li:not(.visited)::before {
-  content: "";
-  border: 1.5px dashed color-mix(in srgb, var(--muted) 60%, var(--line));
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  border-radius: 50%;
 }
 .passport-list small {
   color: var(--muted);
   font:
-    500 0.72rem/1.4 ui-monospace,
+    11px/1.4 ui-monospace,
     monospace;
   letter-spacing: 0.04em;
 }
@@ -124,23 +101,25 @@
 .passport-list .visited {
   flex-direction: column;
   text-align: center;
-  font:
-    normal 1.28rem/1.2 Georgia,
-    serif;
-  padding: 10px 0 30px;
-  color: var(--green);
+  font: normal clamp(15px, 1.4vw, 18px) / 1.1 var(--serif);
+  padding: 6px 0 16px;
+  color: var(--ink);
+}
+.passport-list .visited a {
+  width: 100%;
 }
 .passport-list .visited svg {
-  width: 100%;
-  max-width: 155px;
+  display: block;
+  margin: 0 auto 8px;
+  width: 90%;
+  max-width: 100px;
   transform: rotate(-6deg);
 }
-/* Each stamp has its own ink color, so keep a light paper disk beneath it. */
-:root[data-theme="dark"] .passport-list {
-  --stamp-paper: var(--ink);
+.passport-list .visited:not(:has(a)) svg {
+  margin-bottom: 2px;
 }
 :root[data-theme="dark"] .passport-list .visited svg {
-  background: var(--stamp-paper);
+  background: #faf8f2;
   border-radius: 50%;
 }
 .passport-list .visited:nth-child(even) svg {
@@ -153,26 +132,18 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-@media (max-width: 900px) {
-  .passport-list .visited {
-    grid-column: span 2;
+@media (max-width: 540px) {
+  .passport-tools input {
+    flex-basis: 100%;
+    font-size: 16px;
   }
-}
-@media (max-width: 560px) {
-  .passport-list .visited {
-    grid-column: span 2;
-    font-size: 1.15rem;
+  .passport-list {
+    gap: 0 6px;
   }
   .passport-list li:not(.visited) {
     grid-column: 1/-1;
   }
-  .passport-tools button {
-    padding-inline: 12px;
-  }
-  .passport-tools input {
-    width: 100%;
-  }
-  .passport-tools:not([hidden]) {
-    gap: 10px;
+  .passport-list .visited {
+    font-size: 15px;
   }
 }

@@ -1,10 +1,10 @@
 import { countries } from "./atlas-data.js?v=routes3";
 import { photos } from "./atlas-photos.js?v=travel2";
 import { routes } from "./route-data.js?v=routes3";
-import { createExplorer } from "./routes.js?v=peaks1";
-import { mountPassport } from "./passport.js?v=travel1";
+import { createExplorer } from "./routes.js?v=walks1";
+import { mountPassport } from "./passport.js?v=walks1";
 
-function outings(kind) {
+function outings(kind, activePhoto) {
   const activity = kind === "rides" ? "Ride" : "Hike";
   const trips = Object.entries(routes)
     .filter(([, route]) => route.kind === activity)
@@ -23,21 +23,20 @@ function outings(kind) {
     }
   }
   for (const trip of trips)
-    trip.photo = photos.find((photo) => photo.placeId === trip.id);
+    trip.photo =
+      activePhoto?.placeId === trip.id
+        ? activePhoto
+        : photos.find((photo) => photo.placeId === trip.id);
   return trips;
 }
 
-function summary(rides, trips) {
-  return rides
-    ? `<div><b>26</b><span>rides on <a href="https://www.strava.com/athletes/18685383">Strava ↗</a></span></div>
-       <div><b>754 km</b><span>total distance</span></div>
-       <div><b>100.58 km</b><span>longest ride</span></div>`
-    : `<div><b>${trips.length}</b><span>hikes</span></div>
-       <div><b id="hike-count">${trips.filter((t) => t.strava).length}</b><span>recorded routes</span></div>
-       <div><b id="park-count"></b><span><a href="#hikes/passport">US parks visited ↓</a></span></div>`;
-}
+const rideStats = `<div class="stats">
+  <div><b>26</b><span>rides on <a href="https://www.strava.com/athletes/18685383">Strava ↗</a></span></div>
+  <div><b>754 km</b><span>total distance</span></div>
+  <div><b>100.58 km</b><span>longest ride</span></div>
+</div>`;
 
-const threePeaks = `<section class="three-peaks" aria-labelledby="peaks-title">
+const threePeaks = `<section id="three-peaks" aria-labelledby="peaks-title">
   <div>
     <span class="eyebrow">National Three Peaks Challenge · July 2025</span>
     <h2 id="peaks-title">Two out of <em>three</em></h2>
@@ -50,7 +49,7 @@ const threePeaks = `<section class="three-peaks" aria-labelledby="peaks-title">
         <path class="ridge" d="M9 84 42 61 53 42 61 39 68 22 83 17 73 29 76 34 64 58 68 46 55 55 40 76 45 65ZM65 84 85 57 89 38 96 29 98 41 94 39 91 60Z"/>
         <circle cx="85" cy="6" r="4"/>
       </svg>
-      Ben Nevis ↘<small>27 July</small>
+      Ben Nevis ↑<small>27 July</small>
     </a>
     <div>
       <svg viewBox="0 0 160 90" aria-hidden="true">
@@ -64,7 +63,7 @@ const threePeaks = `<section class="three-peaks" aria-labelledby="peaks-title">
         <path class="ridge" d="M12 84 35 65 42 65 56 50 65 47 81 29 75 46 68 51 56 72 59 59 43 70 38 77ZM79 84 90 60 89 41 95 54 97 52 112 75 98 61Z"/>
         <circle cx="82" cy="17" r="4"/>
       </svg>
-      Snowdon ↘<small>28 July</small>
+      Snowdon ↑<small>28 July</small>
     </a>
   </div>
 </section>`;
@@ -84,25 +83,34 @@ export function mountRoutes(root, onNavigate) {
     explorer = active = null;
     root.replaceChildren();
   }
-  function show(kind, id) {
+  function show(kind, id, activePhoto) {
     if (kind !== active) {
       destroy();
       active = kind;
       const rides = kind === "rides";
-      const trips = outings(kind);
+      const trips = outings(kind, activePhoto);
       root.innerHTML = `
-        <div class="stats">${summary(rides, trips)}</div>
-        ${rides ? "" : threePeaks}
-        <section class="routes" aria-labelledby="route-title">
-          <h2 id="route-title">${rides ? "Selected rides" : "Hikes"}</h2>
+        ${rides ? rideStats : ""}
+        <section class="routes ${kind}" tabindex="-1" aria-labelledby="route-title">
+          <div class="route-heading">
+            <h2 id="route-title">${rides ? "Selected rides" : "Hikes"}</h2>
+            ${rides ? "" : `<span>${trips.length} trails · ${trips.filter((t) => t.strava).length} on Strava</span>`}
+          </div>
+          <div class="route-actions">
+            ${rides ? "" : `<a href="#hikes/three-peaks">Three Peaks ↓</a><a href="#hikes/passport">Park passport ↓</a>`}
+            <button id="interactive" hidden></button>
+            <button id="overview" aria-pressed="false">All locations</button>
+          </div>
           <div class="explorer">
             <div class="route-list" role="group" aria-labelledby="route-title"></div>
           </div>
         </section>
-        ${rides ? upcoming : ""}`;
+        ${rides ? upcoming : `<div class="hike-notes">${threePeaks}</div>`}`;
       if (!rides) {
-        mountPassport(root);
-        for (const link of root.querySelectorAll(".peaks a")) {
+        mountPassport(root.querySelector(".hike-notes"));
+        for (const link of root.querySelectorAll(
+          ".hike-notes a, .route-actions a",
+        )) {
           link.onclick = (event) => {
             if (
               event.metaKey ||
@@ -113,18 +121,26 @@ export function mountRoutes(root, onNavigate) {
               return;
             event.preventDefault();
             onNavigate("hikes", link.hash.split("/")[1]);
-            root.querySelector(".routes").scrollIntoView({ block: "start" });
+            if (link.closest(".hike-notes")) {
+              const routes = root.querySelector(".routes");
+              routes.focus({ preventScroll: true });
+              routes.scrollIntoView({ block: "start" });
+            }
           };
         }
       }
       explorer = createExplorer(root, kind, trips, onNavigate);
     }
-    explorer.show(id);
-    if (id === "passport" || id === "upcoming")
-      root
-        .querySelector("#" + id)
-        ?.scrollIntoView({ block: "start", behavior: "instant" });
-    return root.querySelector("[data-route][aria-current]")?.dataset.route;
+    const target =
+      ["passport", "three-peaks", "upcoming"].includes(id) &&
+      root.querySelector("#" + id);
+    const selected = explorer.show(id, Boolean(target));
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    return { selected, viewingSection: Boolean(target) };
   }
   return { show, destroy };
 }

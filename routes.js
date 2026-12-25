@@ -32,7 +32,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
   </svg>
   <div class="route-picker">
     <button type="button" aria-label="Previous route">←</button>
-    <select aria-label="Choose a route"></select>
+    <label><span aria-hidden="true"></span><select aria-label="Choose a route"></select></label>
     <button type="button" aria-label="Next route">→</button>
   </div>
   <div class="route-panel">
@@ -45,16 +45,9 @@ export function createExplorer(root, kind, stops, onNavigate) {
     <p id="recording-note" hidden></p>
   </div>`,
   );
-  section.querySelector("h2").insertAdjacentHTML(
-    "afterend",
-    `
-  <div class="route-actions">
-    <button id="interactive" hidden></button>
-    <button id="overview" aria-pressed="false">All locations</button>
-  </div>`,
-  );
 
   const picker = explorer.querySelector("select");
+  const pickerLabel = explorer.querySelector(".route-picker span");
   const mapBox = root.querySelector("#map");
   const overview = root.querySelector("#overview");
   const interactive = root.querySelector("#interactive");
@@ -74,6 +67,9 @@ export function createExplorer(root, kind, stops, onNavigate) {
     stop.link = link;
     picker.append(new Option(stop.name, stop.id));
   }
+  const defaultRoute =
+    kind === "rides" ? stops.find((stop) => stop.id === "lucerne") : stops[0];
+  let lastRoute = defaultRoute;
   picker.onchange = () => select(picker.value);
   for (const [index, button] of explorer
     .querySelectorAll(".route-picker button")
@@ -81,7 +77,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
     button.onclick = () =>
       select(
         stops[
-          (picker.selectedIndex + (index ? 1 : -1) + stops.length) %
+          (stops.indexOf(lastRoute) + (index ? 1 : -1) + stops.length) %
             stops.length
         ].id,
       );
@@ -194,7 +190,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
       frame.loading = "lazy";
       frame.src =
         "https://strava-embeds.com/activity/" +
-        stop.strava.split("/").pop() +
+        stop.activityId +
         "?style=standard";
       recording.replaceChildren(frame);
       return;
@@ -220,16 +216,13 @@ export function createExplorer(root, kind, stops, onNavigate) {
 
   const thumb = caption.querySelector(".route-thumb");
   let shown;
-  function show(id) {
-    if (shown && (id === "passport" || id === "upcoming")) return;
+  function show(id, preserveSelection) {
+    if (preserveSelection && shown !== undefined) return shown?.id;
     const current =
       id === "all" && window.L
         ? null
-        : (stops.find((stop) => stop.id === id) ??
-          (kind === "rides"
-            ? stops.find((stop) => stop.id === "lucerne")
-            : stops[0]));
-    if (shown === current) return;
+        : (stops.find((stop) => stop.id === id) ?? defaultRoute);
+    if (shown === current) return current?.id;
     shown = current;
     for (const stop of stops) {
       if (stop === current) stop.link.setAttribute("aria-current", "location");
@@ -250,24 +243,35 @@ export function createExplorer(root, kind, stops, onNavigate) {
       : overviewHint;
     thumb.hidden = !(current?.strava && current.photo);
     if (!thumb.hidden) {
-      localLink(thumb, "globe", current.id);
+      localLink(thumb, "globe", current.photo.id);
       thumb.innerHTML = `<img src="${current.photo.thumb}" alt="${current.photo.caption}">`;
     }
     if (current) {
+      lastRoute = current;
       picker.value = current.id;
+      pickerLabel.textContent = current.name;
       localLink(atlasLink, "globe", current.id);
       track.hidden = !current.strava;
       if (current.strava) track.href = current.strava;
       showRecording(current);
+      if (list.scrollHeight > list.clientHeight) {
+        const row = current.link.getBoundingClientRect();
+        const box = list.getBoundingClientRect();
+        if (row.top < box.top || row.bottom > box.bottom)
+          list.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+      }
     } else {
+      picker.selectedIndex = -1;
+      pickerLabel.textContent = "Choose a route";
       recording.replaceChildren();
       interactive.hidden = true;
       showOverview();
     }
+    return current?.id;
   }
 
   overview.hidden = !window.L;
-  overview.onclick = () => select(mapBox.hidden ? "all" : picker.value);
+  overview.onclick = () => select(mapBox.hidden ? "all" : lastRoute.id);
   return {
     show,
     destroy() {
