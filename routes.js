@@ -112,11 +112,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
       const icon = L.divIcon({
         className:
           "route-pin" + (cluster ? " cluster" : first.id ? "" : " upcoming"),
-        html: cluster
-          ? items.length + "×"
-          : first.id
-            ? String(stops.indexOf(first) + 1)
-            : "↗",
+        html: cluster || first.id ? String(items.length) : "↗",
         iconSize: [30, 30],
       });
       const marker = L.marker(first, { icon, title: label });
