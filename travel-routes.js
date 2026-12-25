@@ -30,11 +30,21 @@ function outings(kind, activePhoto) {
   return trips;
 }
 
-const rideStats = `<div class="stats">
-  <div><b>26</b><span>rides on <a href="https://www.strava.com/athletes/18685383">Strava ↗</a></span></div>
-  <div><b>754 km</b><span>total distance</span></div>
-  <div><b>100.58 km</b><span>longest ride</span></div>
-</div>`;
+// Totals from Strava’s My Activities, December 2026, including unfeatured trips.
+const totals = {
+  rides: { count: 26, distance: 754, longest: 100.58, gain: 4226 },
+  hikes: { count: 18, distance: 219, longest: 30, gain: 10382 },
+};
+
+function routeStats(kind) {
+  const { count, distance, longest, gain } = totals[kind];
+  return `<div class="stats">
+    <div><b>${count}</b><span>${kind} on <a href="https://www.strava.com/athletes/18685383">Strava ↗</a></span></div>
+    <div><b>${distance} km</b><span>total distance</span></div>
+    <div><b>${longest} km</b><span>longest ${kind === "rides" ? "ride" : "hike"}</span></div>
+    <div><b>${gain.toLocaleString("en-GB")} m</b><span>elevation gain</span></div>
+  </div>`;
+}
 
 const threePeaks = `<section id="three-peaks" aria-labelledby="peaks-title">
   <div>
@@ -90,12 +100,9 @@ export function mountRoutes(root, onNavigate) {
       const rides = kind === "rides";
       const trips = outings(kind, activePhoto);
       root.innerHTML = `
-        ${rides ? rideStats : ""}
+        ${routeStats(kind)}
         <section class="routes ${kind}" tabindex="-1" aria-labelledby="route-title">
-          <div class="route-heading">
-            <h2 id="route-title">${rides ? "Selected rides" : "Hikes"}</h2>
-            ${rides ? "" : `<span>${trips.length} trails · ${trips.filter((t) => t.strava).length} on Strava</span>`}
-          </div>
+          <h2 id="route-title">Selected ${kind}</h2>
           <div class="route-actions">
             ${rides ? "" : `<a href="#hikes/three-peaks">Three Peaks ↓</a><a href="#hikes/passport">Park passport ↓</a>`}
             <button id="interactive" hidden></button>

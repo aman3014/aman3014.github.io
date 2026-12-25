@@ -410,7 +410,7 @@ function navigate(kind, id) {
 
 async function loadRoutes() {
   const [module] = await Promise.all([
-    import("./travel-routes.js?v=walks1"),
+    import("./travel-routes.js?v=stats1"),
     import("./vendor/leaflet/leaflet.js").catch(() => null),
   ]);
   return module.mountRoutes(routeView, navigate);

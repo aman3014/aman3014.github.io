@@ -7,7 +7,7 @@
 }
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   border-bottom: 1px solid var(--line);
   padding: 18px 0;
@@ -282,6 +282,7 @@
   }
   .route-picker label {
     position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -342,11 +343,11 @@
     font-size: clamp(24px, 6vw, 30px);
   }
   .stats {
-    gap: 8px;
-    padding: 18px 0;
+    gap: 14px 8px;
+    padding: 16px 0;
   }
   .stats b {
-    font-size: clamp(20px, 5.7vw, 32px);
+    font-size: clamp(22px, 4.8vw, 32px);
     white-space: nowrap;
   }
   .stats span {
@@ -361,6 +362,14 @@
   }
   .route-actions {
     gap: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats b {
+    font-size: 26px;
   }
 }
 .route-options button {
@@ -381,17 +390,9 @@
   z-index: 1;
 }
 
-.route-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
-.route-heading > span,
 .route-actions a {
   font-size: 14px;
   color: var(--muted);
-}
-.route-actions a {
   margin-right: 12px;
   text-decoration: none;
   padding-block: 10px;
@@ -487,21 +488,11 @@
   .hike-notes p {
     font-size: 15px;
   }
-  .route-heading {
-    display: block;
-  }
 }
 @media (max-width: 700px) {
   .routes.hikes:has(#interactive[hidden]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-  }
-  .hikes .route-heading {
-    display: flex;
-    justify-content: space-between;
-  }
-  .hikes .route-heading > span {
-    font-size: 13px;
   }
   .hikes .route-actions {
     justify-content: space-between;
