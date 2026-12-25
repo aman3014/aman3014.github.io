@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#faf8f2"/>
-  <text x="6" y="47" fill="#20563f" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="45" letter-spacing="-4">ab<tspan fill="#b34824">.</tspan></text>
+  <rect width="64" height="64" rx="14" fill="#174b39"/>
+  <path fill="#fff9e9" fill-rule="evenodd" d="
+    M4 52 25 12H40C49 12 54 16 54 22Q54 28 48 31
+    Q57 33 57 41C57 48 52 52 42 52H26V44H17L13 52Z
+    M20 37H26V25Z
+    M34 28H40Q46 28 46 23.5T40 19H34Z
+    M34 45H42Q48 45 48 40T42 35H34Z"/>
 </svg>

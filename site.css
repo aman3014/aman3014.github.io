@@ -133,14 +133,18 @@ img {
   white-space: nowrap;
 }
 .mark {
-  color: var(--ink);
-  font: italic bold 38px/1 var(--serif);
-  letter-spacing: -0.105em;
-  padding: 18px 8px 0 0;
-  min-width: 44px;
+  padding: 14px 8px 6px 0;
 }
-.mark span,
-.mark:hover,
+.mark img {
+  border-radius: 22%;
+}
+:where([data-theme="dark"]) .mark img {
+  outline: 1px solid var(--line);
+}
+.mark:hover img {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .site-footer a:hover {
   color: var(--accent);
 }
