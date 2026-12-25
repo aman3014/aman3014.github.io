@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /panelcare/
 Disallow: /agent-catcher
 Sitemap: https://www.amanbansal.uk/sitemap.xml
