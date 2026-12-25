@@ -355,6 +355,14 @@ input[type="range"]:active {
 .group-row > :nth-child(2) {
   text-align: center;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
 .columns {
   margin-top: 12px;
 }
@@ -375,11 +383,11 @@ input[type="range"]:active {
   text-align: right;
   font-size: 14px;
 }
-.signal span {
+.signal > span {
   position: relative;
   height: 28px;
 }
-.signal span:before {
+.signal > span:before {
   content: "";
   position: absolute;
   top: 0;
@@ -434,9 +442,6 @@ input[type="range"]:active {
   }
   .story {
     display: contents;
-  }
-  .story .notes {
-    grid-row: 3;
   }
   .story .setup p:last-child {
     margin-bottom: 0;
@@ -1022,9 +1027,6 @@ label.rule {
 @media (max-width: 790px) {
   .intro nav {
     column-gap: 20px;
-  }
-  #grpo .notes {
-    grid-row: 5;
   }
   #grpo .story:nth-of-type(2) .setup {
     padding-top: 10px;

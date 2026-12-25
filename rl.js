@@ -174,17 +174,22 @@ const initial = [0, 1, 0, 2];
 const members = initial.map((_, i) => {
   const row = document.createElement("div");
   row.className = "group-row";
-  row.innerHTML = `<select aria-label="Trail for hiker ${i + 1}"></select>
-    <span></span><div class="signal"><span><i></i></span><b></b></div>`;
+  row.innerHTML = `
+    <select aria-label="Trail for hiker ${i + 1}" aria-describedby="reward-${i} advantage-${i}"></select>
+    <span id="reward-${i}"><span class="visually-hidden">Reward </span><span></span></span>
+    <div class="signal">
+      <span><i></i></span>
+      <b id="advantage-${i}"><span class="visually-hidden">Advantage </span><span></span></b>
+    </div>`;
   const select = row.querySelector("select");
   trails.forEach((trail, j) => select.add(new Option(trail.name, j)));
   select.onchange = compare;
   byId("members").append(row);
   return {
     select,
-    reward: row.children[1],
+    reward: row.children[1].lastElementChild,
     bar: row.querySelector("i"),
-    value: row.querySelector("b"),
+    value: row.querySelector("b").lastElementChild,
   };
 });
 
