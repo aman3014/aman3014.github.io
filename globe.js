@@ -72,7 +72,6 @@ stops.forEach((position, i) => {
   line(curve.getPoints(80), 0xffbe70);
 });
 globe.rotation.order = "XYZ";
-globe.rotation.set(0.72, -0.46, 0);
 const labels = [...document.querySelectorAll(".journey-globe .city")];
 const locations = stops.map((stop, index) => [stop, labels[index]]);
 const projected = new T.Vector3();
@@ -136,21 +135,13 @@ let lastMove = 0;
 const times = [0, 4.8, 6.5, 8.4];
 function drawJourney() {
   const t = elapsed;
-  const phase = (t * Math.PI) / 6;
-  const focus =
-    T.MathUtils.smootherstep(t, 3.1, 5.4) *
-    (1 - T.MathUtils.smootherstep(t, 9, 12));
-  // Centre the European stops before magnifying their short legs.
-  globe.rotation.y = T.MathUtils.lerp(
-    -0.68 - 0.28 * Math.cos(phase),
-    -0.075,
-    focus,
-  );
-  globe.rotation.x = T.MathUtils.lerp(
-    0.64 - 0.12 * Math.cos(phase),
-    0.83,
-    focus,
-  );
+  // Start and finish on the same four-city view as the static globe.
+  // Pan towards Europe before zooming so Manosque stays inside the left edge.
+  const zoomOut = T.MathUtils.smootherstep(t, 9, 12);
+  const pan = T.MathUtils.smootherstep(t, 0, 5.4) * (1 - zoomOut);
+  const focus = T.MathUtils.smootherstep(t, 3.1, 5.4) * (1 - zoomOut);
+  globe.rotation.y = T.MathUtils.lerp(-0.46, -0.075, pan);
+  globe.rotation.x = T.MathUtils.lerp(0.72, 0.83, pan);
   camera.zoom = 1 + 3.5 * focus;
   camera.updateProjectionMatrix();
   const markerScale = 1 / Math.sqrt(camera.zoom);
@@ -171,10 +162,8 @@ function finishIntro() {
   intro = false;
   elapsed = 12;
   drawJourney();
-  globe.rotation.set(0.72, -0.46, 0);
   canvas.style.cursor = "grab";
   canvas.tabIndex = 0;
-  render();
 }
 
 function animate(now) {
@@ -208,8 +197,8 @@ reduced.onchange = () => {
   if (intro) finishIntro();
   syncPlayback();
 };
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
+new IntersectionObserver((entries) => {
+  visible = entries.at(-1).isIntersecting;
   syncPlayback();
 }).observe(canvas);
 document.addEventListener("visibilitychange", syncPlayback);
