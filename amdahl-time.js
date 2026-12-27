@@ -14,7 +14,13 @@ const examples = [
     5,
   ],
   ["Shop at a second supermarket", "£5 per shop · 20 min every week", 5, 20],
-  ["Find a cheaper flight", "£12 on one booking · 45 min once", 12, 45],
+  ["Check nearby dates for a flight to India", "£150 saved · 45 min", 150, 45],
+  [
+    "Compare booking sites for the same flight",
+    "£12 more saved · another 45 min",
+    12,
+    45,
+  ],
 ];
 
 function duration(minutes) {

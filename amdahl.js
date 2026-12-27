@@ -1,5 +1,5 @@
 import { mountProfile } from "./amdahl-profile.js?v=essay1";
-import { mountTimeBudget } from "./amdahl-time.js?v=essay1";
+import { mountTimeBudget } from "./amdahl-time.js?v=fares1";
 import { impact } from "./amdahl-math.js";
 
 const byId = (id) => document.getElementById(id);
