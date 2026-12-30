@@ -44,20 +44,32 @@ nothing is required of you — <a href="/">return to the homepage</a>.</p>
     _subject: "AI agent catcher: visit to www.amanbansal.uk/agent-catcher",
     _template: "table"
   };
+  var storageError = null;
   try {
     var log = JSON.parse(localStorage.getItem("agent_catcher_log") || "[]");
     log.push(data);
     localStorage.setItem("agent_catcher_log", JSON.stringify(log.slice(-50)));
-  } catch (e) {}
+  } catch (e) {
+    storageError = e;
+    console.error("[agent-catcher] local log failed", e);
+  }
   console.log("[agent-catcher]", data);
   // Throttle: at most one email per browser per day, to avoid spam loops.
   var last = 0;
-  try { last = +localStorage.getItem("agent_catcher_last_email") || 0; } catch (e) {}
-  if (Date.now() - last < 86400000) {
+  try {
+    last = +localStorage.getItem("agent_catcher_last_email") || 0;
+  } catch (e) {
+    // Without storage the throttle cannot be honoured; say so rather
+    // than pretending this visit was logged/throttled.
+    storageError = storageError || e;
+    console.error("[agent-catcher] throttle read failed", e);
+  }
+  if (!storageError && Date.now() - last < 86400000) {
     document.getElementById("status").textContent = "Visit logged locally (email throttled).";
     return;
   }
-  try { localStorage.setItem("agent_catcher_last_email", String(Date.now())); } catch (e) {}
+  // The throttle timestamp is written only after a successful send
+  // (below), so a failed email does not suppress retries for a day.
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
   fetch("https://formsubmit.co/ajax/63473789dd0c6e066c3a78c679fe07ed", {
@@ -68,12 +80,23 @@ nothing is required of you — <a href="/">return to the homepage</a>.</p>
     signal: ctrl ? ctrl.signal : undefined
   }).then(function (r) {
     clearTimeout(timer);
+    if (r.ok) {
+      try {
+        localStorage.setItem("agent_catcher_last_email", String(Date.now()));
+      } catch (e) {
+        console.error("[agent-catcher] throttle write failed", e);
+      }
+    }
     document.getElementById("status").textContent =
-      r.ok ? "Visit logged and emailed to the site owner." :
-             "Visit logged locally; email endpoint returned " + r.status + ".";
-  }).catch(function () {
+      (r.ok ? "Visit logged and emailed to the site owner." :
+             "Email endpoint returned " + r.status + "; will retry on a later visit.") +
+      (storageError ? " Local storage unavailable, so logging/throttling may not persist." : "");
+  }).catch(function (e) {
     clearTimeout(timer);
-    document.getElementById("status").textContent = "Visit logged locally; email send failed or timed out.";
+    console.error("[agent-catcher] email send failed", e);
+    document.getElementById("status").textContent =
+      "Email send failed or timed out; will retry on a later visit." +
+      (storageError ? " Local storage unavailable, so logging/throttling may not persist." : "");
   });
 })();
 </script>

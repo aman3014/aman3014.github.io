@@ -2,7 +2,12 @@ import { journey } from "./journey.js?v=unified1";
 import * as T from "./vendor/three.module.min.js";
 
 // Public domain Natural Earth 1:110m land polygons.
-const land = await fetch("./land.json").then((response) => response.json());
+const land = await fetch("./land.json", {
+  signal: AbortSignal.timeout(15000),
+}).then((response) => {
+  if (!response.ok) throw new Error("land.json: HTTP " + response.status);
+  return response.json();
+});
 const canvas = document.querySelector("#globe");
 const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
 const scene = new T.Scene();

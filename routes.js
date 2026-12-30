@@ -170,16 +170,44 @@ export function createExplorer(root, kind, stops, onNavigate) {
     frame.src =
       "https://strava-embeds.com/activity/" + stop.activityId + "?style=standard";
     recording.replaceChildren(frame);
+    // Cross-origin embeds give no reliable error event; if load never
+    // fires, say so and link out instead of leaving a blank box.
+    const timer = setTimeout(() => {
+      const notice = document.createElement("p");
+      notice.className = "embed-error";
+      const link = document.createElement("a");
+      link.href = stop.strava;
+      link.textContent = "Strava embed didn’t load — view on Strava ↗";
+      notice.append(link);
+      recording.append(notice);
+    }, 12000);
+    frame.addEventListener("load", () => clearTimeout(timer), { once: true });
   }
 
   const thumb = caption.querySelector(".route-thumb");
   let shown;
   function show(id, preserveSelection) {
     if (preserveSelection && shown !== undefined) return shown?.id;
+    const found = stops.find((stop) => stop.id === id);
+    if (id && id !== "all" && id !== "upcoming" && !found) {
+      // Unknown deep link: report it, don't silently show the default route.
+      shown = undefined;
+      for (const stop of stops) stop.link.removeAttribute("aria-current");
+      mapBox.hidden = true;
+      recording.hidden = false;
+      caption.querySelector(".route-links").hidden = true;
+      note.hidden = true;
+      thumb.hidden = true;
+      picker.selectedIndex = -1;
+      pickerLabel.textContent = "Choose a route";
+      caption.querySelector("strong").textContent = "Route not found";
+      caption.querySelector("span").textContent =
+        "No " + kind.slice(0, -1) + " matches “" + id + "”. Choose one from the list.";
+      recording.replaceChildren();
+      return id;
+    }
     const current =
-      id === "all" && window.L
-        ? null
-        : (stops.find((stop) => stop.id === id) ?? defaultRoute);
+      id === "all" && window.L ? null : (found ?? defaultRoute);
     if (shown === current) return current?.id;
     shown = current;
     for (const stop of stops) {

@@ -360,7 +360,18 @@ browse.onclick = () => {
   showAlbums(true);
   revealStory();
 };
+function withTimeout(promise, ms, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(label + " timed out")), ms),
+    ),
+  ]);
+}
 async function loadGlobe() {
+  const status = preview.querySelector("span");
+  status.textContent = "Loading globe…";
+  preview.querySelector(".retry")?.remove();
   try {
     // Start the geography downloads now, alongside the Three.js import
     // below. Previously they only began after atlas-globe.js and Three
@@ -368,34 +379,56 @@ async function loadGlobe() {
     const relief = new Image();
     relief.src = "./atlas-relief.jpg";
     const assets = {
-      paths: fetch("./atlas-land.json").then((r) => r.json()),
+      paths: fetch("./atlas-land.json", {
+        signal: AbortSignal.timeout(15000),
+      }).then((r) => {
+        if (!r.ok) throw new Error("atlas-land.json: HTTP " + r.status);
+        return r.json();
+      }),
       relief: relief.decode().then(() => relief),
     };
     assets.paths.catch(() => {});
     assets.relief.catch(() => {});
-    const { createGlobe } = await import("./atlas-globe.js?v=parallel1");
-    globe = await createGlobe(
-      $("canvas"),
-      countries,
-      (code, pin) => {
-        if (pin) selectPin(pin);
-        else buttons.get(code).click();
-      },
-      pins,
-      frames,
-      openPhoto,
-      assets,
+    const { createGlobe } = await withTimeout(
+      import("./atlas-globe.js?v=parallel1"),
+      20000,
+      "Globe module",
+    );
+    globe = await withTimeout(
+      createGlobe(
+        $("canvas"),
+        countries,
+        (code, pin) => {
+          if (pin) selectPin(pin);
+          else buttons.get(code).click();
+        },
+        pins,
+        frames,
+        openPhoto,
+        assets,
+      ),
+      20000,
+      "Globe",
     );
     globe.focus(active.code, region);
     if (!albums.hidden) globe.showPhotos(true);
+    $(".stage").classList.remove("offline");
     preview.hidden = true;
     $(".controls").hidden = $(".legend").hidden = false;
   } catch (error) {
-    console.warn("Interactive globe unavailable", error);
-    preview.querySelector("span").textContent = "Northern lights · Norway";
-    $("#return").textContent = "↑ Back to atlas";
+    // Surface the failure instead of silently degrading to a static
+    // preview labelled as if it were the intended view.
+    console.error("Interactive globe failed to load", error);
+    globeReady = null;
+    status.textContent = "Globe couldn’t load.";
+    const retry = document.createElement("button");
+    retry.className = "retry";
+    retry.textContent = "Retry";
+    retry.onclick = () => {
+      globeReady = loadGlobe();
+    };
+    preview.append(retry);
     $(".stage").classList.add("offline");
-    $(".planet").replaceChildren(preview);
   }
 }
 
@@ -421,10 +454,15 @@ function navigate(kind, id) {
 }
 
 async function loadRoutes() {
-  const [module] = await Promise.all([
-    import("./travel-routes.js?v=embed1"),
-    import("./vendor/leaflet/leaflet.js").catch(() => null),
-  ]);
+  const [module] = await withTimeout(
+    Promise.all([
+      import("./travel-routes.js?v=errors1"),
+      import("./vendor/leaflet/leaflet.js"),
+    ]),
+    20000,
+    "Routes",
+  );
+  if (!window.L) throw new Error("Leaflet loaded without exposing window.L");
   return module.mountRoutes(routeView, navigate);
 }
 
@@ -450,12 +488,18 @@ async function renderView() {
     routeBrowser?.destroy();
     const frame = frames.find((f) => f.id === key);
     const pin = byId.get(key) ?? byId.get(frame?.placeId);
-    show(
-      pin?.code ?? frame?.code ?? (byCode.has(key) ? key : "NO"),
-      frame,
-      pin,
-      false,
-    );
+    const known = pin || frame || byCode.has(key) || !key || key === "globe";
+    show(pin?.code ?? frame?.code ?? (byCode.has(key) ? key : "NO"), frame, pin, false);
+    if (!known) {
+      // A mistyped/stale deep link must not silently show Norway as if
+      // it were the requested place.
+      const story = $("#story");
+      story.innerHTML = "<h2>Place not found</h2>";
+      const note = document.createElement("p");
+      note.textContent =
+        "No atlas place matches “#" + key + "”. Pick a country from the directory, or start from Norway below.";
+      story.append(note);
+    }
     globeReady ??= loadGlobe();
     return;
   }
@@ -467,8 +511,12 @@ async function renderView() {
       routeBrowser = await routeModule;
     } catch (error) {
       routeModule = null;
-      routeView.textContent = "Routes couldn’t load. Refresh to try again.";
-      console.warn(error);
+      console.error("Routes failed to load", error);
+      routeView.textContent = "Routes couldn’t load. ";
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = () => renderView();
+      routeView.append(retry);
       return;
     }
     if (location.hash !== hash) return;

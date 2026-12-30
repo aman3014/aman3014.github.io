@@ -1,7 +1,7 @@
 import { countries } from "./atlas-data.js?v=routes3";
 import { photos } from "./atlas-photos.js?v=travel2";
 import { routes } from "./route-data.js?v=routes4";
-import { createExplorer } from "./routes.js?v=embed1";
+import { createExplorer } from "./routes.js?v=errors1";
 import { mountPassport } from "./passport.js?v=walks1";
 
 function outings(kind, activePhoto) {
