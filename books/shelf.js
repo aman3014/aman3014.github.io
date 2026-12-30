@@ -131,8 +131,13 @@ const volumes = books.map((book, index) => {
     </span>`;
   button.querySelector(".jacket span").textContent = book.title;
   const image = button.querySelector("img");
+  image.decoding = "async";
+  // The initially selected book must not wait on lazy loading.
+  if (book.title === "Sapiens") image.loading = "eager";
   image.onload = () => image.classList.add("loaded");
+  image.onerror = () => image.remove();
   image.src = `books/${id}.webp`;
+  if (image.complete && image.naturalWidth) image.classList.add("loaded");
   button.querySelector(".spine span").textContent = book.title.replace(
     /[“”]/g,
     "",

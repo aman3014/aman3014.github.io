@@ -173,6 +173,19 @@
   padding: 24px 16px;
   font-size: 15px;
 }
+#recording img.preview-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+#recording a:has(img.preview-fallback) span {
+  align-self: end;
+  justify-self: stretch;
+  color: #fff;
+  background: linear-gradient(transparent, #000a);
+  text-align: left;
+}
 .route-caption {
   display: flex;
   flex-wrap: wrap;

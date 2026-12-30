@@ -200,8 +200,21 @@ export function createExplorer(root, kind, stops, onNavigate) {
     image.alt = stop.name + " route on Strava";
     image.onerror = () => {
       if (!link.isConnected) return;
-      image.remove();
-      status.textContent = "Preview unavailable. Open the route on Strava ↗";
+      // Strava preview tokens can expire; fall back to the trip photo
+      // (still linking to Strava) instead of a blank unavailable panel.
+      if (stop.photo?.src) {
+        image.onerror = () => {
+          image.remove();
+          status.textContent = "Preview unavailable. Open the route on Strava ↗";
+        };
+        image.alt = stop.photo.caption || stop.name;
+        image.classList.add("preview-fallback");
+        status.textContent = "Route preview unavailable — open on Strava ↗";
+        image.src = stop.photo.src;
+      } else {
+        image.remove();
+        status.textContent = "Preview unavailable. Open the route on Strava ↗";
+      }
     };
     link.append(status, image);
     recording.replaceChildren(link);

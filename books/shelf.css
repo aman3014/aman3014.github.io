@@ -154,6 +154,9 @@
   opacity: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  background: var(--cloth);
+  transition: opacity 0.25s ease;
 }
 .jacket img.loaded {
   opacity: 1;

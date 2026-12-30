@@ -864,8 +864,29 @@ dialog::backdrop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(#000 30%, transparent 90%);
   z-index: -1;
+}
+.atlas-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(100deg, var(--tint) 40%, #ffffff55 50%, var(--tint) 60%);
+  background-size: 200% 100%;
+  animation: atlas-skeleton 1.6s ease-in-out infinite;
+}
+@keyframes atlas-skeleton {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-preview::before { animation: none; }
+}
+.atlas-preview span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0009;
+  color: #fff;
 }
 .atlas-preview button {
   background: var(--green);
