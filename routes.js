@@ -2,7 +2,6 @@ export function createExplorer(root, kind, stops, onNavigate) {
   const section = root.querySelector(".routes");
   const list = section.querySelector(".route-list");
   const explorer = section.querySelector(".explorer");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const nextRide = root.querySelector("#upcoming");
   const select = (id) => onNavigate(kind, id);
   function localLink(link, view, id) {
@@ -14,22 +13,9 @@ export function createExplorer(root, kind, stops, onNavigate) {
       onNavigate(view, id);
     };
   }
-  // Give the orange route a white casing so it stays visible at phone sizes.
   explorer.insertAdjacentHTML(
     "beforeend",
     `
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <filter id="route-highlight" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -12 0 0 -3"/>
-      <feMorphology operator="dilate" radius="1.4" result="line"/>
-      <feMorphology operator="dilate" radius="1.5" result="outline"/>
-      <feFlood flood-color="white" flood-opacity=".9"/>
-      <feComposite in2="outline" operator="in" result="casing"/>
-      <feFlood flood-color="#e2460a"/>
-      <feComposite in2="line" operator="in" result="trace"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="casing"/><feMergeNode in="trace"/></feMerge>
-    </filter>
-  </svg>
   <div class="route-picker">
     <button type="button" aria-label="Previous route">←</button>
     <label><span aria-hidden="true"></span><select aria-label="Choose a route"></select></label>
@@ -50,7 +36,6 @@ export function createExplorer(root, kind, stops, onNavigate) {
   const pickerLabel = explorer.querySelector(".route-picker span");
   const mapBox = root.querySelector("#map");
   const overview = root.querySelector("#overview");
-  const interactive = root.querySelector("#interactive");
   const recording = root.querySelector("#recording");
   const caption = root.querySelector(".route-caption");
   const track = root.querySelector("#track");
@@ -166,9 +151,8 @@ export function createExplorer(root, kind, stops, onNavigate) {
     map.fitBounds(bounds, { padding: [30, 30], animate: false });
   }
 
-  function showRecording(stop, embed = false) {
+  function showRecording(stop) {
     if (!stop.strava) {
-      interactive.hidden = true;
       const link = document.createElement("a");
       localLink(link, "globe", stop.id);
       link.className = "outing-photo";
@@ -177,50 +161,15 @@ export function createExplorer(root, kind, stops, onNavigate) {
       recording.replaceChildren(link);
       return;
     }
-    interactive.hidden = !stop.interactive;
-    interactive.textContent = embed ? "Route preview" : "Strava view";
-    interactive.onclick = () => showRecording(stop, !embed);
-    if (embed) {
-      const frame = document.createElement("iframe");
-      frame.title = stop.name + " on Strava";
-      frame.loading = "lazy";
-      frame.src =
-        "https://strava-embeds.com/activity/" +
-        stop.activityId +
-        "?style=standard";
-      recording.replaceChildren(frame);
-      return;
-    }
-    const link = document.createElement("a");
-    link.href = stop.strava;
-    const status = document.createElement("span");
-    status.textContent = "Loading route preview…";
-    const image = new Image(1200, 630);
-    image.onload = () => status.remove();
-    image.alt = stop.name + " route on Strava";
-    image.onerror = () => {
-      if (!link.isConnected) return;
-      // Strava preview tokens can expire; fall back to the trip photo
-      // (still linking to Strava) instead of a blank unavailable panel.
-      if (stop.photo?.src) {
-        image.onerror = () => {
-          image.remove();
-          status.textContent = "Preview unavailable. Open the route on Strava ↗";
-        };
-        image.alt = stop.photo.caption || stop.name;
-        image.classList.add("preview-fallback");
-        status.textContent = "Route preview unavailable — open on Strava ↗";
-        image.src = stop.photo.src;
-      } else {
-        image.remove();
-        status.textContent = "Preview unavailable. Open the route on Strava ↗";
-      }
-    };
-    link.append(status, image);
-    recording.replaceChildren(link);
-    image.src = "https://d3o5xota0a1fcr.cloudfront.net/v6/maps/" + stop.preview;
-    if (!reduced.matches)
-      image.animate([{ opacity: 0.4 }, { opacity: 1 }], 300);
+    // Strava's official embed. The previous preview used undocumented,
+    // tokenised CloudFront map URLs copied from share cards; those keys
+    // rotate/expire, which is why previews started failing.
+    const frame = document.createElement("iframe");
+    frame.title = stop.name + " on Strava";
+    frame.loading = "lazy";
+    frame.src =
+      "https://strava-embeds.com/activity/" + stop.activityId + "?style=standard";
+    recording.replaceChildren(frame);
   }
 
   const thumb = caption.querySelector(".route-thumb");
@@ -273,7 +222,6 @@ export function createExplorer(root, kind, stops, onNavigate) {
       picker.selectedIndex = -1;
       pickerLabel.textContent = "Choose a route";
       recording.replaceChildren();
-      interactive.hidden = true;
       showOverview();
     }
     return current?.id;

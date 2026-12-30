@@ -1,7 +1,7 @@
 import { countries } from "./atlas-data.js?v=routes3";
 import { photos } from "./atlas-photos.js?v=travel2";
-import { routes } from "./route-data.js?v=routes3";
-import { createExplorer } from "./routes.js?v=fallback1";
+import { routes } from "./route-data.js?v=routes4";
+import { createExplorer } from "./routes.js?v=embed1";
 import { mountPassport } from "./passport.js?v=walks1";
 
 function outings(kind, activePhoto) {
@@ -105,7 +105,6 @@ export function mountRoutes(root, onNavigate) {
           <h2 id="route-title">Selected ${kind}</h2>
           <div class="route-actions">
             ${rides ? "" : `<a href="#hikes/three-peaks">Three Peaks ↓</a><a href="#hikes/passport">Park passport ↓</a>`}
-            <button id="interactive" hidden></button>
             <button id="overview" aria-pressed="false">All locations</button>
           </div>
           <div class="explorer">

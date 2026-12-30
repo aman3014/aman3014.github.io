@@ -55,13 +55,11 @@
 .route-list a:hover {
   background: var(--tint);
 }
-.routes #interactive,
 .routes #overview[aria-pressed="true"] {
   background: var(--green);
   color: var(--paper);
   border-color: var(--green);
 }
-.routes #interactive:hover,
 .routes #overview[aria-pressed="true"]:hover {
   background: var(--accent);
   border-color: var(--accent);
@@ -124,12 +122,6 @@
   overflow: hidden;
   background: var(--tint);
 }
-#recording img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: url(#route-highlight);
-}
 
 #recording .outing-photo {
   position: relative;
@@ -147,7 +139,6 @@
 #recording .outing-photo img {
   position: relative;
   object-fit: contain;
-  filter: none;
   height: clamp(265px, 49svh, 495px);
 }
 #recording iframe {
@@ -163,28 +154,12 @@
   place-items: center;
   text-align: center;
 }
-#recording a:not(.outing-photo) {
-  aspect-ratio: 1200 / 630;
-}
 #recording a > * {
   grid-area: 1 / 1;
 }
 #recording a span {
   padding: 24px 16px;
   font-size: 15px;
-}
-#recording img.preview-fallback {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: none;
-}
-#recording a:has(img.preview-fallback) span {
-  align-self: end;
-  justify-self: stretch;
-  color: #fff;
-  background: linear-gradient(transparent, #000a);
-  text-align: left;
 }
 .route-caption {
   display: flex;
@@ -253,8 +228,7 @@
   background: var(--tint);
 }
 /* Dim the map imagery without recoloring the trip photos or markers. */
-:root[data-theme="dark"] #map .leaflet-tile-pane,
-:root[data-theme="dark"] #recording a:not(.outing-photo) {
+:root[data-theme="dark"] #map .leaflet-tile-pane {
   filter: brightness(0.82);
 }
 .route-pin {
@@ -349,7 +323,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
-  .routes:has(#interactive[hidden]) {
+  .routes {
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .routes h2 {
@@ -503,7 +477,7 @@
   }
 }
 @media (max-width: 700px) {
-  .routes.hikes:has(#interactive[hidden]) {
+  .routes.hikes {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }

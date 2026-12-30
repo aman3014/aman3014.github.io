@@ -362,7 +362,18 @@ browse.onclick = () => {
 };
 async function loadGlobe() {
   try {
-    const { createGlobe } = await import("./atlas-globe.js?v=paper1");
+    // Start the geography downloads now, alongside the Three.js import
+    // below. Previously they only began after atlas-globe.js and Three
+    // had downloaded and parsed, serialising ~1.7 MB of assets.
+    const relief = new Image();
+    relief.src = "./atlas-relief.jpg";
+    const assets = {
+      paths: fetch("./atlas-land.json").then((r) => r.json()),
+      relief: relief.decode().then(() => relief),
+    };
+    assets.paths.catch(() => {});
+    assets.relief.catch(() => {});
+    const { createGlobe } = await import("./atlas-globe.js?v=parallel1");
     globe = await createGlobe(
       $("canvas"),
       countries,
@@ -373,6 +384,7 @@ async function loadGlobe() {
       pins,
       frames,
       openPhoto,
+      assets,
     );
     globe.focus(active.code, region);
     if (!albums.hidden) globe.showPhotos(true);
@@ -410,7 +422,7 @@ function navigate(kind, id) {
 
 async function loadRoutes() {
   const [module] = await Promise.all([
-    import("./travel-routes.js?v=fallback1"),
+    import("./travel-routes.js?v=embed1"),
     import("./vendor/leaflet/leaflet.js").catch(() => null),
   ]);
   return module.mountRoutes(routeView, navigate);

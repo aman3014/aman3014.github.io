@@ -1,5 +1,5 @@
 // Shared by the travel globe and route explorers. The coordinates are regional
-// map markers. The preview keys refer to the public recordings on Strava.
+// map markers; recordings are shown with Strava's official embed.
 export const routes = {
   windsor: {
     activityId: "19555776198",
@@ -12,8 +12,6 @@ export const routes = {
     distance: "54.17 km",
     ascent: "203 m",
     date: "1 Aug 2026",
-    preview:
-      "QY53DN5DVON2LFENCZHV3W6QRLPNHKTZDT4W4GZL23ACBCTCCKBD6JD3C6WINNYC7IKZKUEFSNWS3VN7MY7BUKQ=",
   },
   "cape-cod": {
     activityId: "19000926751",
@@ -26,8 +24,6 @@ export const routes = {
     distance: "42.71 km",
     ascent: "110 m",
     date: "20 Jun 2026",
-    preview:
-      "4M26HRTNZRAEGCHNELCTXZPF343YCEKMELWIHGCUVZDYPREWI3AJQ5KA7HOZNNKXSZ3PQHER7AKWNMDAL4RP5GA=",
   },
   rheindamm: {
     activityId: "15570911140",
@@ -40,9 +36,6 @@ export const routes = {
     distance: "65.92 km",
     ascent: "555 m",
     date: "24 Aug 2025",
-    preview:
-      "TYLDYCVDKSRDJ7FFXQUSYSDE75DBRADDMUVZVWY2S256L54247TIVOSEUIQVW3QLARHLZVRDNT6XJLPA5RPUG===",
-    interactive: true,
   },
   lucerne: {
     activityId: "15561991548",
@@ -56,9 +49,6 @@ export const routes = {
     distance: "100.58 km",
     ascent: "964 m",
     date: "23 Aug 2025",
-    preview:
-      "LAP2LCINEXDESX6FN6XTQZVUJ3ESCCY3M5S47PMVZICMDZLQWVUCBK3TU7ELVTPPP2CIKGXDQNDI52YXMNX7G===",
-    interactive: true,
   },
   zurichsee: {
     activityId: "15548559549",
@@ -71,9 +61,6 @@ export const routes = {
     distance: "67.01 km",
     ascent: "225 m",
     date: "22 Aug 2025",
-    preview:
-      "JT272JYQITJTAWHI7TYRG7POOTJT2PJCBR723SIRPQVX4WQ6GOTUQVUVYYIOMCMY6YKNBSOZZBGQ5MZVF6Y76===",
-    interactive: true,
   },
   "beaconsfield-marlow": {
     activityId: "13824714059",
@@ -87,11 +74,6 @@ export const routes = {
     distance: "54.2 km",
     ascent: "409 m",
     date: "8 Mar 2025",
-    // The public share card is unavailable, so use the map from the embed.
-    preview:
-      "TIPYDAXJITDE4AXWDRFSL3R3GIIYWBDVTLDSOE2T7UGES5JWIWSWAU4NG4MKCVUE7BPHPYSA7YUI4ZHZHLD7K===",
-
-    interactive: true,
   },
   "congress-trail": {
     activityId: "20796427984",
@@ -104,8 +86,6 @@ export const routes = {
     distance: "6.88 km",
     ascent: "148 m",
     date: "30 Oct 2026",
-    preview:
-      "ZKCPKNYUR6HN72Q3TXQIXV2CMSESLV5N3XEJ2DXODHLEMF6WN7Z33Q6JJ4NJGD52XHWLVTD57V52I7OHKGCGZOQ=",
   },
   pinnacles: {
     activityId: "20718633039",
@@ -118,8 +98,6 @@ export const routes = {
     distance: "22.09 km",
     ascent: "682 m",
     date: "24 Oct 2026",
-    preview:
-      "DVBI2FUITHIRCSO6C47CBCQI4M7KWGLRWMEFFKZIIW7BESY4QRFWU6IJHWOJRT4U3CAGVCP5HCYFCGRQPEH3IUH4",
   },
   beehive: {
     activityId: "19757519997",
@@ -132,8 +110,6 @@ export const routes = {
     distance: "4.58 km",
     ascent: "173 m",
     date: "15 Aug 2026",
-    preview:
-      "DDTPEFEBXATJPBDKKOLFUXVP4XAB3L6D5TRJI4XRJIBQHSMHDP3WEOQTCHX5I3KWG5OU3J7DPTU36TVX3X3B3CA=",
   },
   "angels-landing": {
     activityId: "15910628864",
@@ -147,8 +123,6 @@ export const routes = {
     distance: "6.94 km",
     ascent: "489 m",
     date: "22 Sep 2025",
-    preview:
-      "RXQ632JF2LZLKQFVZNWBLTPPRHVJVWAIKLLHWWUXHBW4W7R2TOQD6PTFKAGM7Z6EYMWZG2V4MERB2RK46JFTA===",
   },
   "the-narrows": {
     activityId: "15894349490",
@@ -162,8 +136,6 @@ export const routes = {
     distance: "15.09 km",
     ascent: "154 m",
     date: "21 Sep 2025",
-    preview:
-      "KXJSUG5A7DXCU55RZ5PPYOJTHUNG77X6OSED3P65XYPBA2JG4J2PFHASGUC6Y3SO3NZ75ZGY43LVGP6CP2WBI===",
   },
   "bryce-canyon": {
     activityId: "15882023567",
@@ -177,8 +149,6 @@ export const routes = {
     distance: "6.23 km",
     ascent: "278 m",
     date: "20 Sep 2025",
-    preview:
-      "INXBCP4NTK4AOJQQA5Z5PJR3IPM4UHTE7N5FLCA6DTW4Z5YITIPVEAWKGMDYMDXS63UHLBRJ2AYRGMGD4S3F2===",
   },
   "dead-giant": {
     activityId: "14236914374",
@@ -191,8 +161,6 @@ export const routes = {
     distance: "3.40 km",
     ascent: "216 m",
     date: "20 Apr 2025",
-    preview:
-      "YC4FWADJIVW5OPAKOTINGZGFVM5JO6SRCTKC4YKOAOIBLR4YWAS35DTXROAOFZ7EVEQKHHBBRPVHTTSVQQRX6===",
   },
   "mist-panorama": {
     activityId: "14228978678",
@@ -206,8 +174,6 @@ export const routes = {
     distance: "30 km",
     ascent: "2,171 m",
     date: "19 Apr 2025",
-    preview:
-      "N7YN2JY5TVGSSG3ARTEBCVIIQWOODOFDMHLWSLIPJ42UASSWLI6DYZHC6D7SBLHTSYGALWXKU6SF6EUFC6NUC===",
   },
   "seven-sisters": {
     activityId: "12241181401",
@@ -221,8 +187,6 @@ export const routes = {
     distance: "21.52 km",
     ascent: "609 m",
     date: "25 Aug 2024",
-    preview:
-      "MAQVVJW6YL33DUMO7L5QKOEXVDBGJ4KPP2VYZVOXUWOLYI2IZ55W262FOYUBEZDPXXDUFER4DT2P3DTWLY23I===",
   },
   "franconia-ridge": {
     activityId: "18920973930",
@@ -236,8 +200,6 @@ export const routes = {
     distance: "18.38 km",
     ascent: "1,269 m",
     date: "14 Jun 2026",
-    preview:
-      "6KD4Z5J5GCVJZ4W3NFCIIBMATGM7GYQGXCHA5BJEMU6JSXN62Y4B2N4ZAMHFRFQAHTB5IMONVA7UNLT4WJCVUCY=",
   },
   snowdon: {
     activityId: "15261595745",
@@ -251,8 +213,6 @@ export const routes = {
     distance: "15.03 km",
     ascent: "979 m",
     date: "28 Jul 2025",
-    preview:
-      "RCAOUBITAEYFOMTHYKRT2MISNBCZTBUO2CNZII4MG4WJ6FK7VT77A54TNO6SZRQBVX22YEKX7SDIGSHOAANDI===",
   },
   "ben-nevis": {
     activityId: "15252602375",
@@ -266,8 +226,6 @@ export const routes = {
     distance: "14.43 km",
     ascent: "1,116 m",
     date: "27 Jul 2025",
-    preview:
-      "KRNLFVBJYDL7YNHYY2K42SGUBLJH3NORXMS2CWSKVFBAYYS7JEOUTPMYQUA57BFRDRNEMNAT4MCDYJQNUOFC2===",
   },
   "ouse-valley": {
     activityId: "14157410316",
@@ -281,8 +239,6 @@ export const routes = {
     distance: "11.68 km",
     ascent: "359 m",
     date: "12 Apr 2025",
-    preview:
-      "LJJXNPMFKU4OPCIQCFZ6NQHUZTJZTR4VYCG6WYF4RNFOG3C3VFMKKP24XPITEOHAN7E23RT4LCPYQWHH3JWYK===",
   },
   lakes: {
     activityId: "20362529995",
@@ -296,8 +252,6 @@ export const routes = {
     distance: "11.39 km",
     ascent: "264 m",
     date: "28 Sep 2026",
-    preview:
-      "GKVVLNRFQ3WJQQJ4ZJMI4LVNA6COSZBUVOLHKEAQWU4MDX6SP6QMRL4NMBTG5FXZJ3F3YY7X6DIOQA3V3G7QBSY=",
   },
   praiano: {
     activityId: "12057947542",
@@ -310,8 +264,6 @@ export const routes = {
     distance: "11.00 km",
     ascent: "498 m",
     date: "3 Aug 2024",
-    preview:
-      "IRD5NNOQQCLUMPWQQCN2MP4CK6X2W4KEVGXRWICLBTPSJEJJWLWLV5L5ESG227HLWI5SUZBMGCUQ3MPW27HYU===",
   },
   "box-hill": {
     activityId: "13645265033",
@@ -325,8 +277,6 @@ export const routes = {
     distance: "10.71 km",
     ascent: "432 m",
     date: "16 Feb 2025",
-    preview:
-      "U66HK6SBUGCA5KIHIKDPGZR24PEFU27ODHC2Z5SRUXOV7B2BWKHU7IYH4I2J4JDUJTIVWAPRXJSRXG4KHJ5M4===",
   },
   "matterhorn-trails": {
     activityId: "20350080200",
@@ -340,7 +290,5 @@ export const routes = {
     distance: "9.84 km",
     ascent: "520 m",
     date: "27 Sep 2026",
-    preview:
-      "PBNKHJX6RBPNEOWOKMQ63AZ5QJN3USMVCX4VXNQULQUCSGQTFCVYFMOMSPUOQOZGP2ZNHIQPC3UCCFPRDDYRH2Y=",
   },
 };

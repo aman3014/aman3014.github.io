@@ -2,13 +2,10 @@ import * as T from "./vendor/three.module.min.js";
 
 // Public-domain Natural Earth 1:50m admin-0 polygons and shaded relief.
 // The equirectangular paths use an 8192 × 4096 grid, shared by rendering and picking.
-async function geography(countries, width) {
-  const relief = new Image();
-  relief.src = new URL("./atlas-relief.jpg", import.meta.url);
-  const [paths] = await Promise.all([
-    fetch(new URL("./atlas-land.json", import.meta.url)).then((r) => r.json()),
-    relief.decode(),
-  ]);
+async function geography(countries, width, assets) {
+  // Downloads start in atlas.js, in parallel with the Three.js import,
+  // instead of waiting for this module (and Three) to load and parse.
+  const [paths, relief] = await Promise.all([assets.paths, assets.relief]);
   const surface = document.createElement("canvas");
   surface.width = width;
   surface.height = width / 2;
@@ -374,6 +371,7 @@ export async function createGlobe(
   activities = [],
   photos = [],
   onPhoto = (photo) => onSelect(photo.code),
+  assets,
 ) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -384,6 +382,7 @@ export async function createGlobe(
   const { texture, paint, pick } = await geography(
     countries,
     Math.min(width, renderer.capabilities.maxTextureSize),
+    assets,
   );
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);

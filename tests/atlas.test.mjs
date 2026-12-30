@@ -23,13 +23,12 @@ test("each trip has a unique globe marker and opens the right view", () => {
   }
 });
 
-test("each recording has a unique Strava activity, preview and matching marker", () => {
+test("each recording has a unique Strava activity and matching marker", () => {
   const ids = new Set();
   for (const [id, route] of Object.entries(routes)) {
     assert.match(route.activityId, /^\d+$/, id);
     assert.ok(!ids.has(route.activityId), id);
     ids.add(route.activityId);
-    assert.ok(route.preview, id);
     assert.equal(pinsById.get(id)?.code, route.code, id);
     assert.equal(pinsById.get(id)?.kind, route.kind, id);
   }
