@@ -145,7 +145,7 @@
   display: block;
   width: 100%;
   max-width: 554px;
-  height: clamp(440px, calc(70vw + 220px), 635px);
+  height: clamp(440px, calc(70vw + 220px), 670px);
   border: 0;
   margin: auto;
 }

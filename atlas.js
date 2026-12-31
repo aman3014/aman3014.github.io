@@ -199,8 +199,8 @@ function show(code, frame, pin, updateHash = true) {
     const cover = document.createElement("button");
     cover.className = "cover";
     cover.style.setProperty("--photo", `url("${frame.thumb}")`);
-    cover.setAttribute("aria-label", "Enlarge " + frame.caption);
-    cover.innerHTML = `<img src="${frame.src}" alt="${frame.caption}"><span>${
+    cover.setAttribute("aria-haspopup", "dialog");
+    cover.innerHTML = `<img src="${frame.src}" alt=""><span>${
       frame.caption
     }${frame.date ? `<small>${frame.date}</small>` : ""}</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>`;
@@ -456,7 +456,7 @@ function navigate(kind, id) {
 async function loadRoutes() {
   const [module] = await withTimeout(
     Promise.all([
-      import("./travel-routes.js?v=errors1"),
+      import("./travel-routes.js?v=activity2"),
       import("./vendor/leaflet/leaflet.js"),
     ]),
     20000,

@@ -1,7 +1,7 @@
 import { countries } from "./atlas-data.js?v=routes3";
 import { photos } from "./atlas-photos.js?v=travel2";
 import { routes } from "./route-data.js?v=routes4";
-import { createExplorer } from "./routes.js?v=errors1";
+import { createExplorer } from "./routes.js?v=activity2";
 import { mountPassport } from "./passport.js?v=walks1";
 
 function outings(kind, activePhoto) {
@@ -32,8 +32,8 @@ function outings(kind, activePhoto) {
 
 // Totals from Strava’s My Activities, December 2026, including unfeatured trips.
 const totals = {
-  rides: { count: 26, distance: 754, longest: 100.58, gain: 4226 },
-  hikes: { count: 18, distance: 219, longest: 30, gain: 10382 },
+  rides: { count: 26, distance: 754, longest: "lucerne", gain: 4226 },
+  hikes: { count: 18, distance: 219, longest: "mist-panorama", gain: 10382 },
 };
 
 function routeStats(kind) {
@@ -41,7 +41,7 @@ function routeStats(kind) {
   return `<div class="stats">
     <div><b>${count}</b><span>${kind} on <a href="https://www.strava.com/athletes/18685383">Strava ↗</a></span></div>
     <div><b>${distance} km</b><span>total distance</span></div>
-    <div><b>${longest} km</b><span>longest ${kind === "rides" ? "ride" : "hike"}</span></div>
+    <div><b>${routes[longest].distance}</b><span><a href="#${kind}/${longest}" title="${routes[longest].name}">longest ${kind === "rides" ? "ride" : "hike"} ↘</a></span></div>
     <div><b>${gain.toLocaleString("en-GB")} m</b><span>elevation gain</span></div>
   </div>`;
 }
@@ -112,35 +112,28 @@ export function mountRoutes(root, onNavigate) {
           </div>
         </section>
         ${rides ? upcoming : `<div class="hike-notes">${threePeaks}</div>`}`;
-      if (!rides) {
-        mountPassport(root.querySelector(".hike-notes"));
-        for (const link of root.querySelectorAll(
-          ".hike-notes a, .route-actions a",
-        )) {
-          link.onclick = (event) => {
-            if (
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
-            event.preventDefault();
-            onNavigate("hikes", link.hash.split("/")[1]);
-            if (link.closest(".hike-notes")) {
-              const routes = root.querySelector(".routes");
-              routes.focus({ preventScroll: true });
-              routes.scrollIntoView({ block: "start" });
-            }
-          };
-        }
+      if (!rides) mountPassport(root.querySelector(".hike-notes"));
+      for (const link of root.querySelectorAll(
+        '.stats a[href^="#"], .hike-notes a, .route-actions a',
+      )) {
+        link.onclick = (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          onNavigate(kind, link.hash.split("/")[1]);
+          if (!link.closest(".route-actions")) {
+            const section = root.querySelector(".routes");
+            section.focus({ preventScroll: true });
+            section.scrollIntoView({ block: "start" });
+          }
+        };
       }
       explorer = createExplorer(root, kind, trips, onNavigate);
     }
     const target =
       ["passport", "three-peaks", "upcoming"].includes(id) &&
       root.querySelector("#" + id);
-    const selected = explorer.show(id, Boolean(target));
+    const selected = explorer.show(target ? undefined : id, Boolean(target));
     if (target) {
       target.tabIndex = -1;
       target.focus({ preventScroll: true });

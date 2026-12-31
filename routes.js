@@ -151,6 +151,27 @@ export function createExplorer(root, kind, stops, onNavigate) {
     map.fitBounds(bounds, { padding: [30, 30], animate: false });
   }
 
+  let embedTimer;
+  function resizeEmbed(event) {
+    const frame = recording.querySelector("iframe");
+    if (
+      event.origin !== "https://strava-embeds.com" ||
+      !frame ||
+      event.source !== frame.contentWindow ||
+      !Array.isArray(event.data)
+    )
+      return;
+    const [, type, height] = event.data;
+    if (
+      type === "BROADCAST_IFRAME_HEIGHT" &&
+      Number.isFinite(height) &&
+      height > 0 &&
+      height <= 1200
+    )
+      frame.style.height = Math.ceil(height) + "px";
+  }
+  window.addEventListener("message", resizeEmbed);
+
   function showRecording(stop) {
     if (!stop.strava) {
       const link = document.createElement("a");
@@ -169,10 +190,10 @@ export function createExplorer(root, kind, stops, onNavigate) {
     frame.loading = "lazy";
     frame.src =
       "https://strava-embeds.com/activity/" + stop.activityId + "?style=standard";
-    recording.replaceChildren(frame);
     // Cross-origin embeds give no reliable error event; if load never
     // fires, say so and link out instead of leaving a blank box.
-    const timer = setTimeout(() => {
+    embedTimer = setTimeout(() => {
+      if (frame.parentElement !== recording) return;
       const notice = document.createElement("p");
       notice.className = "embed-error";
       const link = document.createElement("a");
@@ -181,7 +202,12 @@ export function createExplorer(root, kind, stops, onNavigate) {
       notice.append(link);
       recording.append(notice);
     }, 12000);
-    frame.addEventListener("load", () => clearTimeout(timer), { once: true });
+    frame.onload = () => {
+      if (frame.parentElement !== recording) return;
+      clearTimeout(embedTimer);
+      recording.querySelector(".embed-error")?.remove();
+    };
+    recording.replaceChildren(frame);
   }
 
   const thumb = caption.querySelector(".route-thumb");
@@ -189,9 +215,10 @@ export function createExplorer(root, kind, stops, onNavigate) {
   function show(id, preserveSelection) {
     if (preserveSelection && shown !== undefined) return shown?.id;
     const found = stops.find((stop) => stop.id === id);
-    if (id && id !== "all" && id !== "upcoming" && !found) {
+    if (id && id !== "all" && !found) {
       // Unknown deep link: report it, don't silently show the default route.
       shown = undefined;
+      clearTimeout(embedTimer);
       for (const stop of stops) stop.link.removeAttribute("aria-current");
       mapBox.hidden = true;
       recording.hidden = false;
@@ -209,6 +236,7 @@ export function createExplorer(root, kind, stops, onNavigate) {
     const current =
       id === "all" && window.L ? null : (found ?? defaultRoute);
     if (shown === current) return current?.id;
+    clearTimeout(embedTimer);
     shown = current;
     for (const stop of stops) {
       if (stop === current) stop.link.setAttribute("aria-current", "location");
@@ -260,6 +288,8 @@ export function createExplorer(root, kind, stops, onNavigate) {
   return {
     show,
     destroy() {
+      clearTimeout(embedTimer);
+      window.removeEventListener("message", resizeEmbed);
       map?.remove();
     },
   };
