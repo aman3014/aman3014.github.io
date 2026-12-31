@@ -128,6 +128,23 @@ article h3 {
 .work-copy p {
   margin: 6px 0 0;
 }
+.work-copy p + h4 {
+  margin-top: 26px;
+}
+.tasks {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+.tasks h5,
+.tasks p {
+  margin: 0;
+  font: inherit;
+}
+.tasks h5 {
+  font-weight: 600;
+}
 .media {
   display: grid;
   gap: 10px;
@@ -438,6 +455,13 @@ dialog > p {
   article {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
+  }
+  .tasks {
+    display: block;
+  }
+  .tasks h5 {
+    margin: 14px 0 2px;
+    color: var(--green);
   }
   .home-nav {
     min-height: 52px;

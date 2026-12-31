@@ -278,9 +278,10 @@ summary {
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
-.bike-pair a {
+.bike-pair figure {
+  margin: 0;
   font-size: 14px;
-  text-decoration: none;
+  color: var(--muted);
 }
 .bike-pair img {
   width: 100%;
