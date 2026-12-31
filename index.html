@@ -37,7 +37,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=career2" />
+    <link rel="stylesheet" href="home.css?v=music1" />
     <link rel="stylesheet" href="books/shelf.css?v=cover2" />
     <script type="module" src="books/shelf.js?v=7"></script>
   </head>
@@ -329,18 +329,32 @@
             </div>
             <p class="soundtrack">
               My favorite band happens to have a song called
-              <a
-                href="https://open.spotify.com/track/1pKYYY0dkg23sQQXi0Q5zN"
-                aria-label="Around the World by Daft Punk on Spotify"
-                >Around&nbsp;the&nbsp;World&nbsp;↗</a
-              >
+              <em>Around&nbsp;the&nbsp;World</em>.
             </p>
-            <iframe
-              data-src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
-              title="Around the World by Daft Punk on Spotify"
-              height="80"
-              allow="encrypted-media; fullscreen; picture-in-picture"
-            ></iframe>
+            <div class="track">
+              <a href="https://open.spotify.com/track/1pKYYY0dkg23sQQXi0Q5zN">
+                <span
+                  ><strong>Around the World</strong>Daft Punk · Spotify&nbsp;↗</span
+                >
+              </a>
+              <button
+                class="button"
+                type="button"
+                hidden
+                data-dialog="track-preview"
+                aria-haspopup="dialog"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                >
+                  <path fill="currentColor" d="M2 1 11 6 2 11Z" />
+                </svg>
+                Preview
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -375,6 +389,23 @@
           <button type="button" aria-label="Next book">→</button>
         </div>
       </section>
+      <dialog closedby="any" id="track-preview" aria-labelledby="track-title">
+        <header>
+          <h2 id="track-title">Around the World</h2>
+          <form method="dialog"><button aria-label="Close">×</button></form>
+        </header>
+        <a href="https://open.spotify.com/track/1pKYYY0dkg23sQQXi0Q5zN"
+          >Listen on Spotify ↗</a
+        >
+        <p role="status"></p>
+        <iframe
+          hidden
+          data-src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
+          title="Around the World by Daft Punk on Spotify"
+          height="152"
+          allow="encrypted-media; fullscreen; picture-in-picture"
+        ></iframe>
+      </dialog>
       <dialog
         closedby="any"
         class="photo-viewer"
@@ -452,6 +483,6 @@
       </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=embeds2"></script>
+    <script type="module" src="home.js?v=music1"></script>
   </body>
 </html>

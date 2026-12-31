@@ -199,11 +199,75 @@ article h3 {
   font-size: 14px;
   color: var(--muted);
 }
-#journey iframe {
-  display: block;
-  width: min(100%, 440px);
-  border: 0;
+.track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 440px;
+  padding: 12px;
   border-radius: 12px;
+  background: var(--tint);
+  font-size: 13px;
+}
+.track a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.track a::before {
+  content: "";
+  flex: none;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      var(--tint) 4%,
+      #ea945b 5% 27%,
+      #13231f 28% 34%,
+      transparent 35%
+    ),
+    repeating-radial-gradient(circle, #182d27 0 2px, #304941 2px 3px);
+}
+.track strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+.track a:hover strong {
+  text-decoration: underline;
+}
+.track button {
+  gap: 5px;
+  border: none;
+  padding: 0 14px;
+  font-size: inherit;
+}
+#track-preview {
+  width: min(500px, 94vw);
+}
+#track-preview p:empty {
+  display: none;
+}
+@media (max-width: 390px) {
+  .track a {
+    gap: 8px;
+  }
+  .track a::before {
+    width: 36px;
+  }
+  .track button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 350px) {
+  .track a::before {
+    display: none;
+  }
 }
 #education {
   font-size: clamp(39px, 5vw, 62px);
