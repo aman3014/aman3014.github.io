@@ -285,7 +285,8 @@ function activityOverlay(canvas, activities, onSelect, photos, onPhoto) {
     b.title = items.map((item) => item.name).join(" · ");
     b.setAttribute(
       "aria-label",
-      items.map((item) => item.kind + ": " + item.name).join(", "),
+      (items.length > 1 ? items.length + " activities, " : "") +
+        items.map((item) => item.kind + ": " + item.name).join(", "),
     );
     if (items.length > 1) b.setAttribute("aria-expanded", "false");
     b.onclick = () => open(b, items);

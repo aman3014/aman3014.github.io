@@ -390,7 +390,7 @@ async function loadGlobe() {
     assets.paths.catch(() => {});
     assets.relief.catch(() => {});
     const { createGlobe } = await withTimeout(
-      import("./atlas-globe.js?v=parallel1"),
+      import("./atlas-globe.js?v=counts2"),
       20000,
       "Globe module",
     );

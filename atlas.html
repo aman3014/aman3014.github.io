@@ -24,7 +24,7 @@
       // straight at a route view that does not need them.
       if (!/^#(rides|hikes)/.test(location.hash))
         for (const href of [
-          "atlas-globe.js?v=parallel1",
+          "atlas-globe.js?v=counts2",
           "vendor/three.module.min.js",
         ]) {
           const link = document.createElement("link");
@@ -33,7 +33,7 @@
           document.head.append(link);
         }
     </script>
-    <script type="module" src="atlas.js?v=activity2"></script>
+    <script type="module" src="atlas.js?v=counts2"></script>
   </head>
   <body>
     <header class="atlas-header">
