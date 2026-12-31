@@ -1,3 +1,8 @@
+const searchMinutes = 45;
+const extraSaving = 12;
+const layoverHours = 6;
+const directPremium = 90;
+
 // Compare savings and effort over the same period. The first two changes
 // take effort once and pay off for 12 months. The detour repeats every shop.
 const examples = [
@@ -14,12 +19,17 @@ const examples = [
     5,
   ],
   ["Shop at a second supermarket", "£5 per shop · 20 min every week", 5, 20],
-  ["Check nearby dates for a flight to India", "£150 saved · 45 min", 150, 45],
+  [
+    "Check nearby dates for a flight to India",
+    `£150 saved · ${searchMinutes} min`,
+    150,
+    searchMinutes,
+  ],
   [
     "Compare booking sites for the same flight",
-    "£12 more saved · another 45 min",
-    12,
-    45,
+    `£${extraSaving} more saved · another ${searchMinutes} min`,
+    extraSaving,
+    searchMinutes,
   ],
 ];
 
@@ -32,7 +42,30 @@ function duration(minutes) {
     .join(" ");
 }
 
-export function mountTimeBudget(root) {
+export function flightAdvice(salary) {
+  const rate = salary / 2000;
+  const cost = (rate * searchMinutes) / 60;
+  const value = rate * layoverHours;
+  const search =
+    cost < extraSaving
+      ? "I’d keep looking for the £638 fare."
+      : cost > extraSaving
+        ? "I’d stop at £650."
+        : "The £12 saving just covers my time.";
+  const direct =
+    value < directPremium
+      ? "I’d take the layover."
+      : value > directPremium
+        ? "I’d fly direct."
+        : "That’s exactly what the airline charges me to skip the layover.";
+  return {
+    rate,
+    search: `At £${rate} an hour, another ${searchMinutes} minutes of searching costs me £${cost.toFixed(2)}. ${search}`,
+    direct: `At £${rate} an hour, those six hours are worth £${value} to me. ${direct}`,
+  };
+}
+
+export function mountTimeBudget(root, searchResult, directResult) {
   root.classList.add("time-budget");
   root.innerHTML = `
     <div class="pay-line">
@@ -59,7 +92,9 @@ export function mountTimeBudget(root) {
   const results = root.querySelectorAll("dd");
   function update() {
     const salary = pay.valueAsNumber;
-    const rate = salary / 2000;
+    const { rate, search, direct } = flightAdvice(salary);
+    searchResult.textContent = search;
+    directResult.textContent = direct;
     const amount = "£" + salary.toLocaleString("en-GB");
     root.querySelector("output").value = amount;
     root.querySelector(".hourly strong").textContent = `£${rate} per hour`;

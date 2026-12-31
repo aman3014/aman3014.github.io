@@ -1,5 +1,5 @@
 import { mountProfile } from "./amdahl-profile.js?v=essay1";
-import { mountTimeBudget } from "./amdahl-time.js?v=fares1";
+import { mountTimeBudget } from "./amdahl-time.js?v=fares2";
 import { impact } from "./amdahl-math.js";
 
 const byId = (id) => document.getElementById(id);
@@ -51,7 +51,11 @@ share.oninput = speed.oninput = updateRun;
 updateRun();
 
 mountProfile(byId("profile"));
-mountTimeBudget(byId("time-budget"));
+mountTimeBudget(
+  byId("time-budget"),
+  byId("search-result"),
+  byId("direct-result"),
+);
 
 const links = [...document.querySelectorAll(".essay nav a")];
 const sections = links.map((link) => byId(link.hash.slice(1)));
