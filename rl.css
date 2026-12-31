@@ -915,6 +915,8 @@ label.rule {
   text-align: center;
 }
 .odds {
+  container-type: inline-size;
+  align-items: stretch;
   margin-top: 10px;
   overflow: hidden;
   border-radius: 8px;
@@ -923,11 +925,21 @@ label.rule {
   font-weight: 600;
 }
 .odds span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  min-width: 0;
   font-size: clamp(12px, 1.4vw, 15px);
-  white-space: nowrap;
   width: 50%;
   background: var(--green);
   padding: 9px 0;
+}
+@container (max-width: 430px) {
+  .odds span {
+    flex-direction: column;
+  }
 }
 .odds b {
   font-weight: inherit;

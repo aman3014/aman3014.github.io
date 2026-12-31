@@ -1,17 +1,47 @@
+// Start the timeout when the player is requested, even far below the fold.
+function loadEmbed(frame) {
+  const notice = document.createElement("p");
+  notice.className = "embed-error";
+  notice.textContent = frame.title + " didn’t load. Refresh to try again.";
+  const timer = setTimeout(() => frame.after(notice), 12000);
+  function cleanup() {
+    clearTimeout(timer);
+    notice.remove();
+    frame.removeEventListener("load", cleanup);
+  }
+  frame.addEventListener("load", cleanup);
+  frame.src = frame.dataset.src;
+  return cleanup;
+}
+
+const player = document.querySelector("#journey iframe");
+new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadEmbed(player);
+  },
+  { rootMargin: "300px" },
+).observe(player);
+
 for (const trigger of document.querySelectorAll("[data-dialog]")) {
   const dialog = document.getElementById(trigger.dataset.dialog);
   const frame = dialog.querySelector("iframe");
+  let cleanup;
   trigger.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
     dialog.showModal();
     dialog.scrollTop = 0;
-    if (frame) frame.src = frame.dataset.src;
+    if (frame) cleanup = loadEmbed(frame);
   });
   // Unload the embed on close so playback stops.
   if (frame)
-    dialog.addEventListener("close", () => frame.removeAttribute("src"));
+    dialog.addEventListener("close", () => {
+      cleanup?.();
+      frame.removeAttribute("src");
+    });
 }
 
 new IntersectionObserver(([entry], observer) => {
@@ -22,8 +52,7 @@ new IntersectionObserver(([entry], observer) => {
 
 const journey = document.querySelector("#journey");
 function loadJourneyGlobe(retry = 0) {
-  const specifier =
-    "./globe.js?v=journey3" + (retry ? "&retry=" + retry : "");
+  const specifier = "./globe.js?v=journey3" + (retry ? "&retry=" + retry : "");
   const timeout = new Promise((_, reject) =>
     setTimeout(() => reject(new Error("Journey globe timed out")), 15000),
   );
@@ -53,31 +82,3 @@ new IntersectionObserver(
   },
   { rootMargin: "500px" },
 ).observe(journey);
-
-// Cross-origin embeds give no reliable error event. If load never fires
-// after the src is set, replace the blank box with a labelled notice.
-for (const frame of document.querySelectorAll("iframe")) {
-  let timer;
-  const arm = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (frame.dataset.embedError) return;
-      frame.dataset.embedError = "1";
-      const notice = document.createElement("p");
-      notice.className = "embed-error";
-      notice.textContent =
-        (frame.title || "Embed") + " didn’t load. Refresh to try again.";
-      frame.after(notice);
-    }, 12000);
-  };
-  frame.addEventListener("load", () => {
-    clearTimeout(timer);
-    delete frame.dataset.embedError;
-    frame.parentElement?.querySelector(".embed-error")?.remove();
-  });
-  new MutationObserver(arm).observe(frame, {
-    attributes: true,
-    attributeFilter: ["src"],
-  });
-  if (frame.src) arm();
-}

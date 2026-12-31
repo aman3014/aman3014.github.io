@@ -37,12 +37,18 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=theme1" />
+    <link rel="stylesheet" href="home.css?v=nav1" />
     <link rel="stylesheet" href="books/shelf.css?v=cover2" />
     <script type="module" src="books/shelf.js?v=7"></script>
   </head>
   <body>
     <main id="main" tabindex="-1">
+      <nav class="home-nav" aria-label="Explore">
+        <a href="#work">Work</a>
+        <a href="#ideas">Writing</a>
+        <a href="atlas.html">Atlas</a>
+        <a href="#bookshelf">Books</a>
+      </nav>
       <section id="about">
         <div>
           <h1>Aman <em>Bansal</em></h1>
@@ -63,7 +69,7 @@
         </figure>
       </section>
       <section id="work">
-        <h2 class="eyebrow" id="experience">Career</h2>
+        <h2 class="eyebrow" id="experience">Work</h2>
         <article id="mai">
           <header>
             <h3>Microsoft AI</h3>
@@ -72,19 +78,12 @@
           <div class="work-copy">
             <h4>Large-scale reinforcement learning</h4>
             <p>
-              I lead synthetic data generation for reinforcement learning. We
-              design tasks with answers we can check automatically, then use the
-              scores as rewards to train language models.
+              I lead synthetic data generation for reinforcement learning. My
+              team builds tasks with
+              <a href="rl.html#verification"
+                >answers we can check automatically</a
+              >, from reading charts to recreating webpages from screenshots.
             </p>
-            <div class="tasks">
-              <h5>Vision</h5>
-              <p>
-                I train models to read charts, count objects and solve visual
-                STEM problems.
-              </p>
-              <h5>Coding</h5>
-              <p>I teach models to turn screenshots into working webpages.</p>
-            </div>
           </div>
           <div class="team-photos">
             <a
@@ -92,7 +91,6 @@
               href="mai-discussion.webp"
               data-dialog="team-discussion"
               aria-haspopup="dialog"
-              aria-label="Enlarge the photo of the team discussion with Satya Nadella"
             >
               <img
                 src="mai-discussion.webp"
@@ -108,7 +106,6 @@
               href="mai-team.webp"
               data-dialog="team-photo"
               aria-haspopup="dialog"
-              aria-label="Enlarge the Microsoft AI team photo from Mustafa Suleyman"
             >
               <img
                 src="mai-team.webp"
@@ -117,7 +114,7 @@
                 loading="lazy"
                 alt="The Microsoft AI team around a table"
               />
-              <span>Team photo · Mustafa Suleyman&nbsp;↗</span>
+              <span>Microsoft AI team photo&nbsp;↗</span>
             </a>
           </div>
         </article>
@@ -129,15 +126,9 @@
           <div class="work-copy">
             <h4>Multimodal reasoning in Llama</h4>
             <p>
-              At Meta Superintelligence Labs, I worked on post-training Llama to
-              reason across images and text. Earlier, I worked with FAIR to
-              fine-tune Code Llama, improving its HumanEval score by 13 points.
-            </p>
-            <h4>Web crawling and page understanding</h4>
-            <p>
-              I started at Meta building machine learning models to make sense
-              of messy webpages. Later, I distilled frontier LLMs into smaller,
-              custom transformers that processed over 200 million crawls a day.
+              At Meta Superintelligence Labs, I trained Llama to reason across
+              images and text. Earlier, I worked with FAIR to fine-tune Code
+              Llama, improving its HumanEval score by 13 points.
             </p>
           </div>
           <a
@@ -163,10 +154,10 @@
           <div class="work-copy">
             <h4>Finding the edge of the pavement</h4>
             <p>
-              At <a href="https://biped.ai">biped</a>, I worked on a wearable
-              that helps blind and visually impaired people navigate using
-              cameras and audio. I built the part that detects where the ground
-              ends and obstacles begin, in real time, on the device.
+              <a href="https://biped.ai">biped</a> makes a wearable navigation
+              aid for blind and visually impaired people. I built the part that
+              detects where the ground ends and obstacles begin, in real time
+              on the device.
             </p>
           </div>
           <a
@@ -182,7 +173,7 @@
         </article>
       </section>
       <section id="ideas">
-        <h2 class="eyebrow">Random blogs</h2>
+        <h2 class="eyebrow">Writing</h2>
         <div class="guides">
           <a href="rl.html">
             <svg viewBox="0 0 640 292" aria-hidden="true">
@@ -330,10 +321,9 @@
               >
             </p>
             <iframe
-              src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
+              data-src="https://open.spotify.com/embed/track/1pKYYY0dkg23sQQXi0Q5zN?theme=0"
               title="Around the World by Daft Punk on Spotify"
               height="80"
-              loading="lazy"
               allow="encrypted-media; fullscreen; picture-in-picture"
             ></iframe>
           </div>
@@ -405,10 +395,7 @@
           loading="lazy"
           alt="The Microsoft AI team around a table"
         />
-        <a
-          href="https://www.linkedin.com/posts/mustafa-suleyman_great-to-have-our-superintelligence-team-share-7475240916564242432-mucy/"
-          >Mustafa Suleyman’s post on LinkedIn&nbsp;↗</a
-        >
+        <p>Shared by Mustafa Suleyman on LinkedIn.</p>
       </dialog>
       <dialog closedby="any" id="meta-post" aria-labelledby="meta-post-title">
         <header>
@@ -424,7 +411,6 @@
           data-src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7133413957381304320?collapsed=1"
           width="504"
           height="626"
-          loading="lazy"
           allowfullscreen
           title="Aman Bansal’s photos from his talks at EPFL and ETH Zürich"
         ></iframe>
@@ -442,7 +428,6 @@
           >Watch on YouTube ↗</a
         >
         <iframe
-          loading="lazy"
           data-src="https://www.youtube-nocookie.com/embed/yDretAy_QJ0"
           title="Real-time floor segmentation without deep learning — Aman Bansal"
           referrerpolicy="strict-origin-when-cross-origin"
@@ -452,6 +437,6 @@
       </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=errors1"></script>
+    <script type="module" src="home.js?v=embeds2"></script>
   </body>
 </html>
