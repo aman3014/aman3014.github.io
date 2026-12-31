@@ -31,6 +31,14 @@
         justify-content: space-between;
         padding: clamp(32px, 5vw, 64px) 0 32px;
       }
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin-top: 12px;
+        font-size: 15px;
+        font-style: normal;
+      }
       .button {
         border: none;
       }
@@ -77,7 +85,7 @@
         body {
           padding: 0;
           background: white;
-          font-size: 10.5pt;
+          font-size: 11pt;
           line-height: 1.4;
         }
         .cv-intro {
@@ -85,6 +93,10 @@
         }
         h1 {
           font-size: 31pt;
+        }
+        .contact {
+          margin-top: 6pt;
+          font-size: 10pt;
         }
         h3 {
           font-size: 16pt;
@@ -114,8 +126,14 @@
     <main id="main" tabindex="-1">
       <div class="cv-intro">
         <div>
-          <span class="eyebrow">Curriculum vitae</span>
+          <span class="eyebrow">Public CV</span>
           <h1>Aman <em>Bansal</em></h1>
+          <address class="contact">
+            <a href="https://www.amanbansal.uk/">www.amanbansal.uk</a>
+            <a href="https://linkedin.com/in/aman3014"
+              >linkedin.com/in/aman3014</a
+            >
+          </address>
         </div>
         <button class="button" type="button" onclick="window.print()">
           Print or save as PDF
@@ -196,20 +214,19 @@
         <p><strong>Languages</strong> · English, Hindi and French.</p>
       </section>
       <aside>
-        <h2 class="eyebrow">Full CV</h2>
+        <h2 class="eyebrow">Full CV on Google Drive</h2>
         <p>
-          Google sign-in is required to open the full CV in Google Docs or
-          download the PDF.
+          Both links require Google sign-in. You can save the public CV above
+          without signing in.
         </p>
         <div class="actions">
           <a
             href="https://docs.google.com/document/d/1V1eAtFvKs1S5p4B4xeed-lNcFyhVzasUFjuM-xjzwZg/edit?usp=sharing"
-            >Google Docs ↗</a
+            >Open full CV in Google Docs ↗</a
           >
           <a
-            class="button"
             href="https://docs.google.com/document/d/1V1eAtFvKs1S5p4B4xeed-lNcFyhVzasUFjuM-xjzwZg/export?format=pdf"
-            >Download PDF ↓</a
+            >Download full CV as PDF ↓</a
           >
         </div>
       </aside>
