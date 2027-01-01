@@ -1,4 +1,4 @@
-import { photos } from "./atlas-photos.js?v=travel2";
+import { photos } from "./atlas-photos.js?v=travel3";
 import { countries, photoNotes } from "./atlas-data.js?v=routes3";
 
 const $ = (selector) => document.querySelector(selector);
@@ -456,7 +456,7 @@ function navigate(kind, id) {
 async function loadRoutes() {
   const [module] = await withTimeout(
     Promise.all([
-      import("./travel-routes.js?v=activity2"),
+      import("./travel-routes.js?v=travel3"),
       import("./vendor/leaflet/leaflet.js"),
     ]),
     20000,

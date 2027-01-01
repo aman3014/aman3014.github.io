@@ -26,8 +26,17 @@ export const photos = [
   ["IT", "amalfi", "Amalfi Coast", "Aug 2024"],
   ["EG", "eg", "Pyramids of Giza", "Dec 2025"],
   ["GB", "london", "Tower of London", "Mar 2025"],
+  ["NO", "geiranger", "Above Geirangerfjord", "Aug 2019", "62.1,7.21"],
   ["US", "zion", "Zion Canyon, Utah", "Sep 2025", "37.3,-113"],
+  ["IN", "jaipur", "A wedding in Jaipur", "Dec 2024", "26.92,75.79"],
   ["US", "hawaii", "Diamond Head, Oʻahu", "Jul 2023", "diamond-head"],
+  [
+    "GB",
+    "richmond",
+    "Cycling past deer in Richmond Park",
+    "Oct 2024",
+    "51.44,-0.27",
+  ],
   ["CH", "ch", "Lake Lucerne region", "Aug 2025", "lucerne"],
   ["LI", "li", "Cycling in Liechtenstein", "Aug 2025", "rheindamm"],
   [
