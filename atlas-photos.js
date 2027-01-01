@@ -28,7 +28,7 @@ export const photos = [
   ["GB", "london", "Tower of London", "Mar 2025"],
   ["NO", "geiranger", "Above Geirangerfjord", "Aug 2019", "62.1,7.21"],
   ["US", "zion", "Zion Canyon, Utah", "Sep 2025", "37.3,-113"],
-  ["IN", "jaipur", "A wedding in Jaipur", "Dec 2024", "26.92,75.79"],
+  ["IN", "jaipur", "A wedding in Jaipur", "Nov 2024", "26.92,75.79"],
   ["US", "hawaii", "Diamond Head, Oʻahu", "Jul 2023", "diamond-head"],
   [
     "GB",

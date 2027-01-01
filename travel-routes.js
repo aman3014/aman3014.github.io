@@ -1,5 +1,5 @@
 import { countries } from "./atlas-data.js?v=routes3";
-import { photos } from "./atlas-photos.js?v=travel3";
+import { photos } from "./atlas-photos.js?v=travel4";
 import { routes } from "./route-data.js?v=routes4";
 import { createExplorer } from "./routes.js?v=activity2";
 import { mountPassport } from "./passport.js?v=walks1";
