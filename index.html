@@ -37,7 +37,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="home.css?v=music1" />
+    <link rel="stylesheet" href="home.css?v=globe1" />
     <link rel="stylesheet" href="books/shelf.css?v=cover2" />
     <script type="module" src="books/shelf.js?v=7"></script>
   </head>
@@ -301,6 +301,10 @@
         <h2 class="eyebrow" id="timeline">About me</h2>
         <div class="split">
           <div class="journey-globe">
+            <div class="globe-status">
+              <span role="status">Loading globe…</span>
+              <button class="button" type="button" hidden>Retry</button>
+            </div>
             <canvas
               id="globe"
               width="480"
@@ -483,6 +487,6 @@
       </dialog>
     </main>
     <footer class="site-footer"><a href="#top">Back to top ↑</a></footer>
-    <script type="module" src="home.js?v=music1"></script>
+    <script type="module" src="home.js?v=globe1"></script>
   </body>
 </html>

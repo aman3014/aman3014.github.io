@@ -846,38 +846,27 @@ dialog::backdrop {
     }
   }
 }
-.atlas-preview {
+.globe-status {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: grid;
   justify-items: center;
-  align-content: end;
+  align-content: center;
   gap: 10px;
-  padding: 24px;
-  background: var(--tint);
+  color: var(--muted);
   font-size: 14px;
 }
-.atlas-preview img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-}
-.atlas-preview span {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #0009;
-  color: #fff;
-}
-.atlas-preview button {
+.globe-status button {
   background: var(--green);
   color: var(--paper);
   padding: 11px 18px;
   border-radius: 24px;
   font-weight: 600;
+}
+.globe-status button:hover {
+  background: var(--accent);
+  color: var(--paper);
 }
 .stage.offline ~ .panel .locate {
   display: none;

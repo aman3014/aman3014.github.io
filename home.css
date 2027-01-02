@@ -276,10 +276,19 @@ article h3 {
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  background: url("journey.webp") center / contain no-repeat;
 }
-.journey-globe.ready {
-  background: none;
+.globe-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.journey-globe.ready .globe-status {
+  display: none;
 }
 .city {
   position: absolute;
@@ -292,23 +301,15 @@ article h3 {
   pointer-events: none;
 }
 .start {
-  left: 80.25%;
-  top: 55.75%;
   transform: translate(-90%, 9px);
 }
 .manosque {
-  left: 38.7%;
-  top: 46.7%;
   transform: translate(calc(-100% - 9px), -25%);
 }
 .lausanne {
-  left: 39.3%;
-  top: 44.5%;
   transform: translate(9px, -75%);
 }
 .end {
-  left: 37.4%;
-  top: 40%;
   transform: translate(-50%, calc(-100% - 9px));
 }
 #globe {
@@ -322,7 +323,7 @@ article h3 {
 #globe:active {
   cursor: grabbing;
 }
-.journey-globe:not(.ready) canvas {
+.journey-globe:not(.ready) :is(canvas, .city) {
   visibility: hidden;
 }
 

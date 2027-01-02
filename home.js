@@ -74,26 +74,19 @@ new IntersectionObserver(([entry], observer) => {
 
 const journey = document.querySelector("#journey");
 function loadJourneyGlobe(retry = 0) {
-  const specifier = "./globe.js?v=journey3" + (retry ? "&retry=" + retry : "");
+  const status = journey.querySelector(".globe-status span");
+  const button = journey.querySelector(".globe-status button");
+  status.textContent = "Loading globe…";
+  button.hidden = true;
+  const specifier = "./globe.js?v=journey4" + (retry ? "&retry=" + retry : "");
   const timeout = new Promise((_, reject) =>
     setTimeout(() => reject(new Error("Journey globe timed out")), 15000),
   );
   Promise.race([import(specifier), timeout]).catch((error) => {
-    // Surface it: the static map behind the canvas is a backdrop, not a
-    // silent substitute for the interactive globe.
     console.error("Journey globe failed to load", error);
-    journey.querySelector(".globe-error")?.remove();
-    const notice = document.createElement("p");
-    notice.className = "globe-error";
-    notice.textContent = "Interactive globe couldn’t load. ";
-    const button = document.createElement("button");
-    button.textContent = "Retry";
-    button.onclick = () => {
-      notice.remove();
-      loadJourneyGlobe(retry + 1);
-    };
-    notice.append(button);
-    journey.append(notice);
+    status.textContent = "Globe couldn’t load.";
+    button.hidden = false;
+    button.onclick = () => loadJourneyGlobe(retry + 1);
   });
 }
 new IntersectionObserver(

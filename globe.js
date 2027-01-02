@@ -104,10 +104,6 @@ function render() {
 const container = canvas.parentElement;
 canvas.addEventListener("webglcontextlost", () => {
   container.classList.remove("ready");
-  for (const [, label] of locations) {
-    label.hidden = false;
-    label.removeAttribute("style");
-  }
 });
 canvas.addEventListener("webglcontextrestored", () => {
   render();
@@ -140,7 +136,7 @@ let lastMove = 0;
 const times = [0, 4.8, 6.5, 8.4];
 function drawJourney() {
   const t = elapsed;
-  // Start and finish on the same four-city view as the static globe.
+  // Start and finish with all four cities in view.
   // Pan towards Europe before zooming so Manosque stays inside the left edge.
   const zoomOut = T.MathUtils.smootherstep(t, 9, 12);
   const pan = T.MathUtils.smootherstep(t, 0, 5.4) * (1 - zoomOut);

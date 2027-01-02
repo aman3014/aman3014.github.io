@@ -353,9 +353,8 @@ $("#find").onclick = () => {
 $("#reset").onclick = () => globe?.reset();
 $("#in").onclick = () => globe?.zoom(1.35);
 $("#out").onclick = () => globe?.zoom(1 / 1.35);
-const preview = $(".atlas-preview");
-const browse = preview.querySelector("button");
-browse.hidden = false;
+const globeStatus = $(".globe-status");
+const browse = globeStatus.querySelector("button");
 browse.onclick = () => {
   showAlbums(true);
   revealStory();
@@ -369,9 +368,10 @@ function withTimeout(promise, ms, label) {
   ]);
 }
 async function loadGlobe() {
-  const status = preview.querySelector("span");
+  const status = globeStatus.querySelector("span");
   status.textContent = "Loading globe…";
-  preview.querySelector(".retry")?.remove();
+  browse.hidden = true;
+  globeStatus.querySelector(".retry")?.remove();
   try {
     // Start the geography downloads now, alongside the Three.js import
     // below. Previously they only began after atlas-globe.js and Three
@@ -413,11 +413,9 @@ async function loadGlobe() {
     globe.focus(active.code, region);
     if (!albums.hidden) globe.showPhotos(true);
     $(".stage").classList.remove("offline");
-    preview.hidden = true;
+    globeStatus.hidden = true;
     $(".controls").hidden = $(".legend").hidden = false;
   } catch (error) {
-    // Surface the failure instead of silently degrading to a static
-    // preview labelled as if it were the intended view.
     console.error("Interactive globe failed to load", error);
     globeReady = null;
     status.textContent = "Globe couldn’t load.";
@@ -427,7 +425,8 @@ async function loadGlobe() {
     retry.onclick = () => {
       globeReady = loadGlobe();
     };
-    preview.append(retry);
+    globeStatus.append(retry);
+    browse.hidden = false;
     $(".stage").classList.add("offline");
   }
 }
