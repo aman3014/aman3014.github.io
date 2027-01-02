@@ -1,5 +1,5 @@
 import { photos } from "./atlas-photos.js?v=travel4";
-import { countries, photoNotes } from "./atlas-data.js?v=routes3";
+import { countries, photoNotes } from "./atlas-data.js?v=routes4";
 
 const $ = (selector) => document.querySelector(selector);
 const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
@@ -60,6 +60,10 @@ for (const dialog of [directory, modal]) {
     }
   };
 }
+function exploreLabel(country) {
+  const article = ["GB", "US", "AE", "NL"].includes(country.code) ? "the " : "";
+  return "Explore " + article + country.name + " →";
+}
 function openPhoto(frame) {
   currentPhoto = frames.indexOf(frame);
   modal.querySelector("small").textContent =
@@ -69,8 +73,7 @@ function openPhoto(frame) {
   modal.querySelector("p").textContent = [frame.caption, frame.date]
     .filter(Boolean)
     .join(" · ");
-  $("#photo-place").textContent =
-    "Explore " + byCode.get(frame.code).name + " →";
+  $("#photo-place").textContent = exploreLabel(byCode.get(frame.code));
   const pin = byId.get(frame.placeId);
   const route = $("#photo-route");
   route.hidden = !pin?.href;
@@ -86,7 +89,9 @@ function openPhoto(frame) {
 }
 $("#photo-place").onclick = () => {
   modal.close();
-  selectFrame(frames[currentPhoto]);
+  const frame = frames[currentPhoto];
+  if (byId.has(frame.placeId)) buttons.get(frame.code).click();
+  else selectFrame(frame);
 };
 function stepPhoto(delta) {
   const index = modal.open ? currentPhoto : frames.indexOf(activeFrame);
@@ -141,7 +146,18 @@ function showAlbums(open) {
 function routeLabel(place) {
   return place.kind === "Ride" ? "View ride →" : "View hike →";
 }
-function placeCard(place, locate = false) {
+function routeLink(place) {
+  const link = document.createElement("a");
+  link.href = place.href;
+  link.textContent = routeLabel(place);
+  link.className = "view-route";
+  link.setAttribute(
+    "aria-label",
+    link.textContent.slice(0, -2) + " · " + place.name,
+  );
+  return link;
+}
+function placeCard(place) {
   const block = document.createElement("div");
   const route = place.kind && place.href;
   const heading =
@@ -152,18 +168,8 @@ function placeCard(place, locate = false) {
     ? `<div class="trip-stats">${place.distance} · ${place.ascent} ascent</div>`
     : "";
   block.innerHTML = `<h3>${heading}</h3>${stats}<p>${place.description}</p>`;
-  if (route) {
-    const link = document.createElement("a");
-    link.href = route;
-    link.textContent = routeLabel(place);
-    link.className = "view-route";
-    link.setAttribute(
-      "aria-label",
-      link.textContent.slice(0, -2) + " · " + place.name,
-    );
-    block.append(link);
-  }
-  if (locate) {
+  if (route) block.append(routeLink(place));
+  if (place.kind) {
     const go = document.createElement("button");
     go.textContent = "Show on globe →";
     go.className = "locate";
@@ -181,31 +187,51 @@ function selectFrame(frame, reveal = true) {
   show(frame.code, frame, byId.get(frame.placeId));
   if (reveal) revealStory();
 }
-function show(code, frame, pin, updateHash = true) {
-  const countryView = !frame && !pin;
-  const album = albumFor(code);
-  if (!frame) frame = pin ? photoFor(pin) : album[0];
-  const country = byCode.get(code);
-  if (!country) return;
-  active = country;
-  activeFrame = frame;
-  showAlbums(false);
+function photoCover(frame, caption = true) {
+  const cover = document.createElement("button");
+  cover.className = "cover";
+  cover.style.setProperty("--photo", `url("${frame.thumb}")`);
+  cover.setAttribute("aria-haspopup", "dialog");
+  const label = caption
+    ? `<span>${frame.caption}${frame.date ? `<small>${frame.date}</small>` : ""}</span>`
+    : "";
+  if (!caption) cover.setAttribute("aria-label", frame.caption);
+  cover.innerHTML = `<img src="${frame.src}" alt="">${label}
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>`;
+  cover.onclick = () => openPhoto(frame);
+  return cover;
+}
+function showActivity(story, country, pin, frame) {
+  const date = pin.date ?? frame?.date;
+  story.innerHTML = `<small>${[pin.kind, date].filter(Boolean).join(" · ")}</small>
+    <h2>${pin.name}</h2>
+    ${pin.distance ? `<dl>
+      <div><dt>Distance</dt><dd>${pin.distance}</dd></div>
+      <div><dt>Ascent</dt><dd>${pin.ascent}</dd></div>
+    </dl>` : ""}
+    <p>${pin.description}</p>`;
+  if (pin.href) story.append(routeLink(pin));
+  if (frame) {
+    const pictures = document.createElement("div");
+    pictures.className = "activity-photos";
+    const others = frames.filter((f) => f.placeId === pin.id && f !== frame);
+    for (const photo of [frame, ...others])
+      pictures.append(photoCover(photo, false));
+    story.append(pictures);
+  }
+  const overview = document.createElement("button");
+  overview.className = "country-link";
+  overview.textContent = exploreLabel(country);
+  overview.onclick = () => buttons.get(country.code).click();
+  story.append(overview);
+}
+function showCountry(story, country, album, frame) {
   const { name, places } = country;
-  const story = $("#story");
   story.innerHTML = `<h2>${name}</h2>`;
   const stops = places.filter((p) => p.kind);
-  const note = photoNotes.get(frame?.placeId);
   if (frame) {
-    const cover = document.createElement("button");
-    cover.className = "cover";
-    cover.style.setProperty("--photo", `url("${frame.thumb}")`);
-    cover.setAttribute("aria-haspopup", "dialog");
-    cover.innerHTML = `<img src="${frame.src}" alt=""><span>${
-      frame.caption
-    }${frame.date ? `<small>${frame.date}</small>` : ""}</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>`;
-    cover.onclick = () => openPhoto(frame);
-    story.append(cover);
+    story.append(photoCover(frame));
+    const note = photoNotes.get(frame.placeId);
     if (note) {
       const caption = document.createElement("p");
       caption.textContent = note.description;
@@ -218,11 +244,7 @@ function show(code, frame, pin, updateHash = true) {
       story.append(caption);
     }
   }
-  if (pin) {
-    const feature = placeCard(pin);
-    feature.className = "feature";
-    story.append(feature);
-  } else if (stops.length > 1) {
+  if (stops.length > 1) {
     const jump = document.createElement("button");
     jump.className = "jump";
     jump.textContent = `Explore ${stops.length} activities ↓`;
@@ -233,8 +255,7 @@ function show(code, frame, pin, updateHash = true) {
   const others = album.filter((photo) => photo !== frame);
   if (others.length) story.append(photoGrid(others));
   for (const place of places) {
-    if (pin && pin.id === place.id) continue;
-    const block = placeCard(place, Boolean(place.kind));
+    const block = placeCard(place);
     if (place.kind) {
       block.className = "stop";
       const tag = document.createElement("small");
@@ -244,6 +265,20 @@ function show(code, frame, pin, updateHash = true) {
     story.append(block);
   }
   if (!album.length && !places.length) nearbyAlbums(country, story);
+}
+function show(code, frame, pin, updateHash = true) {
+  const countryView = !frame && !pin;
+  const album = albumFor(code);
+  if (!frame) frame = pin ? photoFor(pin) : album[0];
+  const country = byCode.get(code);
+  if (!country) return;
+  active = country;
+  activeFrame = frame;
+  showAlbums(false);
+  const story = $("#story");
+  story.classList.toggle("activity", Boolean(pin));
+  if (pin) showActivity(story, country, pin, frame);
+  else showCountry(story, country, album, frame);
   for (const [id, b] of buttons) b.setAttribute("aria-pressed", id === code);
   for (const b of strip.children) {
     b.setAttribute("aria-pressed", b.dataset.id === frame?.id);
@@ -455,7 +490,7 @@ function navigate(kind, id) {
 async function loadRoutes() {
   const [module] = await withTimeout(
     Promise.all([
-      import("./travel-routes.js?v=travel4"),
+      import("./travel-routes.js?v=focus1"),
       import("./vendor/leaflet/leaflet.js"),
     ]),
     20000,

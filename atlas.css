@@ -410,16 +410,14 @@ canvas:active {
 #albums > h3:first-child {
   margin-top: 0;
 }
-.stop,
-.feature {
+.stop {
   display: flow-root;
   border-top: 1px solid var(--line);
   margin-top: 15px;
   padding: 17px 0 0;
   scroll-margin-top: 16px;
 }
-.stop h3,
-.feature h3 {
+.stop h3 {
   margin-top: 3px;
 }
 .stop small,
@@ -896,33 +894,74 @@ dialog::backdrop {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.feature:has(.view-route) {
+.activity > small {
+  display: block;
+  color: var(--accent);
+  margin: 5px 0 12px;
+}
+.activity h2 {
+  overflow-wrap: anywhere;
+}
+.activity dl {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  margin: 18px 0;
+  padding: 15px 0;
+  border-block: 1px solid var(--line);
 }
-.feature p {
-  grid-column: 1 / -1;
+.activity dt {
+  color: var(--muted);
+  font-size: 13px;
 }
-.feature .view-route {
-  grid-column: 2;
-  grid-row: 1 / 3;
+.activity dd {
+  margin: 4px 0 0;
+  font: normal clamp(26px, 2.2vw, 34px) / 1.12 var(--serif);
+  color: var(--green);
+  letter-spacing: -0.04em;
+}
+#story.activity .view-route {
   background: var(--green);
+  color: var(--paper);
   border-radius: 24px;
-  padding: 0 16px;
+  padding: 0 18px;
+  margin: 10px 0 0;
+}
+#story.activity .view-route:hover {
+  background: var(--accent);
+  text-decoration: none;
+}
+.activity-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+.activity-photos .cover {
   margin: 0;
 }
-#story .feature .view-route {
-  color: var(--paper);
+.activity-photos img {
+  max-height: clamp(220px, 36svh, 420px);
 }
-#story .feature .view-route:hover {
-  background: var(--accent);
+.activity-photos .cover:not(:only-child) img {
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 25%;
 }
-@media (min-width: 851px) {
-  #story:has(.feature .view-route) .cover img {
-    max-height: clamp(240px, calc(100svh - 390px), 54svh);
-  }
+.country-link {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--green);
+}
+.country-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .atlas-header .theme-picker {

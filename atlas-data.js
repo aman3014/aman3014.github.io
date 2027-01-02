@@ -114,6 +114,7 @@ for (const [id, route] of Object.entries(routes)) {
       lat,
       lng,
       description,
+      date: route.date,
       distance,
       ascent,
       href: (kind === "Ride" ? "#rides/" : "#hikes/") + id,

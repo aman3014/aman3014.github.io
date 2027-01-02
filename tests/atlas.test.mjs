@@ -31,6 +31,7 @@ test("each recording has a unique Strava activity and matching marker", () => {
     ids.add(route.activityId);
     assert.equal(pinsById.get(id)?.code, route.code, id);
     assert.equal(pinsById.get(id)?.kind, route.kind, id);
+    assert.equal(pinsById.get(id)?.date, route.date, id);
   }
 });
 

@@ -1,4 +1,4 @@
-import { countries } from "./atlas-data.js?v=routes3";
+import { countries } from "./atlas-data.js?v=routes4";
 import { photos } from "./atlas-photos.js?v=travel4";
 import { routes } from "./route-data.js?v=routes4";
 import { createExplorer } from "./routes.js?v=activity2";
